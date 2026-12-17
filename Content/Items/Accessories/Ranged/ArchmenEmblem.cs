@@ -44,7 +44,7 @@ namespace tsorcRevamp.Content.Items.Accessories.Ranged
             player.GetDamage(DamageClass.Ranged) += RangedDmg / 100f;
             player.GetDamage(DamageClass.Ranged).Flat = FlatRangedDmg;
             player.magicQuiver = true;
-            player.GetModPlayer<AttunementPlayer>().Enabled  = true;
+            //player.GetModPlayer<AttunementPlayer>().Enabled  = true;
         }
 
     }
