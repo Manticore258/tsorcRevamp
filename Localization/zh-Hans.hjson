@@ -450,6 +450,7 @@ Mods: {
 				// Solaire: Solaire
 				// Alaudeen: Alaudeen
 				// Tariq: Tariq
+				Khalid: Khalid
 				Zahir: 扎希尔
 			}
 
@@ -459,7 +460,15 @@ Mods: {
 			}
 
 			Zahir: {
-				Dying: Everyone alive today will die, whether I kill them or time does. Finish the Undying Sun, and those who come after them never will.
+				Dying: Finish it, Red. There is no one else.
+				SunInHands: As Zahir's body burns away, you look down at the light in your hands. You thought you would hate it. But it is beautiful.
+			}
+
+			LastPallbearer: {
+				Khalid01: I thought you would become what the gods became. I was wrong about you.
+				Khalid02: The void is still spreading through me. If I live, the Abyss will have a way back into this world.
+				Khalid03: Take my sword, Red. You will have to finish this.
+				Alaudeen: You have held that door long enough, brother.
 			}
 
 			Pallbearers: {
@@ -549,6 +558,11 @@ Mods: {
 
 			Endings: {
 				TheEnd: 终
+				FirstDawn:
+					'''
+					The stars have woken, every one.
+					They wait for their lord to speak.
+					'''
 				LastPallbearer:
 					'''
 					You let the souls go: the gods, the Dawnborn, Aaron, and everyone else you have killed. All the strength they gave you goes with them.
@@ -832,7 +846,7 @@ Mods: {
 			}
 
 			UndyingSunChoice: {
-				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a world without death.
+				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a universe where every star is alive.
 				Question: You can finish his work, or you can end it.
 				Finish: Finish the Undying Sun
 				LetGo: Let it go out
@@ -4638,7 +4652,7 @@ Mods: {
 					冰龙瓦拉克，纳迪尔, 克拉肯，Layla，Godswarm 与堕渊飞龙法师之影
 					只有真正NB的战士，才能屹立不倒
 					'''
-				Summon: "I gave life to this world, Red. With the souls you carry, I will give life to the next."
+				Summon: I gave life to one small world, Red. I will give it to every star.
 			}
 
 			MindCube: {
@@ -10318,7 +10332,7 @@ Mods: {
 			}
 
 			EnemyVigil: {
-				// DisplayName: Enemy Khalid Greatsword
+				// DisplayName: Enemy Vigil
 				// Tooltip: ""
 			}
 
@@ -10413,7 +10427,11 @@ Mods: {
 
 			Valediction: {
 				// DisplayName: Valediction, Divine Spear of Alaudeen
-				// Tooltip: Hold right-click to charge Dragonslayer's Lunge and release to thrust toward the cursor. At full charge, the first enemy hit conducts a bolt down the thrust line.
+				/* Tooltip:
+					'''
+					Hold right-click to charge Severing Rite and release to thrust toward the cursor. At full charge, the first enemy hit conducts a bolt down the thrust line.
+					It does not wound the flesh. It reminds the soul that it may leave.
+					''' */
 			}
 
 			Vesselbreaker: {
@@ -13176,9 +13194,9 @@ Mods: {
 			// AbyssalNinjaStar.DisplayName: Abyssal Ninja Star
 			// DarkrootHalberdHeld.DisplayName: Darkroot Halberd Held
 			// GreatswordSwing.DisplayName: Greatsword Swing
-			// VigilLeap.DisplayName: Khalid Greatsword Leap
-			// VigilSlash.DisplayName: Khalid Greatsword Slash
-			// VigilSmokeWave.DisplayName: Khalid Greatsword Smoke Wave
+			// VigilLeap.DisplayName: Vigil Leap
+			// VigilSlash.DisplayName: Vigil Slash
+			// VigilSmokeWave.DisplayName: Vigil Smoke Wave
 			// SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Zahir Slam Lightning
 			// DarkrootHalberdRoot.DisplayName: Darkroot Halberd Root
 			// KhalidBladeSlash.DisplayName: Khalid Blade Slash
@@ -13622,7 +13640,6 @@ Mods: {
 				RainsDeath: 扎希尔降下死亡之球
 				TidalWave: 扎希尔召唤了死亡汐漩！
 				DawnbornSlain: Zahir: The Dawnborn were the first lives I made. You killed all three.
-				NothingWillDie: Zahir: Everything I made here dies. In the next world, nothing will.
 				Coward: 燃灰之魂将焚尽懦夫的肉体:你离得太远了！
 			}
 
@@ -13900,12 +13917,12 @@ Mods: {
 
 			Alaudeen: {
 				// DisplayName: Alaudeen, the Divine Spear
-				// DespawnHandler: "Alaudeen: Rest."
+				// DespawnHandler: Alaudeen: Rest.
 			}
 
 			Tariq: {
 				// DisplayName: Tariq, the Gravemaker
-				// DespawnHandler: "Tariq: We will carry you from here."
+				// DespawnHandler: Tariq: We will carry you from here.
 				// Defeated: The last of the Pallbearers has fallen. There are none left to bury the gods.
 			}
 
@@ -14499,7 +14516,7 @@ Mods: {
 					'''
 				/* PallbearersLore:
 					'''
-					In the Old World, every river, stone and star had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
+					In the Old World, every river, stone and mountain had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
 					No one has seen them in centuries.
 					''' */
 				GolemEnter:
@@ -14687,6 +14704,8 @@ Mods: {
 				Quote7: 阿帕切人说过，「多言不如少言，少言不如实干」。
 				Quote8: 臧克家说过：“有些人活着，但他已经死了；有些人已经死了，但他还活着。”（注：原文为：“塔斯卡罗拉曾说过，「活在他们心中的人并没有死去」。”）
 				// PallbearersFallen: You met the Pallbearers. They kept the old ways before my people had a name for them. Do not hate them, Red. They were not wrong to fear what comes next.
+				SilentTrees: My people bury our dead beneath the young trees, so that they may return to us as leaves. My grandfather told me that in the old days, you could hear them in the wind. I have listened all my life, Red. I have never heard them.
+				TreesSpeak: I walked among the trees this morning, Red, and the wind came up from the valley. I heard my grandfather.
 				PreAttraidies1: "[c/ffbf00:如果你能打败阿卓迪斯，来西海之上找我。] 我有一些东西要给你..."
 				PreAttraidies2: "[c/ffbf00:过一段时间，我将离开灰烬峰，回到西海那边的家。]去那里找我..."
 				button2v1: 询问深渊
@@ -15168,6 +15187,7 @@ Mods: {
 			HellkiteDrakeHitbox.DisplayName: 炼狱鸢龙
 			// LichIchorVessel.DisplayName: Lich Ichor Vessel
 			// DemonHeadHurtbox.DisplayName: Demon Head Hurtbox
+			// UndyingSun.DisplayName: Undying Sun
 		}
 
 		Prefixes: {

@@ -1742,7 +1742,7 @@ namespace tsorcRevamp.NPCs.Special
             bool aaron = npc.type == NPCID.Guide && CutsceneSystem.SceneId == SceneId(StoryScene.Idol);
             bool dryad = npc.type == NPCID.Dryad && CutsceneSystem.SceneId == SceneId(StoryScene.DryadGift);
             bool solaire = npc.type == ModContent.NPCType<Friendly.SolaireOfAstora>() && CutsceneSystem.SceneId == SceneId(StoryScene.SolaireTower);
-            return bodhi || aaron || dryad || solaire || ZahirDeathScene.HoldsVillager(npc);
+            return bodhi || aaron || dryad || solaire || ZahirDeathScene.HoldsVillager(npc) || LastPallbearerScene.HoldsVillager(npc);
         }
 
         /// <summary>Puts the real villager on their mark. If they have died, this brings them back under the same name.</summary>
@@ -4536,7 +4536,7 @@ namespace tsorcRevamp.NPCs.Special
     {
         public override CommandType Type => CommandType.World;
         public override string Command => "storyscene";
-        public override string Usage => "/storyscene buried|graves|remains|gate|reunion|wisp|counsel|homecoming|well|idol|elijah|firetemple|shadow|desert|rage|dryad|sanctuary|solaire|undyingsun|undyingsunback|credits";
+        public override string Usage => "/storyscene buried|graves|remains|gate|reunion|wisp|counsel|homecoming|well|idol|elijah|firetemple|shadow|desert|rage|dryad|sanctuary|solaire|undyingsun|undyingsunback|lastpallbearer|lastpallbearerkhalid|firstdawn|firstdawntext|credits";
         public override string Description => "Debug: moves you to a story cutscene and plays it, or plays the credits.";
 
         public override void Action(CommandCaller caller, string input, string[] args)
@@ -4556,6 +4556,18 @@ namespace tsorcRevamp.NPCs.Special
                     CreditsRoll.StartForEveryone(CreditsRoll.AfterBossDelayTicks);
                     return;
 
+                case "firstdawn":
+                    // Only the village opening: the rest of the scene would change this world for good.
+                    if (!PrimordialWorldSystem.StartRehearsal(caller.Player))
+                    {
+                        caller.Reply("This needs single player on the adventure map, with no other cutscene running.", Color.OrangeRed);
+                    }
+                    return;
+
+                case "firstdawntext":
+                    CreditsRoll.StartForEveryone(0, CreditsRoll.EndingText.FirstDawn);
+                    return;
+
                 case "undyingsunback":
                     // Lets a test world choose again after The Last Pallbearer.
                     tsorcRevampWorld.UndyingSunGone = false;
@@ -4564,6 +4576,19 @@ namespace tsorcRevamp.NPCs.Special
                         NetMessage.SendData(MessageID.WorldData);
                     }
                     caller.Reply("The Undying Sun can be chosen again in this world.", Color.Orange);
+                    return;
+
+                case "lastpallbearer":
+                case "lastpallbearerkhalid":
+                    // The second one plays the version where Khalid is still alive.
+                    if (LastPallbearerScene.StartTest(caller.Player, args[0].ToLowerInvariant() == "lastpallbearerkhalid"))
+                    {
+                        caller.Reply("Khalid's grave stays in this world afterward, and finishing the text gives the achievement.", Color.Orange);
+                    }
+                    else
+                    {
+                        caller.Reply("This needs the adventure map, with no other cutscene running.", Color.OrangeRed);
+                    }
                     return;
 
                 case "undyingsun":

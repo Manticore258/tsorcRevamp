@@ -12,6 +12,7 @@ using Terraria.UI;
 using tsorcRevamp.Content.Items.BossItems;
 using tsorcRevamp.Content.Items.Materials.Souls.DarkSoul;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode;
+using tsorcRevamp.NPCs.Special;
 using tsorcRevamp.Systems;
 using tsorcRevamp.Utilities;
 
@@ -225,23 +226,24 @@ namespace tsorcRevamp.UI
                 packet.Write((byte)ending);
                 packet.Write((byte)player.whoAmI);
                 packet.Send();
-                return;
+            }
+            else
+            {
+                ApplyAccepted(ending, player.whoAmI);
             }
 
-            ApplyAccepted(ending, player.whoAmI);
+            if (ending == Ending.LastPallbearer && !LastPallbearerScene.StartFor(player))
+            {
+                CreditsRoll.StartForEveryone(0, CreditsRoll.EndingText.LastPallbearer);
+            }
         }
 
-        /// <summary>Every client: the chooser pays from their own inventory, and The Last Pallbearer plays for everyone.</summary>
+        /// <summary>Every client: the chooser pays from their own inventory.</summary>
         private static void ApplyAccepted(Ending ending, int chooser)
         {
             if (chooser == Main.myPlayer)
             {
                 TakePrice(Main.LocalPlayer, ending);
-            }
-
-            if (ending == Ending.LastPallbearer)
-            {
-                CreditsRoll.QueueLastPallbearer();
             }
         }
 

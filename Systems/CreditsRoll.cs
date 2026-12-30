@@ -19,11 +19,19 @@ namespace tsorcRevamp.Systems
 {
     /// <summary>
     /// The ending: the Epilogue text, the title, then CREDITS.txt scrolling over black to the Ending theme. It is drawn and
-    /// timed on each client separately, so one player's Skip never affects another's. The Last Pallbearer ending uses it too,
-    /// with its own text and "The End" in place of the credits.
+    /// timed on each client separately, so one player's Skip never affects another's. The two true endings use it too,
+    /// each with its own text and "The End" in place of the credits.
     /// </summary>
     public class CreditsRoll : ModSystem
     {
+        /// <summary>Which true ending is showing. None is the ordinary credits.</summary>
+        public enum EndingText : byte
+        {
+            None,
+            LastPallbearer,
+            FirstDawn,
+        }
+
         private enum Phase : byte
         {
             Idle,
@@ -63,13 +71,14 @@ namespace tsorcRevamp.Systems
         public const int AfterBossDelayTicks = 5 * 60;
 
         private const string SeenKey = "GwynCredits";
+        private const string FirstDawnSeenKey = "FirstDawnEnding";
         private const string CreditsFile = "CREDITS.txt";
 
         internal const int FadeInTicks = 120;
         private const int SentenceTicks = 270;
         private const int SentenceFadeTicks = 40;
 
-        // The Last Pallbearer's sentences are longer: 3 ticks per character (20 characters a second) on top of the fades.
+        // The true endings' sentences are longer: 3 ticks per character (20 characters a second) on top of the fades.
         private const int ReadingTicksPerCharacter = 3;
         private const int TitleTicks = 300;
         private const int ThanksTicks = 360;
@@ -115,9 +124,9 @@ namespace tsorcRevamp.Systems
         private static float contentHeight;
         private static string layoutCulture = "";
 
-        // The Last Pallbearer: its text, "The End" and nothing else.
-        private static bool lastPallbearer;
-        private static bool layoutLastPallbearer;
+        // A true ending shows its text, "The End" and nothing else.
+        private static EndingText ending;
+        private static EndingText layoutEnding;
         private static int musicSlot = MusicID.Credits;
 
         private static readonly Ember[] embers = new Ember[EmberCount];
@@ -146,7 +155,7 @@ namespace tsorcRevamp.Systems
         public static int MusicSlot => musicSlot;
 
         /// <summary>The reminder that the Undying Sun is still in Red's hands. Pointless once the First Dawn has come.</summary>
-        private static bool ShowsStillHolding => !tsorcRevampWorld.PrimordialAge && !tsorcRevampWorld.UndyingSunGone;
+        private static bool ShowsStillHolding => ending == EndingText.None && !tsorcRevampWorld.PrimordialAge && !tsorcRevampWorld.UndyingSunGone;
 
         /// <summary>Server or single player, on Gwyn's first defeat in this world. False if they have already rolled.</summary>
         public static bool StartAfterGwyn(int delayTicks)
@@ -161,21 +170,35 @@ namespace tsorcRevamp.Systems
             return true;
         }
 
-        public static void StartForEveryone(int delayTicks)
+        /// <summary>Server or single player, when Prime Zahir falls: closes The First Dawn, once per world.</summary>
+        public static void StartAfterPrimeGwyn()
         {
-            if (Main.netMode == NetmodeID.Server)
+            bool primordialEnding = tsorcRevampWorld.PrimordialAge && !CutsceneSystem.HasSeen(FirstDawnSeenKey);
+            if (Main.netMode == NetmodeID.MultiplayerClient || !primordialEnding)
             {
-                CutsceneSystem.SendCreditsStart(delayTicks);
                 return;
             }
 
-            Queue(delayTicks);
+            CutsceneSystem.MarkSeen(FirstDawnSeenKey);
+            StartForEveryone(AfterBossDelayTicks, EndingText.FirstDawn);
         }
 
-        /// <summary>Starts this client's credits after a delay. Ignored if they are already on their way.</summary>
-        public static void Queue(int delayTicks)
+        public static void StartForEveryone(int delayTicks, EndingText endingText = EndingText.None)
         {
-            if (Main.dedServ || IsQueuedOrShowing)
+            if (Main.netMode == NetmodeID.Server)
+            {
+                CutsceneSystem.SendCreditsStart(delayTicks, endingText);
+                return;
+            }
+
+            Queue(delayTicks, endingText);
+        }
+
+        /// <summary>Starts this client's credits after a delay. Ignored if they are already on their way, except that another
+        /// player's replay of them must not swallow The Last Pallbearer.</summary>
+        public static void Queue(int delayTicks, EndingText endingText = EndingText.None)
+        {
+            if (Main.dedServ || (IsQueuedOrShowing && endingText != EndingText.LastPallbearer))
             {
                 return;
             }
@@ -185,25 +208,17 @@ namespace tsorcRevamp.Systems
             shownTicks = 0;
             scrollOffset = 0f;
             sentenceIndex = 0;
-            lastPallbearer = false;
-        }
-
-        /// <summary>Every client, once the Undying Sun has been let go: plays that ending's text, then "The End".</summary>
-        internal static void QueueLastPallbearer()
-        {
-            // The choice can't be made during the credits, but another player's replay of them must not swallow this.
-            phase = Phase.Idle;
-            Queue(0);
-            lastPallbearer = true;
+            ending = endingText;
         }
 
         /// <summary>The achievement comes with the world, or on leaving early: this ending can't be watched twice.</summary>
         private static void FinishShowing()
         {
             Enter(Phase.Idle);
-            if (lastPallbearer)
+            EndingText finishedEnding = ending;
+            ending = EndingText.None;
+            if (finishedEnding == EndingText.LastPallbearer)
             {
-                lastPallbearer = false;
                 ModContent.GetInstance<EndingLastPallbearer>().SoulsAtRestCondition.Complete();
             }
         }
@@ -211,7 +226,7 @@ namespace tsorcRevamp.Systems
         /// <summary>How long the current sentence stays up. The credits' epilogue keeps a fixed length, so the scroll still ends with the song.</summary>
         private static int CurrentSentenceTicks()
         {
-            if (!lastPallbearer || sentenceIndex >= sentences.Count)
+            if (ending == EndingText.None || sentenceIndex >= sentences.Count)
             {
                 return SentenceTicks;
             }
@@ -250,13 +265,13 @@ namespace tsorcRevamp.Systems
         private void BuildLayout()
         {
             string culture = Language.ActiveCulture.Name;
-            if (layoutCulture == culture && layoutLastPallbearer == lastPallbearer)
+            if (layoutCulture == culture && layoutEnding == ending)
             {
                 return;
             }
 
             layoutCulture = culture;
-            layoutLastPallbearer = lastPallbearer;
+            layoutEnding = ending;
             rows.Clear();
             sentences.Clear();
             DynamicSpriteFont font = BodyFont;
@@ -269,9 +284,9 @@ namespace tsorcRevamp.Systems
                 epilogue = epilogue.Substring(firstBreak + 1);
             }
 
-            if (lastPallbearer)
+            if (ending != EndingText.None)
             {
-                epilogue = LangUtils.GetTextValue("Cutscenes.Endings.LastPallbearer");
+                epilogue = LangUtils.GetTextValue("Cutscenes.Endings." + ending);
             }
 
             epilogue = epilogue.Replace("\r", "").Replace("\n", " ");
@@ -416,7 +431,7 @@ namespace tsorcRevamp.Systems
                 case Phase.Title:
                     if (phaseTimer >= TitleTicks)
                     {
-                        if (lastPallbearer)
+                        if (ending != EndingText.None)
                         {
                             BeginFadeOut(1f);
                         }
@@ -601,7 +616,7 @@ namespace tsorcRevamp.Systems
                 {
                     float titleAlpha = TimedFade(phaseTimer, TitleTicks, 60);
                     string title = LangUtils.GetTextValue("Cutscenes.Credits.Title");
-                    if (lastPallbearer)
+                    if (ending != EndingText.None)
                     {
                         title = LangUtils.GetTextValue("Cutscenes.Endings.TheEnd");
                     }

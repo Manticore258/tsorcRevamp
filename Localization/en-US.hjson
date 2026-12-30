@@ -451,6 +451,7 @@ Mods: {
 				Solaire: Solaire
 				Alaudeen: Alaudeen
 				Tariq: Tariq
+				Khalid: Khalid
 				Zahir: Zahir
 			}
 
@@ -460,7 +461,15 @@ Mods: {
 			}
 
 			Zahir: {
-				Dying: Everyone alive today will die, whether I kill them or time does. Finish the Undying Sun, and those who come after them never will.
+				Dying: Finish it, Red. There is no one else.
+				SunInHands: As Zahir's body burns away, you look down at the light in your hands. You thought you would hate it. But it is beautiful.
+			}
+
+			LastPallbearer: {
+				Khalid01: I thought you would become what the gods became. I was wrong about you.
+				Khalid02: The void is still spreading through me. If I live, the Abyss will have a way back into this world.
+				Khalid03: Take my sword, Red. You will have to finish this.
+				Alaudeen: You have held that door long enough, brother.
 			}
 
 			Pallbearers: {
@@ -550,6 +559,11 @@ Mods: {
 
 			Endings: {
 				TheEnd: The End
+				FirstDawn:
+					'''
+					The stars have woken, every one.
+					They wait for their lord to speak.
+					'''
 				LastPallbearer:
 					'''
 					You let the souls go: the gods, the Dawnborn, Aaron, and everyone else you have killed. All the strength they gave you goes with them.
@@ -833,7 +847,7 @@ Mods: {
 			}
 
 			UndyingSunChoice: {
-				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a world without death.
+				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a universe where every star is alive.
 				Question: You can finish his work, or you can end it.
 				Finish: Finish the Undying Sun
 				LetGo: Let it go out
@@ -4630,7 +4644,7 @@ Mods: {
 					Kraken, Nahdir, Layla, the Godswarm, the Wyvern Mage Shadow, and Varaq, the Sleepless Scholar.
 					Only the true warrior of the age will survive this fight. 
 					'''
-				Summon: "I gave life to this world, Red. With the souls you carry, I will give life to the next."
+				Summon: I gave life to one small world, Red. I will give it to every star.
 			}
 
 			MindCube: {
@@ -13644,7 +13658,6 @@ Mods: {
 				RainsDeath: Zahir rains down death!
 				TidalWave: Zahir summons a tidal wave of death!
 				DawnbornSlain: Zahir: The Dawnborn were the first lives I made. You killed all three.
-				NothingWillDie: Zahir: Everything I made here dies. In the next world, nothing will.
 				Coward: Marik burns the flesh of cowards: You're too far away!
 			}
 
@@ -13922,12 +13935,12 @@ Mods: {
 
 			Alaudeen: {
 				DisplayName: Alaudeen, the Divine Spear
-				DespawnHandler: "Alaudeen: Rest."
+				DespawnHandler: Alaudeen: Rest.
 			}
 
 			Tariq: {
 				DisplayName: Tariq, the Gravemaker
-				DespawnHandler: "Tariq: We will carry you from here."
+				DespawnHandler: Tariq: We will carry you from here.
 				Defeated: The last of the Pallbearers has fallen. There are none left to bury the gods.
 			}
 
@@ -14519,7 +14532,7 @@ Mods: {
 					'''
 				PallbearersLore:
 					'''
-					In the Old World, every river, stone and star had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
+					In the Old World, every river, stone and mountain had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
 					No one has seen them in centuries.
 					'''
 				GolemEnter:
@@ -14708,6 +14721,8 @@ Mods: {
 				Quote7: Apache said it is better to have less thunder in the mouth and more lightning in the hand.
 				Quote8: Tuscarora once said they are not dead who live in the hearts they leave behind.
 				PallbearersFallen: You met the Pallbearers. They kept the old ways before my people had a name for them. Do not hate them, Red. They were not wrong to fear what comes next.
+				SilentTrees: My people bury our dead beneath the young trees, so that they may return to us as leaves. My grandfather told me that in the old days, you could hear them in the wind. I have listened all my life, Red. I have never heard them.
+				TreesSpeak: I walked among the trees this morning, Red, and the wind came up from the valley. I heard my grandfather.
 				PreAttraidies1: "[c/ffbf00:If you are able to defeat Attraidies, come and find me at my home beyond the Western Sea.] I will have something for you..."
 				PreAttraidies2: "[c/ffbf00:In some time I will leave Ashen Peak and return to my home beyond the Western Sea.] Come find me there..."
 				button2v1: Ask about The Abyss
@@ -15194,6 +15209,7 @@ Mods: {
 			HellkiteDrakeHitbox.DisplayName: Hellkite Drake
 			LichIchorVessel.DisplayName: Lich Ichor Vessel
 			DemonHeadHurtbox.DisplayName: Demon Head Hurtbox
+			UndyingSun.DisplayName: Undying Sun
 		}
 
 		Prefixes: {

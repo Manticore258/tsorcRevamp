@@ -2224,7 +2224,6 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         float cowardGraceTimer = 90;
         bool announcedCoward;
         bool _spokeOfDawnborn;
-        bool _spokeOfNextWorld;
 
         protected virtual bool HalfHealthMovesUnlocked => NPC.life <= NPC.lifeMax * 0.50f;
 
@@ -2682,7 +2681,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             TickCowardRing();
             TickRainOfDeath();
             TickProximityDebuffs();
-            // Zahir speaks twice as he weakens: at 75% health about the Dawnborn, at 50% about the world he wants.
+            // At 75% health Zahir speaks of the Dawnborn, if all three are dead.
             // Prime Zahir shares this AI but wakes in the new world, so he stays silent. BroadcastText only sends from the server.
             if (NPC.type == ModContent.NPCType<Gwyn>() && !TooEarly)
             {
@@ -2695,12 +2694,6 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 {
                     _spokeOfDawnborn = true;
                     UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.Gwyn.DawnbornSlain"), 255, 200, 60);
-                }
-
-                if (!_spokeOfNextWorld && lifeFraction <= 0.50f)
-                {
-                    _spokeOfNextWorld = true;
-                    UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.Gwyn.NothingWillDie"), 255, 200, 60);
                 }
             }
 

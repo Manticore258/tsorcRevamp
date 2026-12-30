@@ -29,6 +29,10 @@ namespace tsorcRevamp.NPCs.Special
         private const int WordsAutoTicks = 60 * 12;
         private const float WordsZoom = 1.3f;
 
+        // The line over black, once the sun rests in Red's hands and before the dawn.
+        private const int HandsDelayTicks = 30;
+        private const int HandsLineTicks = 60 * 9;
+
         private const int CutTicks = 45;
         private const int ShotRevealDelay = 6;
         private const float ViewWidthTiles = 130f;
@@ -46,6 +50,7 @@ namespace tsorcRevamp.NPCs.Special
             Idle,
             LastWords,
             SunFalls,
+            SunInHands,
             DawnShots,
             Closing,
         }
@@ -265,6 +270,18 @@ namespace tsorcRevamp.NPCs.Special
                     else if (stageTimer == UndyingSun.FadeStartTick + CutTicks)
                     {
                         RemoveSun();
+                        EnterStage(Stage.SunInHands);
+                    }
+                    break;
+
+                case Stage.SunInHands:
+                    if (stageTimer == HandsDelayTicks)
+                    {
+                        CutsceneSystem.ShowLine(CutsceneLine.FromNarration("Cutscenes.Zahir.SunInHands"), HandsLineTicks);
+                    }
+                    else if (stageTimer > HandsDelayTicks && CutsceneSystem.LineFinished)
+                    {
+                        CutsceneSystem.ClearLine();
                         EnterStage(Stage.DawnShots);
                         OpenShot();
                     }
@@ -425,7 +442,7 @@ namespace tsorcRevamp.NPCs.Special
         }
     }
 
-    /// <summary>Silence from Zahir's last words until the Ending theme. Music slot 0 is vanilla's silence.</summary>
+    /// <summary>Silence from Zahir's last words until the Ending theme, at Khalid's grave, and while The First Dawn opens in the village. Music slot 0 is vanilla's silence.</summary>
     public class ZahirDeathSilence : ModSceneEffect
     {
         public override int Music => 0;
@@ -433,7 +450,7 @@ namespace tsorcRevamp.NPCs.Special
 
         public override bool IsSceneEffectActive(Player player)
         {
-            return ZahirDeathScene.IsRunning && !CreditsRoll.IsShowing;
+            return ((ZahirDeathScene.IsRunning || LastPallbearerScene.IsRunning) && !CreditsRoll.IsShowing) || PrimordialWorldSystem.OpeningRunning;
         }
     }
 
@@ -639,11 +656,22 @@ namespace tsorcRevamp.NPCs.Special
                 return false;
             }
 
+            Main.spriteBatch.End();
+            DrawSun(NPC.Center, size, Age / 60f, 1f, 1f);
+
+            // Hands the NPC pass back the same batch RestartSpritebatch would.
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+            return false;
+        }
+
+        /// <summary>The sun itself, in its own sprite batch: call it with none open. Size is the whole quad in pixels, age is
+        /// in seconds and must stay under 15, and burn darkens the fire from 1 (alight) to 0 (black).</summary>
+        internal static void DrawSun(Vector2 worldCenter, float size, float ageSeconds, float burn, float opacity)
+        {
             sunEffect ??= ModContent.Request<Effect>("tsorcRevamp/Effects/UndyingSun", AssetRequestMode.ImmediateLoad);
             flameNoise ??= ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/SmoothNoise", AssetRequestMode.ImmediateLoad);
             detailNoise ??= ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/Turbulence_06-512x512", AssetRequestMode.ImmediateLoad);
 
-            Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             GraphicsDevice graphicsDevice = Main.instance.GraphicsDevice;
@@ -659,17 +687,17 @@ namespace tsorcRevamp.NPCs.Special
 
                 Effect effect = sunEffect.Value;
                 effect.CurrentTechnique = effect.Techniques["UndyingSun"];
-                effect.Parameters["EmberColor"].SetValue(new Color(168, 38, 8).ToVector3());
-                effect.Parameters["FlameColor"].SetValue(new Color(255, 122, 18).ToVector3());
-                effect.Parameters["HeatColor"].SetValue(new Color(255, 224, 138).ToVector3());
-                effect.Parameters["Opacity"].SetValue(1f);
-                effect.Parameters["Age"].SetValue(Age / 60f);
+                effect.Parameters["EmberColor"].SetValue(new Color(168, 38, 8).ToVector3() * burn);
+                effect.Parameters["FlameColor"].SetValue(new Color(255, 122, 18).ToVector3() * burn);
+                effect.Parameters["HeatColor"].SetValue(new Color(255, 224, 138).ToVector3() * burn);
+                effect.Parameters["Opacity"].SetValue(opacity);
+                effect.Parameters["Age"].SetValue(ageSeconds);
                 effect.Parameters["PixelGrid"].SetValue(new Vector4(blockCount, blockCount, 1f / blockCount, 1f / blockCount));
                 effect.CurrentTechnique.Passes[0].Apply();
 
                 Texture2D quad = flameNoise.Value;
                 Vector2 quadScale = new Vector2(size / quad.Width, size / quad.Height);
-                Main.EntitySpriteDraw(quad, NPC.Center - screenPos, null, Color.White, 0f, quad.Size() * 0.5f, quadScale, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(quad, worldCenter - Main.screenPosition, null, Color.White, 0f, quad.Size() * 0.5f, quadScale, SpriteEffects.None, 0);
             }
             finally
             {
@@ -677,8 +705,7 @@ namespace tsorcRevamp.NPCs.Special
                 graphicsDevice.SamplerStates[1] = previousSampler;
             }
 
-            UsefulFunctions.RestartSpritebatch(ref Main.spriteBatch);
-            return false;
+            Main.spriteBatch.End();
         }
     }
 }

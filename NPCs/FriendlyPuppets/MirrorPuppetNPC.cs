@@ -1132,6 +1132,21 @@ namespace tsorcRevamp.NPCs.FriendlyPuppets
                 owner = Main.player[lookIndex];
             }
 
+            Player clone = CopyLook(owner);
+            StyleDisplayClone(clone);
+
+            clone.position = NPC.position;
+            clone.direction = NPC.direction == 0 ? 1 : NPC.direction;
+            UseState.Direction = clone.direction;
+            UseState.HeldProj = -1;
+            UseState.HeldProjIdentity = -1;
+
+            DisplayClone = clone;
+        }
+
+        /// <summary>A new display-only player wearing exactly what this one wears: body, equipment, vanity and dyes.</summary>
+        internal static Player CopyLook(Player owner)
+        {
             Player clone = new Player();
             clone.active = true;
             clone.whoAmI = 0;
@@ -1209,16 +1224,7 @@ namespace tsorcRevamp.NPCs.FriendlyPuppets
             clone.cBeard = owner.cBeard;
             clone.cWings = owner.cWings;
             clone.skinDyePacked = owner.skinDyePacked;
-
-            StyleDisplayClone(clone);
-
-            clone.position = NPC.position;
-            clone.direction = NPC.direction == 0 ? 1 : NPC.direction;
-            UseState.Direction = clone.direction;
-            UseState.HeldProj = -1;
-            UseState.HeldProjIdentity = -1;
-
-            DisplayClone = clone;
+            return clone;
         }
 
         /// <summary>The player whose look (armor, dyes, skin) the display clone copies. Default: the owner. The mirror

@@ -154,9 +154,10 @@ namespace tsorcRevamp.NPCs.Bosses.Primordial
             _wrathActive = true;
         }
 
-        // Killing Prime Gwyn must not end Super Hardmode the way the story fight does.
+        // Killing Prime Gwyn must not end Super Hardmode the way the story fight does. It closes The First Dawn instead.
         protected override void OnFinalDeath()
         {
+            Systems.CreditsRoll.StartAfterPrimeGwyn();
         }
 
         public override void SendExtraAI(BinaryWriter writer)
