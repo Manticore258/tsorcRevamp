@@ -5,7 +5,6 @@ using Terraria.ModLoader;
 using tsorcRevamp.Content.Items.Materials;
 using tsorcRevamp.Content.Items.Materials.Souls;
 using tsorcRevamp.Content.Items.Materials.Souls.DarkSoul;
-using tsorcRevamp.LegacyCode;
 
 namespace tsorcRevamp.Content.Items.Accessories.Ranged
 {
@@ -42,9 +41,8 @@ namespace tsorcRevamp.Content.Items.Accessories.Ranged
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetDamage(DamageClass.Ranged) += RangedDmg / 100f;
-            player.GetDamage(DamageClass.Ranged).Flat = FlatRangedDmg;
+            player.GetDamage(DamageClass.Ranged).Flat += FlatRangedDmg;
             player.magicQuiver = true;
-            player.GetModPlayer<AttunementPlayer>().Enabled  = true;
         }
 
     }
