@@ -183,6 +183,7 @@ namespace tsorcRevamp.NPCs
         public bool markedByDominatrix;
         public bool markedBySerpentsTailLash;
         public byte serpentsTailLashReinforcementLevel;
+        private bool boneRingTriggered;
         public bool markedByUhlansSiegebow;
         public int uhlansSiegebowPopCooldown;
         public byte uhlansSiegebowReinforcementLevel;
@@ -4403,8 +4404,9 @@ namespace tsorcRevamp.NPCs
                 CrystalNunchakuStacks -= 1;
             }
             #endregion
-            if (hit.DamageType == DamageClass.Ranged && damageDone > npc.life && modPlayer.BoneRing)
+            if (hit.DamageType == DamageClass.Ranged && npc.life <= 0 && !boneRingTriggered && !npc.immortal && npc.type != NPCID.TargetDummy && modPlayer.BoneRing)
             {
+                boneRingTriggered = true;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
                     Projectile.NewProjectileDirect(projectile.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(npc.Hitbox), projectile.velocity, ProjectileID.Bone, projectile.damage / 3, projectile.knockBack, projectile.owner, ai2: 1);
