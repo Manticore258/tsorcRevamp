@@ -29,6 +29,7 @@ namespace tsorcRevamp.Content.Items.Accessories.Magic.DuskCrownRing
         {
             player.GetDamage(DamageClass.Magic) += MagicDmg / 100f;
             player.lifeRegen += (int)LifeRegen;
+            player.GetModPlayer<DuskCrownRingPlayer>().Equipped = true;
         }
     }
 }
