@@ -783,7 +783,7 @@ Mods: {
 			// AbyssPortal: default
 			Gwyn: Захир пробудился, чтобы закончить ваше путешествие...
 			GrandOccultist: Колдун Бездны Олачиля сейчас выпотрошит тебя...
-			Witchking: Король-Чародей ждал тебя...
+			Witchking: Something has waited here for a very long time...
 			// Blight: The Godswarm surfaces from the ocean!
 			Chaos: Хаос вторгся в ваше измерение!
 			WyvernMageShadow: Маг виверн был освобождён из своей клетки!
@@ -1402,17 +1402,17 @@ Mods: {
 			}
 
 			BarrowWightBanner: {
-				DisplayName: Знамя умертвия
+				DisplayName: "{$NPCs.BarrowWight.DisplayName}{$CommonItemTooltip.Banner}"
 				Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.BarrowWight.DisplayName}"
 			}
 
 			BarrowWightNemesisBanner: {
-				DisplayName: Знамя заклятого врага умертвия
+				DisplayName: "{$NPCs.BarrowWightNemesis.DisplayName}{$CommonItemTooltip.Banner}"
 				Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.BarrowWightNemesis.DisplayName}"
 			}
 
 			BarrowWightPhantomBanner: {
-				DisplayName: Знамя призрака умертвия
+				DisplayName: "{$NPCs.BarrowWightPhantom.DisplayName}{$CommonItemTooltip.Banner}"
 				Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.BarrowWightPhantom.DisplayName}"
 			}
 
@@ -4053,7 +4053,7 @@ Mods: {
 			}
 
 			WitchkingPants: {
-				DisplayName: Штаны Короля-Чародея
+				DisplayName: Поножи Михрана
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4064,7 +4064,7 @@ Mods: {
 			}
 
 			WitchkingHelmet: {
-				DisplayName: Шлем Короля-Чародея
+				DisplayName: Шлем Михрана
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4075,7 +4075,7 @@ Mods: {
 			}
 
 			WitchkingRobe: {
-				DisplayName: Роба Короля-Чародея
+				DisplayName: Роба Михрана
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4301,7 +4301,7 @@ Mods: {
 			}
 
 			WitchkingBag: {
-				DisplayName: Мешок с сокровищами (Король-Чародей)
+				DisplayName: Мешок с сокровищами (Михран)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4673,11 +4673,11 @@ Mods: {
 			}
 
 			MasterRing: {
-				DisplayName: Кольцо повелителя
+				DisplayName: Exile's Ring
 				Tooltip:
 					'''
-					Это кольцо обрекает на вечные муки тех, кто поддался его коварной и злой силе.
-					Призывает Короля-чародея, который откликнется на зов кольца.
+					It bears the seal of a kingdom destroyed from within.
+					Призывает Михрана.
 					'''
 			}
 
@@ -7278,7 +7278,7 @@ Mods: {
 				Tooltip:
 					'''
 					Связанный с землёй клинок, способный разрушать некоторые магические защиты
-					[c/ffbf00:Наносит 2-кратный урон королю-чародею и рассеивает защитный щит короля-чародея]
+					[c/ffbf00:Наносит 2-кратный урон Михрану и рассеивает защитный щит Михрана]
 					'''
 			}
 
@@ -7406,8 +7406,12 @@ Mods: {
 			}
 
 			WitchkingsSword: {
-				DisplayName: Меч Короля-Чародея
-				Tooltip: Накладывает 1-2 случайных дебаффа при попадании
+				DisplayName: Sword of the Willing Exile
+				Tooltip:
+					'''
+					Накладывает 1-2 случайных дебаффа при попадании
+					A gift from Zahir.
+					'''
 			}
 
 			AbyssalFang: {
@@ -7558,11 +7562,11 @@ Mods: {
 			}
 
 			BarrowBlade: {
-				DisplayName: Клинок Кургана
+				DisplayName: Cairn Blade
 				Tooltip:
 					'''
-					Невидимый клинок, созданный с помощью заклинаний невероятной силы.
-					[c/ffbf00:Рассеивает защитный щит короля-чародея.]
+					Made to kill Mihran, by a city that had heard he was coming.
+					[c/ffbf00:Рассеивает защитный щит Михрана.]
 					Ночь раскрывает его связь с Бездной...
 					У него есть шанс распространить Ихор на тех, кого он пронзает.
 					'''
@@ -9048,13 +9052,14 @@ Mods: {
 			}
 
 			MorgulBlade: {
-				DisplayName: Клинок Моргула
+				DisplayName: Charnel Blade
 				Tooltip:
 					'''
 					Увеличивает в два раза максимальное количество ваших миньонов и часовых
-					Хлысты вызывают отравление Моргулом
+					Хлысты накладывают Charnel Rot
 					{$CommonItemTooltip.Summon.BadDmgMult}
 					{$CommonItemTooltip.Summon.BadTagStrengthMult@1}
+					Mihran used it when there were too many for the mace.
 					'''
 			}
 
@@ -9169,7 +9174,7 @@ Mods: {
 				DisplayName: Заколдованный титанит
 				Tooltip:
 					'''
-					Форма титанита, искажённая магией моргулов
+					Titanite left too long in the dark at the bottom of the world.
 					Отражая дух, он излучает странную тень
 					'''
 			}
@@ -9510,8 +9515,12 @@ Mods: {
 			}
 
 			WitchkingMace: {
-				DisplayName: Булава Короля—Чародея
-				Tooltip: Накладывает 1 случайный дебафф хлыстов при ударе
+				DisplayName: Булава Михрана
+				Tooltip:
+					'''
+					Накладывает 1 случайный дебафф хлыстов при ударе
+					His sons were the first to die by it.
+					'''
 			}
 
 			TaintedBow: {
@@ -10140,17 +10149,17 @@ Mods: {
 
 			BarrowWightPhantomHelm: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Phantom Helm
+				// DisplayName: Cairn Phantom Helm
 			}
 
 			BarrowWightPhantomArmor: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Phantom Armor
+				// DisplayName: Cairn Phantom Armor
 			}
 
 			BarrowWightPhantomShroud: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Phantom Shroud
+				// DisplayName: Cairn Phantom Shroud
 			}
 
 			ForgottenWarriorHelm: {
@@ -10414,7 +10423,7 @@ Mods: {
 
 			EnemyBarrowWightSword: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Sword
+				// DisplayName: Cairn Wight Sword
 			}
 
 			EnemyDarkrootHalberd: {
@@ -10896,8 +10905,8 @@ Mods: {
 			}
 
 			WitchkingsGrasp: {
-				DisplayName: Хватка Короля-Чародея
-				Description: Ты не уйдёшь.
+				DisplayName: Хватка Михрана
+				Description: You will live again.
 			}
 
 			WeightOfShadow: {
@@ -11303,8 +11312,8 @@ Mods: {
 			}
 
 			BarrowWightBuff: {
-				DisplayName: Умертвие
-				Description: Умертвие будет сражаться за тебя
+				DisplayName: Cairn Wight
+				Description: Cairn Wight будет сражаться за тебя
 			}
 
 			CrystalShield: {
@@ -11758,7 +11767,7 @@ Mods: {
 
 			MorgulPoisoning: {
 				Description: ""
-				DisplayName: Отравление Моргулом
+				DisplayName: Charnel Rot
 			}
 
 			DefenseCrush: {
@@ -11768,12 +11777,12 @@ Mods: {
 
 			WitchkingMaceDebuff: {
 				Description: Mods.tsorcRevamp.Buffs.WitchkingMaceDebuff.Description
-				DisplayName: Дебафф булавы Короля-Чародея
+				DisplayName: Дебафф булавы Михрана
 			}
 
 			WitchkingCurse: {
 				Description: Mods.tsorcRevamp.Buffs.WitchkingCurse.Description
-				DisplayName: Проклятие Короля-Чародея
+				DisplayName: Проклятие Михрана
 			}
 
 			PilgrimSpontoonBuff: {
@@ -11816,7 +11825,7 @@ Mods: {
 			}
 
 			WitchkingScreamCooldown: {
-				DisplayName: Перезарядка вопля Короля-Чародея
+				DisplayName: Перезарядка вопля Михрана
 				Description: Вы не можете прокричать снова, пока она не закончится
 			}
 
@@ -12031,8 +12040,8 @@ Mods: {
 			// WitchkingVoidFlame.DisplayName: Void Flame
 			// WitchkingFireWall.DisplayName: Hellfire Wall
 			// WitchkingDeathSkull.DisplayName: Unmaking Skull
-			// WitchkingMaceWhip.DisplayName: Witchking's Mace
-			// WitchkingGrondMace.DisplayName: Grond's Toll
+			// WitchkingMaceWhip.DisplayName: Mihran's Mace
+			// WitchkingGrondMace.DisplayName: The King's Toll
 			// WitchkingVoidShockwave.DisplayName: Void Shockwave
 			// WitchkingBlightMire.DisplayName: Blight Mire
 			// BloodKnightRainArrow.DisplayName: Blood Rain Arrow
@@ -12515,7 +12524,7 @@ Mods: {
 			ShatteredMoonlight.DisplayName: Разбитый лунный свет
 			Shockwave.DisplayName: Ударная волна
 			BarbarousThornBladeProjectile.DisplayName: Варварский шип
-			BarrowBladeProjectile.DisplayName: Лезвие для тачки
+			BarrowBladeProjectile.DisplayName: Cairn Blade
 			ClaiomhSolaisProjectile.DisplayName: Легкий коготь
 			LaevateinnProjectile.DisplayName: Лаэватейн
 			WyrmkillerProjectile.DisplayName: Убийца змей
@@ -12571,7 +12580,7 @@ Mods: {
 			SamuraiBeetle.DisplayName: Жук-самурай
 			GaleForceProjectile.DisplayName: Галактическая сила
 			ShatteredReflectionProjectile.DisplayName: Разбитое вдребезги отражение
-			BarrowWightMinion.DisplayName: Миньон Бэрроу Уайт
+			BarrowWightMinion.DisplayName: Cairn Wight Minion
 			NullSpriteBeam.DisplayName: Нулевой луч
 			PhoenixBoom.DisplayName: Бум в Фениксе
 			PhoenixBoomCrit.DisplayName: Взрыв в Фениксе Критичен
@@ -12788,7 +12797,7 @@ Mods: {
 			DrakarthusProjectile.DisplayName: Снаряд Дракартуса
 			HostileFreezeBolt.DisplayName: Враждебный замораживающий снаряд
 			DivineBoltProjectile.DisplayName: Божественный снаряд
-			WitchkingMaceProjectile.DisplayName: Снаряд булавы Короля-чародея
+			WitchkingMaceProjectile.DisplayName: Снаряд булавы Михрана
 			SpearOfMage.DisplayName: Копьё мага
 			RedLightning.DisplayName: Красная молния
 			PurpleMagicProj.DisplayName: Фиолетовый магический снаряд
@@ -13147,8 +13156,8 @@ Mods: {
 			// PinwheelBallOfFire.DisplayName: Pinwheel Ball Of Fire
 			// AshenLordDragon.DisplayName: Ashen Lord Dragon
 			// ASOL13Dragon.DisplayName: A S O L13 Dragon
-			// BarrowWightBreath.DisplayName: Barrow Wight Breath
-			// BarrowWightStrike.DisplayName: Barrow Wight Strike
+			// BarrowWightBreath.DisplayName: Cairn Wight Breath
+			// BarrowWightStrike.DisplayName: Cairn Wight Strike
 			// CursedDragonPoisonFlask.DisplayName: Cursed Dragon Poison Flask
 			// ForgottenKnightSpear.DisplayName: Forgotten Knight Spear
 			// ForgottenWarriorRecallAxe.DisplayName: Forgotten Warrior Recall Axe
@@ -13175,7 +13184,7 @@ Mods: {
 			// HellkiteDrakeLongFlame.DisplayName: Hellkite Drake Flame
 			// TibianAmazonKnife.DisplayName: Tibian Amazon Knife
 			// TibianValkyrieJavelin.DisplayName: Tibian Valkyrie Javelin
-			// WitchkingHellfireFlame.DisplayName: Witchking Hellfire Flame
+			// WitchkingHellfireFlame.DisplayName: Mihran's Hellfire Flame
 			// KnightDebuffPulseWave.DisplayName: Knight Debuff Pulse Wave
 			// BasiliskBiteHitbox.DisplayName: Basilisk Bite Hitbox
 			// LurkerClawStrike.DisplayName: Lurker Claw Strike
@@ -13215,7 +13224,7 @@ Mods: {
 			// ElementalFireball.DisplayName: Elemental Fireball
 			// LethalTempoBolt.DisplayName: Lethal Tempo Bolt
 			// NitoSlamCloud.DisplayName: Ossric's Slam Cloud
-			// WitchkingMaceFlail.DisplayName: Witchking Mace Flail
+			// WitchkingMaceFlail.DisplayName: Mihran's Mace Flail
 			// EaterToxicGlob.DisplayName: Eater Toxic Glob
 			// CausticMawAcidPoolProj.DisplayName: Caustic Maw Acid Pool Proj
 			// CausticMawProj.DisplayName: Caustic Maw Proj
@@ -13656,10 +13665,12 @@ Mods: {
 			// SeathTheScalelessTail.DisplayName: Varaq, the Sleepless Scholar
 
 			Witchking: {
-				DisplayName: Король-чародей
-				DespawnHandler: Король-чародей требует ещё одну жертву...
+				DisplayName: Mihran, the Willing Exile
+				DespawnHandler: Mihran keeps your soul with the others...
 				Immune: Иммунитет!
-				Restore: Отчаянно крича, Король-чародей восстанавливает свои щиты, готовясь к финальной схватке!
+				Restore: Mihran screams, and the dead close around him once more.
+				Intro: Mihran: I gave them my wife, my sons, and every soul in my kingdom. They will all live again. So will you.
+				Defeated: Mihran: Are they awake yet?
 			}
 
 			TestBoss: {
@@ -13759,7 +13770,7 @@ Mods: {
 				Death: Иллюзия Аттрайдиса была побеждена
 			}
 
-			BarrowWight.DisplayName: Умертвие
+			BarrowWight.DisplayName: Cairn Wight
 			BasiliskShifter.DisplayName: Василиск-оборотень
 			BasiliskWalker.DisplayName: Ходячий василиск
 			BlackKnight.DisplayName: Черный рыцарь
@@ -13851,8 +13862,8 @@ Mods: {
 				DespawnHandler: Демон бездны поглотил тебя своей плотью...
 			}
 
-			BarrowWightNemesis.DisplayName: Заклятый враг Умертвия
-			BarrowWightPhantom.DisplayName: Призрак Умертвия
+			BarrowWightNemesis.DisplayName: Cairn Nemesis
+			BarrowWightPhantom.DisplayName: Cairn Phantom
 			BasiliskHunter.DisplayName: Василиск охотник
 			CorruptedElemental.DisplayName: Элементаль порчи
 			CorruptedHornet.DisplayName: Шершень порчи
@@ -14557,20 +14568,20 @@ Mods: {
 					'''
 				WitchkingHint:
 					'''
-					Духи рассказали мне о другом существе, которое вместо того, чтобы сбежать из Бездны, сделало её своим обиталищем: Короле-чародее.
-					Он не связан с Захиром, но у него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
-					Ты найдёшь его к востоку от скрытой завесы прошлого человечества, в пепельных пещерах Бездны.
+					The spirits speak of a king who sought the Ashen Caves, where the veil between this world and the Abyss is thinnest.
+					He has been waiting for the Abyss to reopen, to claim what the Ancients once promised him.
+					Killing him won't close the Abyss, but he holds the key to the Wyvern Mage's glass prison. Bring a blade that can shatter magical wards.
 					'''
 				RemixWitchkingHint:
 					'''
-					Духи рассказали мне о другом существе, которое вместо того, чтобы сбежать из Бездны, сделало её своим обиталищем: Короле-чародее.
-					Он не связан с Захиром, но у него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
+					Духи рассказали мне о другом существе, которое вместо того, чтобы сбежать из Бездны, сделало её своим обиталищем: Михране.
+					У него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
 					К востоку от скрытой завесы прошлого человечества, в Моргул-Фелеге, в глубинах теней, ты найдёшь его.
 					'''
 				WyvernMageShadowHint:
 					'''
-					{0}, Я почувствовал пульсацию запретной магии в сапфире, который ты получил от Короля-чародея. Маг виверн... жив
-					Сходи в его крепость ещё раз и посмотри, что ты сможешь найти. Он должен быть убит навсегда, если мы хотим когда-нибудь встретиться с Захиром в бою.
+					{0}, I sensed a pulse of forbidden magic from the Sapphire you took from Mihran. The Wyvern Mage made a copy of himself, with a body shaped from the Abyss.
+					The Abyss can't close while it still exists. Go to his fortress again and see what you can find.
 					'''
 				WyvernMageNotKilledHint:
 					'''
@@ -14716,11 +14727,9 @@ Mods: {
 					'''
 				AdvModeSHMQuote4:
 					'''
-					Есть кое-что, что вам следует знать о тёмном существе, которое сейчас бродит по этим землям,
-					известном как [c/383838:Король-чародей].
-					Король-чародей защищён тёмными заклинаниями, что делает его практически неуязвимым, но я слышал, что
-					[c/f53d0a:Лейла] и некоторые [c/cffffa:Призраки], которые бродят по небесам, по слухам, обладают клинками, наполненными свирепой магией.
-					[c/fcff00:Клинок кургана] может оказаться достаточно сильным, чтобы разрушить его защиту...
+					There is something else you should know. [c/383838:Mihran] was a king once. There is no one left from his kingdom to tell you about him.
+					Dark spells protect him, but [c/f53d0a:Layla] and certain [c/cffffa:Phantoms] that roam the skies are said to carry blades of fierce magic.
+					[c/fcff00:The Cairn Blade] may be strong enough to break his protection...
 					'''
 				/* RemixAdvModeSHMQuoteCHAOS:
 					'''
@@ -14748,14 +14757,14 @@ Mods: {
 				SandboxSHMQuote3:
 					'''
 					Однако победить [c/ffbf00:Халида] будет невозможно без некоторых знаний.
-					Чтобы найти его, ты должен разыскать [c/383838:Короля-чародея] и вернуть ему тёмное кольцо,
+					Чтобы найти его, ты должен разыскать [c/383838:Михрана] и вернуть ему тёмное кольцо,
 					SandboxSHMQuote3: которое он обронил.
 					Иногда он будет появляться по ночам, а чаще - глубже под землей, особенно в темницах.
 					Однако самый надежный способ найти его - это самому спуститься в Бездну, используя кольцо Ковенанта Халида.
 					'''
 				SandboxSHMQuote4:
 					'''
-					[c/383838:Король-чародей] защищён тёмными заклинаниями, но я слышал, что
+					[c/383838:Михран] защищён тёмными заклинаниями, но я слышал, что
 					[c/cffffa:Лейла] и некоторые [c/cffffa:призраки], которые бродят по небесам, по слухам, владеют клинками, обладающими сильной магией.
 					Такой клинок может оказаться достаточно сильным, чтобы разрушить его защиту...
 					'''
@@ -15212,7 +15221,7 @@ Mods: {
 			"Wings of Seath speed toggle.DisplayName": Переключение скорости крыльев Варака
 			Shunpo.DisplayName: Поступь
 			"Krakens Cast.DisplayName": Применение кракена
-			"Witchking Scream.DisplayName": Вопль Короля-чародея
+			"Witchking Scream.DisplayName": Вопль Михрана
 			"Print Position.DisplayName": Положение печати (только в режиме отладки)
 			// "Open Storage.DisplayName": Open Storage
 			// "2nd Slot.DisplayName": 2nd Slot
@@ -15949,8 +15958,8 @@ Mods: {
 			}
 
 			SlayerWitchking: {
-				// FriendlyName: Bane of Humanity
-				// Description: Defeat the Witchking, a fallen king who has become a wraith wandering in the dark depths.
+				FriendlyName: The Willing Exile
+				Description: Defeat Mihran, who gave his kingdom to the gods.
 			}
 
 			SlayerOccultist: {

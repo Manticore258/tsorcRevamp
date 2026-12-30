@@ -111,7 +111,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
         }
 
         #region Puppet loadout
-        protected override string InvaderTitle => "Barrow Wight Phantom";
+        protected override string InvaderTitle => "Cairn Phantom";
         protected override bool AnnounceInvasion => false;
         protected override bool AnnounceInvaderDefeat => false;
         public override bool UsesPuppetDifficultyScaling => false;

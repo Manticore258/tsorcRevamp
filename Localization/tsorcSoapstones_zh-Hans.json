@@ -623,7 +623,7 @@
   "category": "lore"
 }
 {
-  "text": "- 你发现了灰烬洞窟，巫师王的藏身巢穴 -",
+  "text": "- 你发现了灰烬洞窟，米赫兰的藏身巢穴 -",
   "tileX": 3040,
   "tileY": 1819,
   "textWidth": 350,
@@ -720,7 +720,7 @@
   "category": "hint,location"
 }
 {
-  "text": "一个深渊中的声音对你耳语： --NEWLINE   --NEWLINE \u0022巫王和哈立德被特殊的魔法护盾包裹，唯有巴罗之刃…\u0022",
+  "text": "一个深渊中的声音对你耳语： --NEWLINE   --NEWLINE \u0022米赫兰和哈立德被特殊的魔法护盾包裹，唯有 Cairn Blade…\u0022",
   "tileX": 3343,
   "tileY": 1782,
   "textWidth": 500,

@@ -32,7 +32,7 @@ namespace tsorcRevamp.NPCs.Enemies
             PlungeLanding, WallSink, WallTravel, WallTell, WallEmerge, BreathTell, BreathStream, Recovery
         }
 
-        private const string CutName = "Barrow Cut";
+        private const string CutName = "Cairn Cut";
         private const string PassingName = "Passing Cut";
         private const string AmbushName = "Wall Ambush Cut";
         private const int CutAttackTicks = 50;
@@ -83,7 +83,7 @@ namespace tsorcRevamp.NPCs.Enemies
         protected virtual float DriftSpeed => 2.8f;
         protected virtual float LungeDistanceCap => 320f;
         protected virtual int CutExpertDamage => 60; // Legacy contact 30, doubled by Expert before defense.
-        protected override string InvaderTitle => "Barrow Wight";
+        protected override string InvaderTitle => "Cairn Wight";
         protected override bool AnnounceInvasion => false;
         protected override bool AnnounceInvaderDefeat => false;
         public override bool UsesPuppetDifficultyScaling => false;

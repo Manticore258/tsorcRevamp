@@ -18,7 +18,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
     public class BarrowWightNemesis : BarrowWightBase
     {
         protected override bool IsNemesis => true;
-        protected override string InvaderTitle => "Barrow Wight Nemesis";
+        protected override string InvaderTitle => "Cairn Nemesis";
         protected override float DriftSpeed => 3.4f;
         protected override float LungeDistanceCap => 360f;
         protected override int CutExpertDamage => 116;

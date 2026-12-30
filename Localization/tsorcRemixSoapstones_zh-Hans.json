@@ -44,7 +44,7 @@
   "category": "lore,location"
 }
 {
-  "text": "一个深渊中的声音对你耳语： --NEWLINE   --NEWLINE \u0022巫王和哈立德被特殊的魔法护盾包裹，唯有巴罗之刃…\u0022",
+  "text": "一个深渊中的声音对你耳语： --NEWLINE   --NEWLINE \u0022米赫兰和哈立德被特殊的魔法护盾包裹，唯有 Cairn Blade…\u0022",
   "tileX": 216,
   "tileY": 1924,
   "textWidth": 500,
@@ -495,7 +495,7 @@
   "category": "hint,location"
 }
 {
-  "text": "Miakoda：\u0022瑞德，你可曾听闻恶魔守护者？它们的领袖似乎就蛰伏在此埋伏我们…\u0022 --NEWLINE   --NEWLINE 瑞德：\u0022当然，他们的恶名我早已听腻。千百年来，这些可怖之物肆虐人间太久。 --NEWLINE   --NEWLINE 瑞德：今日我誓要在此斩杀其首领巫师王，一劳永逸地终结这一切…\u0022",
+  "text": "Miakoda：\u0022瑞德，你可曾听闻恶魔守护者？它们的领袖似乎就蛰伏在此埋伏我们…\u0022 --NEWLINE   --NEWLINE 瑞德：\u0022当然，他们的恶名我早已听腻。千百年来，这些可怖之物肆虐人间太久。 --NEWLINE   --NEWLINE 瑞德：今日我誓要在此斩杀其首领米赫兰，一劳永逸地终结这一切…\u0022",
   "tileX": 2063,
   "tileY": 1886,
   "textWidth": 590,
@@ -663,7 +663,7 @@
   "category": "lore"
 }
 {
-  "text": "这扇门后是巫师王的巢穴，当你看到前方的黑暗时，你会感到恐惧。",
+  "text": "这扇门后是米赫兰的巢穴，当你看到前方的黑暗时，你会感到恐惧。",
   "tileX": 3040,
   "tileY": 1819,
   "textWidth": 490,

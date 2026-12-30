@@ -783,7 +783,7 @@ Mods: {
 			AbyssPortal: default
 			Gwyn: 扎希尔已苏醒，将你的旅程推向终焉...
 			GrandOccultist: 乌拉席露大秘术师将杀死你...
-			Witchking: 巫师王已经在等你...
+			Witchking: Something has waited here for a very long time...
 			// Blight: The Godswarm surfaces from the ocean!
 			Chaos: 混沌已经进入这个维度！
 			WyvernMageShadow: 飞龙法师堕魂已经从他的桎梏中释放！
@@ -4089,7 +4089,7 @@ Mods: {
 			}
 
 			WitchkingPants: {
-				DisplayName: 巫师王裤子
+				DisplayName: 米赫兰护胫
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4100,7 +4100,7 @@ Mods: {
 			}
 
 			WitchkingHelmet: {
-				DisplayName: 巫师王帽子
+				DisplayName: 米赫兰头盔
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4111,7 +4111,7 @@ Mods: {
 			}
 
 			WitchkingRobe: {
-				DisplayName: 巫师王长袍
+				DisplayName: 米赫兰长袍
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4120,7 +4120,7 @@ Mods: {
 					降低受影响敌人的伤害、防御与速度，并在短时间内对其持续造成显著伤害
 					'''
 				Keybind1: "按 "
-				Keybind2: " 释放巫师尖啸来削弱附近的敌人"
+				Keybind2: " 释放米赫兰尖啸来削弱附近的敌人"
 				// Keybind3: " to let out a terrifying scream that affects and confuses enemies in a radius"
 			}
 
@@ -4338,7 +4338,7 @@ Mods: {
 			}
 
 			WitchkingBag: {
-				DisplayName: 宝藏袋（巫师王）
+				DisplayName: 宝藏袋（米赫兰）
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4710,11 +4710,11 @@ Mods: {
 			}
 
 			MasterRing: {
-				DisplayName: 大师之戒
+				DisplayName: Exile's Ring
 				Tooltip:
 					'''
-					此戒乃堕落之引，凡受其邪恶魔力蛊惑者，必遭永劫
-					可召唤巫师王，彼当应戒律之召而至
+					It bears the seal of a kingdom destroyed from within.
+					召唤米赫兰
 					'''
 			}
 
@@ -7313,7 +7313,7 @@ Mods: {
 				Tooltip:
 					'''
 					一柄被遗忘的接壤尘世的神兵，用来破除一些魔法护障
-					[c/ffbf00:对巫师王造成 2 倍伤害并击碎巫师王的防御护盾]
+					[c/ffbf00:对米赫兰造成 2 倍伤害并击碎米赫兰的防御护盾]
 					'''
 			}
 
@@ -7441,8 +7441,12 @@ Mods: {
 			}
 
 			WitchkingsSword: {
-				DisplayName: 巫师王之剑
-				Tooltip: 攻击敌人对其施加 1-2 种随机的减益
+				DisplayName: Sword of the Willing Exile
+				Tooltip:
+					'''
+					攻击敌人对其施加 1-2 种随机的减益
+					A gift from Zahir.
+					'''
 			}
 
 			AbyssalFang: {
@@ -7593,11 +7597,11 @@ Mods: {
 			}
 
 			BarrowBlade: {
-				DisplayName: 巴罗之刃
+				DisplayName: Cairn Blade
 				Tooltip:
 					'''
-					一把无形的剑，承载了强大的魔法
-					[c/ffbf00:驱散巫师王的防御护盾]
+					Made to kill Mihran, by a city that had heard he was coming.
+					[c/ffbf00:驱散米赫兰的防御护盾]
 					黑夜揭示了它与深渊的联系...
 					有几率把灵液传染给被它刺穿的人
 					'''
@@ -9084,13 +9088,14 @@ Mods: {
 			}
 
 			MorgulBlade: {
-				DisplayName: 魔古尔剑
+				DisplayName: Charnel Blade
 				Tooltip:
 					'''
 					你的召唤物栏位和哨兵栏位变多一倍
-					鞭子施加魔古尔剧毒
+					鞭子施加 Charnel Rot
 					{$CommonItemTooltip.Summon.BadDmgMult}
 					{$CommonItemTooltip.Summon.BadTagStrengthMult@1}
+					Mihran used it when there were too many for the mace.
 					'''
 			}
 
@@ -9205,7 +9210,7 @@ Mods: {
 				DisplayName: 魅钛矿
 				Tooltip:
 					'''
-					一种被魔古尔邪术腐化的钛石
+					Titanite left too long in the dark at the bottom of the world.
 					其映照灵魂，散发出诡谲暗影
 					'''
 			}
@@ -9546,8 +9551,12 @@ Mods: {
 			}
 
 			WitchkingMace: {
-				DisplayName: 巫师王权杖
-				Tooltip: 每次攻击随机施加1个鞭子减益
+				DisplayName: 米赫兰权杖
+				Tooltip:
+					'''
+					每次攻击随机施加1个鞭子减益
+					His sons were the first to die by it.
+					'''
 			}
 
 			TaintedBow: {
@@ -10176,17 +10185,17 @@ Mods: {
 
 			BarrowWightPhantomHelm: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Phantom Helm
+				// DisplayName: Cairn Phantom Helm
 			}
 
 			BarrowWightPhantomArmor: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Phantom Armor
+				// DisplayName: Cairn Phantom Armor
 			}
 
 			BarrowWightPhantomShroud: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Phantom Shroud
+				// DisplayName: Cairn Phantom Shroud
 			}
 
 			ForgottenWarriorHelm: {
@@ -10450,7 +10459,7 @@ Mods: {
 
 			EnemyBarrowWightSword: {
 				// Tooltip: ""
-				// DisplayName: Barrow Wight Sword
+				// DisplayName: Cairn Wight Sword
 			}
 
 			EnemyDarkrootHalberd: {
@@ -10932,8 +10941,8 @@ Mods: {
 			}
 
 			WitchkingsGrasp: {
-				DisplayName: 巫师王之钩
-				Description: 你无法逃脱
+				DisplayName: 米赫兰之钩
+				Description: You will live again.
 			}
 
 			WeightOfShadow: {
@@ -11339,8 +11348,8 @@ Mods: {
 			}
 
 			BarrowWightBuff: {
-				DisplayName: 巴罗·怀特
-				Description: 巴罗·怀特将为你而战
+				DisplayName: Cairn Wight
+				Description: Cairn Wight 将为你而战
 			}
 
 			CrystalShield: {
@@ -11794,7 +11803,7 @@ Mods: {
 
 			MorgulPoisoning: {
 				Description: ""
-				DisplayName: 魔古尔剧毒
+				DisplayName: Charnel Rot
 			}
 
 			DefenseCrush: {
@@ -11804,12 +11813,12 @@ Mods: {
 
 			WitchkingMaceDebuff: {
 				Description: ""
-				DisplayName: 巫师王权记
+				DisplayName: 米赫兰权记
 			}
 
 			WitchkingCurse: {
 				Description: ""
-				DisplayName: 巫师王诅咒
+				DisplayName: 米赫兰诅咒
 			}
 
 			PilgrimSpontoonBuff: {
@@ -11852,8 +11861,8 @@ Mods: {
 			}
 
 			WitchkingScreamCooldown: {
-				DisplayName: 巫师尖啸冷却
-				Description: 冷却结束前你无法使用巫师尖啸
+				DisplayName: 米赫兰尖啸冷却
+				Description: 冷却结束前你无法使用米赫兰尖啸
 			}
 
 			AbyssalSinking: {
@@ -12067,8 +12076,8 @@ Mods: {
 			// WitchkingVoidFlame.DisplayName: Void Flame
 			// WitchkingFireWall.DisplayName: Hellfire Wall
 			// WitchkingDeathSkull.DisplayName: Unmaking Skull
-			// WitchkingMaceWhip.DisplayName: Witchking's Mace
-			// WitchkingGrondMace.DisplayName: Grond's Toll
+			// WitchkingMaceWhip.DisplayName: Mihran's Mace
+			// WitchkingGrondMace.DisplayName: The King's Toll
 			// WitchkingVoidShockwave.DisplayName: Void Shockwave
 			// WitchkingBlightMire.DisplayName: Blight Mire
 			// BloodKnightRainArrow.DisplayName: Blood Rain Arrow
@@ -12551,7 +12560,7 @@ Mods: {
 			ShatteredMoonlight.DisplayName: 破碎月光
 			Shockwave.DisplayName: 震荡波
 			BarbarousThornBladeProjectile.DisplayName: 野蛮刺刃
-			BarrowBladeProjectile.DisplayName: 巴罗之刃
+			BarrowBladeProjectile.DisplayName: Cairn Blade
 			ClaiomhSolaisProjectile.DisplayName: 克拉乌·索拉斯
 			LaevateinnProjectile.DisplayName: 莱瓦汀
 			WyrmkillerProjectile.DisplayName: 屠龙者
@@ -12607,7 +12616,7 @@ Mods: {
 			SamuraiBeetle.DisplayName: 圣甲虫武士
 			GaleForceProjectile.DisplayName: 极风之弦
 			ShatteredReflectionProjectile.DisplayName: 碎镜反射
-			BarrowWightMinion.DisplayName: 巴罗怀特仆从
+			BarrowWightMinion.DisplayName: Cairn Wight Minion
 			NullSpriteBeam.DisplayName: 虚线
 			PhoenixBoom.DisplayName: 凤凰冲击波
 			PhoenixBoomCrit.DisplayName: 凤凰冲击波暴击
@@ -12824,7 +12833,7 @@ Mods: {
 			DrakarthusProjectile.DisplayName: Drakarthus Projectile
 			HostileFreezeBolt.DisplayName: Hostile Freeze Bolt
 			DivineBoltProjectile.DisplayName: Divine Bolt Projectile
-			WitchkingMaceProjectile.DisplayName: 巫师王权记
+			WitchkingMaceProjectile.DisplayName: 米赫兰权记
 			SpearOfMage.DisplayName: 奥术之矛
 			RedLightning.DisplayName: Red Lightning
 			PurpleMagicProj.DisplayName: Purple Magic Proj
@@ -13183,8 +13192,8 @@ Mods: {
 			// PinwheelBallOfFire.DisplayName: Pinwheel Ball Of Fire
 			// AshenLordDragon.DisplayName: Ashen Lord Dragon
 			// ASOL13Dragon.DisplayName: A S O L13 Dragon
-			// BarrowWightBreath.DisplayName: Barrow Wight Breath
-			// BarrowWightStrike.DisplayName: Barrow Wight Strike
+			// BarrowWightBreath.DisplayName: Cairn Wight Breath
+			// BarrowWightStrike.DisplayName: Cairn Wight Strike
 			// CursedDragonPoisonFlask.DisplayName: Cursed Dragon Poison Flask
 			// ForgottenKnightSpear.DisplayName: Forgotten Knight Spear
 			// ForgottenWarriorRecallAxe.DisplayName: Forgotten Warrior Recall Axe
@@ -13211,7 +13220,7 @@ Mods: {
 			// HellkiteDrakeLongFlame.DisplayName: Hellkite Drake Flame
 			// TibianAmazonKnife.DisplayName: Tibian Amazon Knife
 			// TibianValkyrieJavelin.DisplayName: Tibian Valkyrie Javelin
-			// WitchkingHellfireFlame.DisplayName: Witchking Hellfire Flame
+			// WitchkingHellfireFlame.DisplayName: Mihran's Hellfire Flame
 			// KnightDebuffPulseWave.DisplayName: Knight Debuff Pulse Wave
 			// BasiliskBiteHitbox.DisplayName: Basilisk Bite Hitbox
 			// LurkerClawStrike.DisplayName: Lurker Claw Strike
@@ -13251,7 +13260,7 @@ Mods: {
 			// ElementalFireball.DisplayName: Elemental Fireball
 			// LethalTempoBolt.DisplayName: Lethal Tempo Bolt
 			// NitoSlamCloud.DisplayName: Ossric's Slam Cloud
-			// WitchkingMaceFlail.DisplayName: Witchking Mace Flail
+			// WitchkingMaceFlail.DisplayName: Mihran's Mace Flail
 			// EaterToxicGlob.DisplayName: Eater Toxic Glob
 			// CausticMawAcidPoolProj.DisplayName: Caustic Maw Acid Pool Proj
 			// CausticMawProj.DisplayName: Caustic Maw Proj
@@ -13692,10 +13701,12 @@ Mods: {
 			// SeathTheScalelessTail.DisplayName: Varaq, the Sleepless Scholar
 
 			Witchking: {
-				DisplayName: 巫师王
-				DespawnHandler: 巫师王索求下一个受害者...
+				DisplayName: Mihran, the Willing Exile
+				DespawnHandler: Mihran keeps your soul with the others...
 				Immune: 免疫！
-				Restore: 随着一声绝望的咆哮，巫师王重铸护盾，最终的死斗开始了！
+				Restore: Mihran screams, and the dead close around him once more.
+				Intro: Mihran: I gave them my wife, my sons, and every soul in my kingdom. They will all live again. So will you.
+				Defeated: Mihran: Are they awake yet?
 			}
 
 			TestBoss: {
@@ -13795,7 +13806,7 @@ Mods: {
 				Death: 阿卓迪斯幻象被击败了...
 			}
 
-			BarrowWight.DisplayName: 巴罗·怀特
+			BarrowWight.DisplayName: Cairn Wight
 			BasiliskShifter.DisplayName: 变形蛇怪
 			BasiliskWalker.DisplayName: 蛇形漫步者
 			BlackKnight.DisplayName: 黑骑士
@@ -13887,8 +13898,8 @@ Mods: {
 				DespawnHandler: 渊古恶魔将你融进了血肉...
 			}
 
-			BarrowWightNemesis.DisplayName: 巴罗·怀特·复仇女神
-			BarrowWightPhantom.DisplayName: 巴罗·怀特·幻影
+			BarrowWightNemesis.DisplayName: Cairn Nemesis
+			BarrowWightPhantom.DisplayName: Cairn Phantom
 			BasiliskHunter.DisplayName: 蛇影猎手
 			CorruptedElemental.DisplayName: 堕落元素
 			CorruptedHornet.DisplayName: 堕落黄蜂
@@ -14595,20 +14606,20 @@ Mods: {
 					'''
 				WitchkingHint:
 					'''
-					精灵们向我揭示另一位存在—非但未逃离深渊，反以其为居所的巫师王
-					他与扎希尔无关，却掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
-					在人性幻魔阻隔的隐秘帷幕以东，深渊灰烬洞穴中可寻其踪迹
+					The spirits speak of a king who sought the Ashen Caves, where the veil between this world and the Abyss is thinnest.
+					He has been waiting for the Abyss to reopen, to claim what the Ancients once promised him.
+					Killing him won't close the Abyss, but he holds the key to the Wyvern Mage's glass prison. Bring a blade that can shatter magical wards.
 					'''
 				RemixWitchkingHint:
 					'''
-					精灵们向我揭示另一位存在—非但未逃离深渊，反以其为居所的巫师王
-					他与扎希尔无关，却掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
+					精灵们向我揭示另一位存在—非但未逃离深渊，反以其为居所的米赫兰
+					他掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
 					在人性幻魔阻隔的隐秘帷幕以东，魔古尔遗迹的阴影深处可寻其踪迹
 					'''
 				WyvernMageShadowHint:
 					'''
-					{0}，我从巫师王给你的大蓝玉中感应到禁忌魔法波动，飞龙法师并未消亡...
-					重返其堡垒调查。若要与扎希尔决战，必须彻底消灭他
+					{0}, I sensed a pulse of forbidden magic from the Sapphire you took from Mihran. The Wyvern Mage made a copy of himself, with a body shaped from the Abyss.
+					The Abyss can't close while it still exists. Go to his fortress again and see what you can find.
 					'''
 				WyvernMageNotKilledHint:
 					'''
@@ -14753,11 +14764,9 @@ Mods: {
 					'''
 				AdvModeSHMQuote4:
 					'''
-					关于一个在这些土地上游荡被称为[c/383838:巫师王]的黑暗生物，
-					有一件事你应该知道，
-					[c/383838:巫师王]受到黑暗魔法的保护，使他几乎无敌，但我听说
-					[c/cffffa:Layla]和某些传说在天空中漫游的[c/cffffa:幻影]携带着凶猛的魔法之刃。
-					名为[c/fcff00:巴罗之刃] 的武器或许足以粉碎他的防护屏障...
+					There is something else you should know. [c/383838:Mihran] was a king once. There is no one left from his kingdom to tell you about him.
+					Dark spells protect him, but [c/f53d0a:Layla] and certain [c/cffffa:Phantoms] that roam the skies are said to carry blades of fierce magic.
+					[c/fcff00:The Cairn Blade] may be strong enough to break his protection...
 					'''
 				/* RemixAdvModeSHMQuoteCHAOS:
 					'''
@@ -14785,13 +14794,13 @@ Mods: {
 				SandboxSHMQuote3:
 					'''
 					然而没有一些情报，就不可能打败[c/ffbf00:哈立德]。
-					要找到他，你必须找到[c/383838:巫师王]并拿到他掉落的黑魔法戒指。
+					要找到他，你必须找到[c/383838:米赫兰]并拿到他掉落的黑魔法戒指。
 					他有时会出现在夜间，更经常出现在地下，尤其是地牢里，
 					然而，找到他最可靠的方法是自己佩戴哈立德之约戒指进入深渊。
 					'''
 				SandboxSHMQuote4:
 					'''
-					传说[c/383838:巫师王]受到黑暗魔法的保护，但我听说
+					传说[c/383838:米赫兰]受到黑暗魔法的保护，但我听说
 					[c/cffffa:Layla]和某些传说在天空中漫游的[c/cffffa:幻影]携带着凶猛的魔法之刃。
 					这样强大的武器或许足以粉碎他的防护屏障...
 					'''
@@ -15248,7 +15257,7 @@ Mods: {
 			"Wings of Seath speed toggle.DisplayName": 瓦拉克之翼加速度切换
 			Shunpo.DisplayName: 瞬步
 			"Krakens Cast.DisplayName": 海妖旋风
-			"Witchking Scream.DisplayName": 巫师尖啸
+			"Witchking Scream.DisplayName": 米赫兰尖啸
 			"Print Position.DisplayName": 显示玩家位置
 			// "Open Storage.DisplayName": Open Storage
 			// "2nd Slot.DisplayName": 2nd Slot
@@ -15985,8 +15994,8 @@ Mods: {
 			}
 
 			SlayerWitchking: {
-				// FriendlyName: Bane of Humanity
-				// Description: Defeat the Witchking, a fallen king who has become a wraith wandering in the dark depths.
+				FriendlyName: The Willing Exile
+				Description: Defeat Mihran, who gave his kingdom to the gods.
 			}
 
 			SlayerOccultist: {

@@ -784,7 +784,7 @@ Mods: {
 			AbyssPortal: default
 			Gwyn: Zahir has awoken to bring your journey to its final end...
 			GrandOccultist: The Grand Occultist of Oolacile shall now disembowel you...
-			Witchking: The Witchking has been waiting for you...
+			Witchking: Something has waited here for a very long time...
 			Blight: The Godswarm surfaces from the ocean!
 			Chaos: Chaos has entered this dimension!
 			WyvernMageShadow: The Wyvern Mage has been freed from its cage!
@@ -4083,7 +4083,7 @@ Mods: {
 			}
 
 			WitchkingPants: {
-				DisplayName: Witchking Pants
+				DisplayName: Mihran's Greaves
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4094,7 +4094,7 @@ Mods: {
 			}
 
 			WitchkingHelmet: {
-				DisplayName: Witchking Helmet
+				DisplayName: Mihran's Helm
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4105,7 +4105,7 @@ Mods: {
 			}
 
 			WitchkingRobe: {
-				DisplayName: Witchking Robe
+				DisplayName: Mihran's Robe
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4331,7 +4331,7 @@ Mods: {
 			}
 
 			WitchkingBag: {
-				DisplayName: Treasure Bag (Witchking)
+				DisplayName: Treasure Bag (Mihran, the Willing Exile)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4702,11 +4702,11 @@ Mods: {
 			}
 
 			MasterRing: {
-				DisplayName: Master Ring
+				DisplayName: Exile's Ring
 				Tooltip:
 					'''
-					This ring leads to damnation for those tempted by its treacherous and evil power.
-					Summons the Witchking who will answer the call of the ring.
+					It bears the seal of a kingdom destroyed from within.
+					Summons Mihran.
 					'''
 			}
 
@@ -7313,8 +7313,8 @@ Mods: {
 				Tooltip:
 					'''
 					An earthbound blade, breaking the earth and capable of breaking some magical protections
-					Deals 25% more damage and reduces the enemy's defense while on the ground, 50% more damage against Witchking
-					[c/ffbf00:Dispels the defensive shield of the Witchking]
+					Deals 25% more damage and reduces the enemy's defense while on the ground, 50% more damage against Mihran
+					[c/ffbf00:Dispels the defensive shield of Mihran]
 					'''
 			}
 
@@ -7443,8 +7443,12 @@ Mods: {
 			}
 
 			WitchkingsSword: {
-				DisplayName: Witchking's Sword
-				Tooltip: Inflicts 1-2 random debuffs on-hit
+				DisplayName: Sword of the Willing Exile
+				Tooltip:
+					'''
+					Inflicts 1-2 random debuffs on-hit
+					A gift from Zahir.
+					'''
 			}
 
 			AbyssalFang: {
@@ -7595,11 +7599,11 @@ Mods: {
 			}
 
 			BarrowBlade: {
-				DisplayName: Barrow Blade
+				DisplayName: Cairn Blade
 				Tooltip:
 					'''
-					An invisible blade wrought with spells of a fierce power.
-					[c/ffbf00:Dispels the defensive shield of the Witchking]
+					Made to kill Mihran, by a city that had heard he was coming.
+					[c/ffbf00:Dispels the defensive shield of Mihran]
 					The night reveals its connection to the Abyss...
 					Has a chance to spread Ichor to those it pierces
 					'''
@@ -9092,13 +9096,14 @@ Mods: {
 			}
 
 			MorgulBlade: {
-				DisplayName: Morgul Blade
+				DisplayName: Charnel Blade
 				Tooltip:
 					'''
 					Doubles your maximum amount of minions and sentries
-					Whips inflict Morgul poisoning
+					Whips inflict Charnel Rot
 					{$CommonItemTooltip.Summon.BadDmgMult}
 					{$CommonItemTooltip.Summon.BadTagStrengthMult@1}
+					Mihran used it when there were too many for the mace.
 					'''
 			}
 
@@ -9213,7 +9218,7 @@ Mods: {
 				DisplayName: Bewitched Titanite
 				Tooltip:
 					'''
-					A form of titanite corrupted by morgul magic
+					Titanite left too long in the dark at the bottom of the world.
 					Reflecting the spirit, it emanates a strange shadow
 					'''
 			}
@@ -9559,11 +9564,12 @@ Mods: {
 			}
 
 			WitchkingMace: {
-				DisplayName: Witchking Mace
+				DisplayName: Mihran's Mace
 				Tooltip:
 					'''
 					{$CommonItemTooltip.Whips}
 					Inflicts 1 random whip debuff each hit
+					His sons were the first to die by it.
 					'''
 			}
 
@@ -10198,17 +10204,17 @@ Mods: {
 
 			BarrowWightPhantomHelm: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Phantom Helm
+				DisplayName: Cairn Phantom Helm
 			}
 
 			BarrowWightPhantomArmor: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Phantom Armor
+				DisplayName: Cairn Phantom Armor
 			}
 
 			BarrowWightPhantomShroud: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Phantom Shroud
+				DisplayName: Cairn Phantom Shroud
 			}
 
 			ForgottenWarriorHelm: {
@@ -10472,7 +10478,7 @@ Mods: {
 
 			EnemyBarrowWightSword: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Sword
+				DisplayName: Cairn Wight Sword
 			}
 
 			EnemyDarkrootHalberd: {
@@ -10954,8 +10960,8 @@ Mods: {
 			}
 
 			WitchkingsGrasp: {
-				DisplayName: The Witchking's Grasp
-				Description: You will not escape.
+				DisplayName: Mihran's Grasp
+				Description: You will live again.
 			}
 
 			WeightOfShadow: {
@@ -11361,8 +11367,8 @@ Mods: {
 			}
 
 			BarrowWightBuff: {
-				DisplayName: Barrow Wight
-				Description: The Barrow Wight will fight for you
+				DisplayName: Cairn Wight
+				Description: The Cairn Wight will fight for you
 			}
 
 			CrystalShield: {
@@ -11816,7 +11822,7 @@ Mods: {
 
 			MorgulPoisoning: {
 				Description: ""
-				DisplayName: Morgul Poisoning
+				DisplayName: Charnel Rot
 			}
 
 			DefenseCrush: {
@@ -11826,12 +11832,12 @@ Mods: {
 
 			WitchkingMaceDebuff: {
 				Description: Mods.tsorcRevamp.Buffs.WitchkingMaceDebuff.Description
-				DisplayName: Witchking Mace Debuff
+				DisplayName: Mihran's Mace Debuff
 			}
 
 			WitchkingCurse: {
 				Description: Mods.tsorcRevamp.Buffs.WitchkingCurse.Description
-				DisplayName: Witchking Curse
+				DisplayName: Mihran's Curse
 			}
 
 			PilgrimSpontoonBuff: {
@@ -11870,7 +11876,7 @@ Mods: {
 			}
 
 			WitchkingScreamCooldown: {
-				DisplayName: Witchking Scream Cooldown
+				DisplayName: Mihran's Scream Cooldown
 				Description: You cannot scream again until this runs out
 			}
 
@@ -12085,8 +12091,8 @@ Mods: {
 			WitchkingVoidFlame.DisplayName: Void Flame
 			WitchkingFireWall.DisplayName: Hellfire Wall
 			WitchkingDeathSkull.DisplayName: Unmaking Skull
-			WitchkingMaceWhip.DisplayName: Witchking's Mace
-			WitchkingGrondMace.DisplayName: Grond's Toll
+			WitchkingMaceWhip.DisplayName: Mihran's Mace
+			WitchkingGrondMace.DisplayName: The King's Toll
 			WitchkingVoidShockwave.DisplayName: Void Shockwave
 			WitchkingBlightMire.DisplayName: Blight Mire
 			BloodKnightRainArrow.DisplayName: Blood Rain Arrow
@@ -12569,7 +12575,7 @@ Mods: {
 			ShatteredMoonlight.DisplayName: Shattered Moonlight
 			Shockwave.DisplayName: Shockwave
 			BarbarousThornBladeProjectile.DisplayName: Barbarous Thorn
-			BarrowBladeProjectile.DisplayName: Barrow Blade
+			BarrowBladeProjectile.DisplayName: Cairn Blade
 			ClaiomhSolaisProjectile.DisplayName: Claiomh Solais
 			LaevateinnProjectile.DisplayName: Laevateinn
 			WyrmkillerProjectile.DisplayName: Wyrmkiller
@@ -12625,7 +12631,7 @@ Mods: {
 			SamuraiBeetle.DisplayName: Samurai Beetle
 			GaleForceProjectile.DisplayName: Galeforce
 			ShatteredReflectionProjectile.DisplayName: Shattered Reflection
-			BarrowWightMinion.DisplayName: Barrow Wight Minion
+			BarrowWightMinion.DisplayName: Cairn Wight Minion
 			NullSpriteBeam.DisplayName: Null Beam
 			PhoenixBoom.DisplayName: Phoenix Boom
 			PhoenixBoomCrit.DisplayName: Phoenix Boom Crit
@@ -12842,7 +12848,7 @@ Mods: {
 			DrakarthusProjectile.DisplayName: Drakarthus Projectile
 			HostileFreezeBolt.DisplayName: Hostile Freeze Bolt
 			DivineBoltProjectile.DisplayName: Divine Bolt Projectile
-			WitchkingMaceProjectile.DisplayName: Witchking Mace Projectile
+			WitchkingMaceProjectile.DisplayName: Mihran's Mace Projectile
 			SpearOfMage.DisplayName: Spear Of Mage
 			RedLightning.DisplayName: Red Lightning
 			PurpleMagicProj.DisplayName: Purple Magic Proj
@@ -13201,8 +13207,8 @@ Mods: {
 			PinwheelBallOfFire.DisplayName: Pinwheel Ball Of Fire
 			AshenLordDragon.DisplayName: Ashen Lord Dragon
 			ASOL13Dragon.DisplayName: A S O L13 Dragon
-			BarrowWightBreath.DisplayName: Barrow Wight Breath
-			BarrowWightStrike.DisplayName: Barrow Wight Strike
+			BarrowWightBreath.DisplayName: Cairn Wight Breath
+			BarrowWightStrike.DisplayName: Cairn Wight Strike
 			CursedDragonPoisonFlask.DisplayName: Cursed Dragon Poison Flask
 			ForgottenKnightSpear.DisplayName: Forgotten Knight Spear
 			ForgottenWarriorRecallAxe.DisplayName: Forgotten Warrior Recall Axe
@@ -13229,7 +13235,7 @@ Mods: {
 			HellkiteDrakeLongFlame.DisplayName: Hellkite Drake Flame
 			TibianAmazonKnife.DisplayName: Tibian Amazon Knife
 			TibianValkyrieJavelin.DisplayName: Tibian Valkyrie Javelin
-			WitchkingHellfireFlame.DisplayName: Witchking Hellfire Flame
+			WitchkingHellfireFlame.DisplayName: Mihran's Hellfire Flame
 			KnightDebuffPulseWave.DisplayName: Knight Debuff Pulse Wave
 			BasiliskBiteHitbox.DisplayName: Basilisk Bite Hitbox
 			LurkerClawStrike.DisplayName: Lurker Claw Strike
@@ -13269,7 +13275,7 @@ Mods: {
 			ElementalFireball.DisplayName: Elemental Fireball
 			LethalTempoBolt.DisplayName: Lethal Tempo Bolt
 			NitoSlamCloud.DisplayName: Ossric's Slam Cloud
-			WitchkingMaceFlail.DisplayName: Witchking Mace Flail
+			WitchkingMaceFlail.DisplayName: Mihran's Mace Flail
 			EaterToxicGlob.DisplayName: Eater Toxic Glob
 			CausticMawAcidPoolProj.DisplayName: Caustic Maw Acid Pool Proj
 			CausticMawProj.DisplayName: Caustic Maw Proj
@@ -13710,10 +13716,12 @@ Mods: {
 			SeathTheScalelessTail.DisplayName: Varaq, the Sleepless Scholar
 
 			Witchking: {
-				DisplayName: Witchking
-				DespawnHandler: The Witchking claims another victim...
+				DisplayName: Mihran, the Willing Exile
+				DespawnHandler: Mihran keeps your soul with the others...
 				Immune: Immune!
-				Restore: With a desperate scream the Witchking restores his shields, taking his final stand!
+				Restore: Mihran screams, and the dead close around him once more.
+				Intro: Mihran: I gave them my wife, my sons, and every soul in my kingdom. They will all live again. So will you.
+				Defeated: Mihran: Are they awake yet?
 			}
 
 			TestBoss: {
@@ -13813,7 +13821,7 @@ Mods: {
 				Death: The Attraidies Illusion has been defeated...
 			}
 
-			BarrowWight.DisplayName: Barrow Wight
+			BarrowWight.DisplayName: Cairn Wight
 			BasiliskShifter.DisplayName: Basilisk Shifter
 			BasiliskWalker.DisplayName: Basilisk Walker
 			BlackKnight.DisplayName: Black Knight
@@ -13905,8 +13913,8 @@ Mods: {
 				DespawnHandler: A demon of the abyss has absorbed you into its flesh ...
 			}
 
-			BarrowWightNemesis.DisplayName: Barrow Wight Nemesis
-			BarrowWightPhantom.DisplayName: Barrow Wight Phantom
+			BarrowWightNemesis.DisplayName: Cairn Nemesis
+			BarrowWightPhantom.DisplayName: Cairn Phantom
 			BasiliskHunter.DisplayName: Basilisk Hunter
 			CorruptedElemental.DisplayName: Abyss Elemental
 			CorruptedHornet.DisplayName: Defiled Hornet
@@ -14611,20 +14619,20 @@ Mods: {
 					'''
 				WitchkingHint:
 					'''
-					The Spirits tell me of another, a being that instead of escaping the Abyss has made it his dwelling: The Witchking.
-					He is not linked to Zahir, but he holds the key to an old enemy of ours. Bring a blade that has the power to shatter magical wards.
-					East of the hidden veil of Humanity's past within the Ashen Caves of the Abyss is where you'll find him. 
+					The spirits speak of a king who sought the Ashen Caves, where the veil between this world and the Abyss is thinnest.
+					He has been waiting for the Abyss to reopen, to claim what the Ancients once promised him.
+					Killing him won't close the Abyss, but he holds the key to the Wyvern Mage's glass prison. Bring a blade that can shatter magical wards.
 					'''
 				RemixWitchkingHint:
 					'''
-					The Spirits tell me of another, a being that instead of escaping the Abyss has made it his dwelling: The Witchking.
-					He is not linked to Zahir, but he holds the key to an old enemy of ours. Bring a blade that has the power to shatter magical wards.
+					The Spirits tell me of another, a being that instead of escaping the Abyss has made it his dwelling: Mihran, the Willing Exile.
+					He holds the key to an old enemy of ours. Bring a blade that has the power to shatter magical wards.
 					East of the hidden veil of Humanity's past in Morgul Feleg, the depths of shadows that you'll find him. 
 					'''
 				WyvernMageShadowHint:
 					'''
-					{0}, I sensed a pulse of forbidden magic from that Sapphire you got from The Witchking. The Wyvern Mage is... Not dead. 
-					Go to his fortress again and see what you can find. He must be killed for good if we are to ever face Zahir in combat.
+					{0}, I sensed a pulse of forbidden magic from the Sapphire you took from Mihran. The Wyvern Mage made a copy of himself, with a body shaped from the Abyss.
+					The Abyss can't close while it still exists. Go to his fortress again and see what you can find.
 					'''
 				WyvernMageNotKilledHint:
 					'''
@@ -14772,11 +14780,9 @@ Mods: {
 					'''
 				AdvModeSHMQuote4:
 					'''
-					There is one thing you should know about a dark being that now stalks these lands,
-					known as the [c/383838:Witchking].
-					The Witchking is protected by dark spells, making him practically invincible, but I have heard that
-					[c/f53d0a:Layla] and certain [c/cffffa:Phantoms] that roam the skies are rumored to carry blades of fierce magic.
-					[c/fcff00:The Barrow Blade] may just be strong enough to shatter his protection...
+					There is something else you should know. [c/383838:Mihran] was a king once. There is no one left from his kingdom to tell you about him.
+					Dark spells protect him, but [c/f53d0a:Layla] and certain [c/cffffa:Phantoms] that roam the skies are said to carry blades of fierce magic.
+					[c/fcff00:The Cairn Blade] may be strong enough to break his protection...
 					'''
 				RemixAdvModeSHMQuoteCHAOS:
 					'''
@@ -14807,13 +14813,13 @@ Mods: {
 				SandboxSHMQuote3:
 					'''
 					[c/ffbf00:Khalid] is not one of the six, but he is out there as well. Defeating him will not be possible without a little knowledge.
-					To find him, you must seek out the [c/383838:Witchking] and restore the dark ring he drops.
+					To find him, you must seek out [c/383838:Mihran, the Willing Exile] and restore the dark ring he drops.
 					He will sometimes appear at night, and more often deeper\nunderground, especially in dungeons.
 					The Covenant of Khalid offers protection from the curse while you search.
 					'''
 				SandboxSHMQuote4:
 					'''
-					The [c/383838:Witchking] is protected by dark spells, but I have heard that
+					[c/383838:Mihran] is protected by dark spells, but I have heard that
 					[c/cffffa:Layla] and certain [c/cffffa:Phantoms] that roam the skies are rumored to carry blades of fierce magic.
 					Such a blade may just be strong enough to shatter his protection...
 					'''
@@ -15270,7 +15276,7 @@ Mods: {
 			"Wings of Seath speed toggle.DisplayName": Wings of Varaq Speed toggle
 			Shunpo.DisplayName: Shunpo
 			"Krakens Cast.DisplayName": Krakens Cast
-			"Witchking Scream.DisplayName": Witchking Scream
+			"Witchking Scream.DisplayName": Mihran's Scream
 			"Print Position.DisplayName": Print Position (Debug Mode Only)
 			"Open Storage.DisplayName": Open Storage
 			"2nd Slot.DisplayName": 2nd Slot
@@ -16007,8 +16013,8 @@ Mods: {
 			}
 
 			SlayerWitchking: {
-				FriendlyName: Bane of Humanity
-				Description: Defeat the Witchking, a fallen king who has become a wraith wandering in the dark depths.
+				FriendlyName: The Willing Exile
+				Description: Defeat Mihran, who gave his kingdom to the gods.
 			}
 
 			SlayerOccultist: {

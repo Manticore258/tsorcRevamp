@@ -7,7 +7,7 @@ using tsorcRevamp.Buffs.Debuffs;
 namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
 {
     /// <summary>
-    /// Grond's Toll's Blight mire: a 6-tile patch of Blight on the floor where the mace landed, for 240
+    /// The King's Toll's Blight mire: a 6-tile patch of Blight on the floor where the mace landed, for 240
     /// ticks, then a 30-tick fade. It deals no damage; a player standing in it gains 4 Blight every 30 ticks (GBK's
     /// persistent-hazard convention), applied by each client to its own player. Floor-denial in a cramped cave.
     /// Spawned centred on the impact point's floor. Dust-only visual (black wraith smoke + yellow Blight flecks).

@@ -662,13 +662,13 @@
   "category": "lore"
 }
 {
-  "text": "After this gate is the Witchking\u0027s lair, where you feel fear as you see the darkness ahead.",
+  "text": "After this gate is Mihran\u0027s lair, where you feel fear as you see the darkness ahead.",
   "tileX": 3040,
   "tileY": 1819,
   "textWidth": 320,
   "style": 1,
   "category": "hint,location",
-  "locationName": "WITCHKING'S LAIR ENTRANCE"
+  "locationName": "MIHRAN'S LAIR ENTRANCE"
 }
 {
   "text": "Falling from the hole, you land in a blood-soaked lake. Tough, bloodthirsty creatures lurk there, and won't hesitate to try to devour you underwater...",
@@ -778,7 +778,7 @@
   "locationName": "EYE OF THE SANCTUM"
 }
 {
-  "text": "A voice whispers from the depths: --NEWLINE \u0022The Witchking is protected by a powerful magical shield. Seek the Barrow Blade...\u0022",
+  "text": "A voice whispers from the depths: --NEWLINE \u0022Mihran is protected by a powerful magical shield. Seek the Cairn Blade...\u0022",
   "tileX": 216,
   "tileY": 1924,
   "textWidth": 320,
@@ -1846,7 +1846,7 @@
   "locationName": "MORGUL FELEG"
 }
 {
-  "text": "Miakoda: Red, have you ever heard of the Nine? It seems that the leader of this order is located here, ready to torment us... --NEWLINE  --NEWLINE Red: Yes, I\u0027ve heard too much about them. Over the ages, these horrors have plagued mankind for too long. I intend to put an end to them once and for all by killing their leader right here, the Witchking. ",
+  "text": "Miakoda: Red, have you ever heard of the Nine? It seems that the leader of this order is located here, ready to torment us... --NEWLINE  --NEWLINE Red: Yes, I\u0027ve heard too much about them. Over the ages, these horrors have plagued mankind for too long. I intend to put an end to them once and for all by killing their leader right here, Mihran. ",
   "tileX": 2063,
   "tileY": 1886,
   "textWidth": 320,
