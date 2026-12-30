@@ -2050,7 +2050,7 @@ namespace tsorcRevamp.NPCs.Invaders
             {
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), origin,
                     baseVelocity.RotatedBy(MathHelper.ToRadians(i * 9f)),
-                    ModContent.ProjectileType<ArtoriasDarkBead>(), ExpertDamage.Projectile(DarkBeadDamage), 0f, Main.myPlayer);
+                    ModContent.ProjectileType<KhalidDarkBead>(), ExpertDamage.Projectile(DarkBeadDamage), 0f, Main.myPlayer);
             }
             SoundEngine.PlaySound(SoundID.Item80 with { Volume = 0.4f, Pitch = 0.1f }, NPC.Center);
         }

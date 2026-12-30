@@ -501,7 +501,7 @@ namespace tsorcRevamp.NPCs.Invaders
         // Colors: white=quick, cyan=combo, yellow=committed, orange=dash, red=heavy
         // ─────────────────────────────────────────────────────────────────────
 
-        // Shared sword kit. Artorias supplies the full-arc / weighted-curve model; Studded Leather
+        // Shared sword kit. Khalid supplies the full-arc / weighted-curve model; Studded Leather
         // Warrior supplies the differing combo cadence and planted pause/recovery beats. Each
         // ordinary cut has a 213-224 degree envelope and about 170-184 live degrees. All cut live
         // windows are under the player's 22-tick roll. The 19-30 harmless tail ticks plus the
@@ -564,7 +564,7 @@ namespace tsorcRevamp.NPCs.Invaders
         // Smooth default, so all five combos swung with the same shape regardless of weight or intent.
         // Only the CURVE is authored here - no SwingSpeedMult, so every step keeps its existing tick
         // budget and nothing rebalances. Ease is read via PuppetNPC.ApplySwingEase, which only honors
-        // it when UseAuthoredComboSwingClock is on (Artorias, Gwyn, axe pilots; SoulOfCinder needs the
+        // it when UseAuthoredComboSwingClock is on (Khalid, Gwyn, axe pilots; SoulOfCinder needs the
         // one-line opt-in). Every arc motion plus JoustDash/LeapSlam/LeapThrust reads it; Spin does not.
         public static readonly MeleeCombo[] Greatsword = new[]
         {
@@ -591,7 +591,7 @@ namespace tsorcRevamp.NPCs.Invaders
             new MeleeCombo {
                 Name = "Ground Pound", BaseWeight = 30, Preferred = ComboRangeBand.Close,
                 InitialFlashColor = Color.Red, CooldownAfterUse = 240, HeavyCommit = true,
-                // Whip again for the heaviest move in the pool. Note Artorias retargets this step
+                // Whip again for the heaviest move in the pool. Note Khalid retargets this step
                 // onto LeapSlam, which is not an arc motion, so this curve applies to SoulOfCinder.
                 Steps = new[] { S(ComboMotion.GroundSlam, 50, 24, 0, 2.0f, 1.3f, ease: SwingEaseStyle.Whip) }
             },

@@ -20,9 +20,9 @@ namespace tsorcRevamp.Buffs
         {
             public override void PostUpdateEquips()
             {
-                // Never in the Lihzahrd temple or while the Golem, Ornstein or Smough is alive. UpdateBuffs has already switched
+                // Never in the Lihzahrd temple or while the Golem, Alaudeen or Tariq is alive. UpdateBuffs has already switched
                 // gravity control on this tick if the buff was still running, so that is undone as well; vanilla then rights the player.
-                bool suppressed = Player.ZoneLihzhardTemple || NPCs.Bosses.Ornsmough.OrnsmoughDirector.EncounterActive;
+                bool suppressed = Player.ZoneLihzhardTemple || NPCs.Bosses.Pallbearers.PallbearersDirector.EncounterActive;
                 if (suppressed)
                 {
                     if (Player.HasBuff(ModContent.BuffType<GravityAlignment>()))

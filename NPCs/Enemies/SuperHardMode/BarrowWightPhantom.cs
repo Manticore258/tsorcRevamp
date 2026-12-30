@@ -18,7 +18,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
     /// BarrowWightPhantomSet and carries the Barrow Wight sword.
     ///   • It always hovers and passes through walls (its own steering below — no gravity, no tile collision); the body
     ///     and legs still play the walk cycle (WalkCycleWhileAirborne).
-    ///   • Ghostly: the spectral overlay (Artorias Phantom's) gives a translucent tinted body, a faint halo and a motion
+    ///   • Ghostly: the spectral overlay (Khalid Phantom's) gives a translucent tinted body, a faint halo and a motion
     ///     trail of afterimages. It fades in over 30t and waits 60t before acting.
     ///   • Attacks: Swoop Cut and Hovering Twin (glides down to the player's height, cuts, rises away) and Phase Rush
     ///     (dims and drifts through the rock to beside a distant player, the emerge spot marked by rising dust).

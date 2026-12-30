@@ -86,7 +86,7 @@ namespace tsorcRevamp
          * Adding custom stats:
          * To customize the stats of a spawned NPC, add this line below your event line
          * '[Event Name].SetCustomStats(Health, Defense, Damage);'
-         * An example of this is below ArtoriasEvent, giving the spawned Artorias dramatically weakened stats
+         * An example of this is below KhalidEvent, giving the spawned Khalid dramatically weakened stats
          * * Note: The damage stat here can not change the projectile damage for enemies, since the damage of each projectile is hardcoded independent of their true stats. 
          * That value MUST be changed via scripting instead, through the NPC's public damage fields in a custom action.
          * 
@@ -198,7 +198,7 @@ namespace tsorcRevamp
             BlightFight,
             DarkCloudPyramidFight,
             DarkCloudEventRemix,
-            ArtoriasFight,
+            KhalidFight,
             BlackKnightCity,
             //ExampleHarpySwarm,
             //ExampleNoNPCScriptEvent,
@@ -500,9 +500,9 @@ namespace tsorcRevamp
             //DARK CLOUD REMIX !!
             ScriptedEvent DarkCloudEventRemix = new ScriptedEvent(new Vector2(6500, 1858), 50, ModContent.NPCType<NPCs.Bosses.SuperHardMode.DarkCloud>(), DustID.ShadowbeamStaff, true, true, true, LangUtils.GetTextValue("Events.DarkCloud"), Color.LightCyan, false, RemixMapConditionSHM);
 
-            //ARTORIAS
-            ScriptedEvent ArtoriasEvent = new ScriptedEvent(new Vector2(5344, 1692), 15, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Artorias"), Color.Gold, false, SuperHardModeCustomCondition);
-            //ArtoriasEvent.SetCustomDrops(new List<int>() { ItemID.RodofDiscord, ModContent.ItemType<Items.DestructionElement>() }, new List<int>() { 1, 4 });
+            //KHALID
+            ScriptedEvent KhalidEvent = new ScriptedEvent(new Vector2(5344, 1692), 15, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Khalid"), Color.Gold, false, SuperHardModeCustomCondition);
+            //KhalidEvent.SetCustomDrops(new List<int>() { ItemID.RodofDiscord, ModContent.ItemType<Items.DestructionElement>() }, new List<int>() { 1, 4 });
 
             //BLACK KNIGHT IN FORGOTTEN CITY
             ScriptedEvent BlackKnightCity = new ScriptedEvent(new Vector2(4508, 1745), 20, ModContent.NPCType<NPCs.Invaders.BlackKnight>(), DustID.ShadowbeamStaff, true, true, true, LangUtils.GetTextValue("Events.BlackKnight"), Color.Purple, false, default, BlackKnightCustomAction);
@@ -645,7 +645,7 @@ namespace tsorcRevamp
             List<Vector2> BridgeAmbush1EnemyLocations = new List<Vector2>() { new Vector2(4593, 858), new Vector2(4640, 858), new Vector2(4643f, 841), new Vector2(4588f, 858) };
             ScriptedEvent BridgeAmbush1 = new ScriptedEvent(new Vector2(4615, 852), 6, BridgeAmbush1EnemyTypeList, BridgeAmbush1EnemyLocations, DustID.Cloud, true, false, false, LangUtils.GetTextValue("Events.BridgeAmbush1"), Color.Red, false, PostEoWCustomCondition, null);
 
-            //LOTHRIC AMBUSH 1 - IN ROOM BELOW ARTORIAS BOSS FIGHT ROOM, APPROACHING JUNGLE PYRAMID FROM FORGOTTEN CITY
+            //LOTHRIC AMBUSH 1 - IN ROOM BELOW KHALID BOSS FIGHT ROOM, APPROACHING JUNGLE PYRAMID FROM FORGOTTEN CITY
             List<int> LothricAmbush1EnemyTypeList = new List<int>() { ModContent.NPCType<NPCs.Enemies.Lothric.LothricKnight>(), ModContent.NPCType<NPCs.Enemies.Lothric.LothricSpearKnight>() };
             List<Vector2> LothricAmbush1EnemyLocations = new List<Vector2>() { new Vector2(5148, 1757), new Vector2(5197, 1757) };
             ScriptedEvent LothricAmbush1 = new ScriptedEvent(new Vector2(5173, 1750), 6, LothricAmbush1EnemyTypeList, LothricAmbush1EnemyLocations, DustID.DungeonWater, true, false, false, LangUtils.GetTextValue("Events.LothricAmbush1"), Color.Red, false, PreMechCustomCondition, null);
@@ -868,7 +868,7 @@ namespace tsorcRevamp
                 {ScriptedEventType.BlightFight, BlightEvent},
                 {ScriptedEventType.DarkCloudPyramidFight, DarkCloudEvent},
                 {ScriptedEventType.DarkCloudEventRemix, DarkCloudEventRemix},
-                {ScriptedEventType.ArtoriasFight, ArtoriasEvent},
+                {ScriptedEventType.KhalidFight, KhalidEvent},
                 {ScriptedEventType.BlackKnightCity, BlackKnightCity},
                 //{ScriptedEventType.ExampleHarpySwarm, ExampleHarpySwarm},
                 //{ScriptedEventType.ExampleNoNPCScriptEvent, ExampleNoNPCScriptEvent},
@@ -1901,9 +1901,13 @@ namespace tsorcRevamp
                     ScriptedEventType scriptedEventOut;
                     string eventTypeString = eventTypeStrings[i];
 
-                    // The Grand Occultist events were saved under their old enum names; map them to the renamed
+                    // Renamed events were saved under their old enum names; map them to the renamed
                     // members so existing worlds keep their "already triggered" flag.
-                    if (eventTypeString == "AbysmalOolacileSorcererFight")
+                    if (eventTypeString == "ArtoriasFight")
+                    {
+                        eventTypeString = nameof(ScriptedEventType.KhalidFight);
+                    }
+                    else if (eventTypeString == "AbysmalOolacileSorcererFight")
                     {
                         eventTypeString = nameof(ScriptedEventType.GrandOccultistFight);
                     }
@@ -3776,7 +3780,7 @@ namespace tsorcRevamp
         //Whether it has been killed
         public bool killed;
 
-        //Set when the placed NPC hands its fight to other NPCs (the Golem to Ornstein and Smough). While it returns true the
+        //Set when the placed NPC hands its fight to other NPCs (the Golem to Alaudeen and Tariq). While it returns true the
         //event keeps running without the original; a successor whose global NPC carries this event completes it in OnKill.
         public Func<bool> FightContinues;
 

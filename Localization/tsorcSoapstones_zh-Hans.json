@@ -7,7 +7,7 @@
   "category": "location"
 }
 {
-  "text": "一个声音对你低语： --NEWLINE   --NEWLINE \u0022西海上漂浮的珊瑚礁指向灰烬之王葛温的秘密陵墓……\u0022",
+  "text": "一个声音对你低语： --NEWLINE   --NEWLINE \u0022西海上漂浮的珊瑚礁指向灰烬之王扎希尔的秘密陵墓……\u0022",
   "tileX": 67,
   "tileY": 1399,
   "textWidth": 400,
@@ -227,7 +227,7 @@
   "retired": true
 }
 {
-  "text": "- 你发现了灰烬之王葛温的坟墓 -",
+  "text": "- 你发现了灰烬之王扎希尔的坟墓 -",
   "tileX": 810,
   "tileY": 1245,
   "textWidth": 800,
@@ -235,7 +235,7 @@
   "category": "location"
 }
 {
-  "text": "要打败葛温，你需要击败七个恶魔领主来获得足够的力量。 --NEWLINE   --NEWLINE 他们被称为亚尔特留斯、纳迪尔、火焰恶魔马瑞丽斯、克拉肯、枯萎、冰龙希斯和渊堕飞龙法师。 --NEWLINE   --NEWLINE 在击败他们之前和葛温战斗，必死无疑",
+  "text": "要打败扎希尔，你需要击败六个恶魔领主来获得足够的力量。 --NEWLINE   --NEWLINE 他们被称为纳迪尔、Layla、克拉肯、Godswarm、冰龙瓦拉克和渊堕飞龙法师。 --NEWLINE   --NEWLINE 在击败他们之前和扎希尔战斗，必死无疑",
   "tileX": 770,
   "tileY": 1245,
   "textWidth": 800,
@@ -243,7 +243,7 @@
   "category": "hint"
 }
 {
-  "text": "Miakoda：\u0022瑞德，在你的地图上标出这里。我相信这个海底洞穴通向葛温的坟墓。 --NEWLINE   --NEWLINE 如果我们能找到打开这个洞穴的方法，我们应回到这里。\u0022",
+  "text": "Miakoda：\u0022瑞德，在你的地图上标出这里。我相信这个海底洞穴通向扎希尔的坟墓。 --NEWLINE   --NEWLINE 如果我们能找到打开这个洞穴的方法，我们应回到这里。\u0022",
   "tileX": 812,
   "tileY": 985,
   "textWidth": 600,
@@ -514,7 +514,7 @@
   "category": "hint,location"
 }
 {
-  "text": "- This gate guards the Path to the Catacombs, home of the Fire Fiend Spirit - --NEWLINE  --NEWLINE You mark the spot on your map.",
+  "text": "- This gate guards the Path to the Catacombs, home of Layla - --NEWLINE  --NEWLINE You mark the spot on your map.",
   "tileX": 2238,
   "tileY": 946,
   "textWidth": 320,
@@ -555,7 +555,7 @@
   "style": 1
 }
 {
-  "text": "一个声音在对你低语… --NEWLINE   --NEWLINE \u0022寻找失落之城东边被遗忘的亚尔特留斯废墟 --NEWLINE   --NEWLINE 在太阳崇拜者房间的外面,他正在等待…\u0022",
+  "text": "一个声音在对你低语… --NEWLINE   --NEWLINE \u0022寻找失落之城东边被遗忘的哈立德废墟 --NEWLINE   --NEWLINE 在太阳崇拜者房间的外面,他正在等待…\u0022",
   "tileX": 2445,
   "tileY": 1794,
   "textWidth": 350,
@@ -645,7 +645,7 @@
   "style": 1
 }
 {
-  "text": "- 你发现了深渊的起源 - --NEWLINE   --NEWLINE 它是深渊渗透整个世界的源头。",
+  "text": "- 你发现了深渊的起源 - --NEWLINE   --NEWLINE This is where Layla first opened the Abyss.",
   "tileX": 3147,
   "tileY": 1782,
   "textWidth": 300,
@@ -712,7 +712,7 @@
   "skipOnExpanded": true
 }
 {
-  "text": " - 你找到了三子神殿 - --NEWLINE   --NEWLINE \u0022我需要一些可以打破精金的东西…\u0022",
+  "text": " - 你找到了三子魔眼的玻璃神殿 - --NEWLINE   --NEWLINE \u0022我需要一些可以打破精金的东西…\u0022",
   "tileX": 3316,
   "tileY": 238,
   "textWidth": 260,
@@ -720,7 +720,7 @@
   "category": "hint,location"
 }
 {
-  "text": "一个深渊中的声音对你耳语： --NEWLINE   --NEWLINE \u0022巫王和亚尔特留斯被特殊的魔法护盾包裹，唯有巴罗之刃…\u0022",
+  "text": "一个深渊中的声音对你耳语： --NEWLINE   --NEWLINE \u0022巫王和哈立德被特殊的魔法护盾包裹，唯有巴罗之刃…\u0022",
   "tileX": 3343,
   "tileY": 1782,
   "textWidth": 500,
@@ -1621,7 +1621,7 @@
   "style": 1
 }
 {
-  "text": "你找到了被淹没的机器神殿。 --NEWLINE   --NEWLINE 你父亲小时候给你讲过这个地方的故事 --NEWLINE   --NEWLINE 在这里建造的机器守卫着通往大金字塔的道路， --NEWLINE   --NEWLINE 在很久以前就消逝在世人的记忆之中了… --NEWLINE   --NEWLINE 没人知道这座神庙是如何被洪水淹没的。 --NEWLINE   --NEWLINE 也许是因为一次尝试击败旧日机械支配者的战斗…",
+  "text": "你找到了被淹没的机器神殿。 --NEWLINE   --NEWLINE 你父亲小时候给你讲过这个地方的故事 --NEWLINE   --NEWLINE 被封锁在这里的机器守卫着通往大金字塔的道路， --NEWLINE   --NEWLINE 在很久以前就消逝在世人的记忆之中了… --NEWLINE   --NEWLINE 没人知道这座神庙是如何被洪水淹没的。 --NEWLINE   --NEWLINE 也许是有人想让旧日机械支配者永远不再苏醒…",
   "tileX": 4615,
   "tileY": 1026,
   "textWidth": 360,
@@ -1873,7 +1873,7 @@
   "category": "story"
 }
 {
-  "text": "- 你找到了遗忘之城的墓穴 - --NEWLINE   --NEWLINE \u0022门是密封的，但没有钥匙孔……\u0022 --NEWLINE   --NEWLINE 这上面挂着的太阳旗在暗示什么？",
+  "text": "- 你找到了遗忘之城的墓穴 - --NEWLINE   --NEWLINE \u0022门是密封的，但没有钥匙孔……\u0022 --NEWLINE   --NEWLINE 这上面挂着的太阳旗在暗示什么？  --NEWLINE  --NEWLINE Rows of graves lie here, too large for any man, each marked with a spear laid across a hammer. One lies open. The name is already carved: KHALID.",
   "tileX": 5117,
   "tileY": 1743,
   "textWidth": 280,
@@ -1920,7 +1920,7 @@
   "retired": true
 }
 {
-  "text": "- 你发现了被遗忘的亚尔特留斯废墟 -",
+  "text": "- 你发现了被遗忘的哈立德废墟 -",
   "tileX": 5176,
   "tileY": 1755,
   "textWidth": 320,
@@ -1959,7 +1959,7 @@
   "style": 1
 }
 {
-  "text": "Miakoda：\u0022很久以前，这座被遗忘的城市由一位名叫亚尔特留斯的骑士守卫， --NEWLINE   --NEWLINE 他是深渊行者。这个房间仍然充满着深渊的能量…\u0022",
+  "text": "Miakoda：\u0022The people of the Forgotten City came here to hide from the war machines. They found a door that had been closed for thousands of years. Khalid sealed it from the other side. --NEWLINE   --NEWLINE 这个房间仍然充满着深渊的能量…\u0022",
   "tileX": 5308,
   "tileY": 1694,
   "textWidth": 560,
@@ -1991,7 +1991,7 @@
   "style": 1
 }
 {
-  "text": "一个声音低声对你说： --NEWLINE   --NEWLINE \u0022寻找被称为混沌的恶魔领主。 --NEWLINE   --NEWLINE 它被亚尔特留斯的紫晶宝石锁封印着，所以不被世人知晓\u0022 --NEWLINE   --NEWLINE \u0022寻找月亮神殿…在大金字塔以东…\u0022",
+  "text": "一个声音低声对你说： --NEWLINE   --NEWLINE \u0022寻找被称为混沌的恶魔领主。 --NEWLINE   --NEWLINE 它被哈立德的紫晶宝石锁封印着，所以不被世人知晓\u0022 --NEWLINE   --NEWLINE \u0022寻找月亮神殿…在大金字塔以东…\u0022",
   "tileX": 5402,
   "tileY": 1689,
   "textWidth": 430,
@@ -2325,7 +2325,7 @@
   "category": "lore"
 }
 {
-  "text": "一个声音低声对你说： --NEWLINE   --NEWLINE \u0022在世界的尽头寻找枯萎，那里的寒冰将地平线永久地分割…\u0022",
+  "text": "一个声音低声对你说： --NEWLINE   --NEWLINE \u0022在世界的尽头寻找Godswarm，那里的寒冰将地平线永久地分割…\u0022",
   "tileX": 6589,
   "tileY": 1886,
   "textWidth": 450,
@@ -2592,14 +2592,14 @@
   "style": 1
 }
 {
-  "text": "- 这扇门守卫着通往冰冻寒渊的道路 - --NEWLINE   --NEWLINE 你拿出日记，写一张便条：\u0022冰封海洋最深处的神庙蜥蜴砖大门……\u0022",
+  "text": "- 这扇门守卫着通往冰冻寒渊的道路 - --NEWLINE   --NEWLINE 你拿出日记，写一张便条：\u0022冰封海洋最深处的神庙蜥蜴砖大门……\u0022 --NEWLINE  --NEWLINE Miakoda: Many scholars came here to learn from Varaq. I can\u0027t sense a single one of them now.",
   "tileX": 8070,
   "tileY": 1644,
   "textWidth": 480,
   "style": 1
 }
 {
-  "text": "- 你发现了冰冻海洋上的枯萎 - --NEWLINE   --NEWLINE 它的力量似乎处于休眠状态，但不稳定…",
+  "text": "- 你发现了冰冻海洋上的Godswarm - --NEWLINE   --NEWLINE 它的力量似乎处于休眠状态，但不稳定…",
   "tileX": 8136,
   "tileY": 867,
   "textWidth": 300,

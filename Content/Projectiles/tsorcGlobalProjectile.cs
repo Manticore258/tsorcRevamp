@@ -811,7 +811,7 @@ namespace tsorcRevamp.Content.Projectiles
             }
             if (tsorcRevampWorld.NewSlain != null)
             {
-                if (projectile.type == ProjectileID.EmpressBlade & !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>())))
+                if (projectile.type == ProjectileID.EmpressBlade & !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>())))
                 {
                     modifiers.FinalDamage *= 0.76f;
                 }

@@ -325,8 +325,8 @@ namespace tsorcRevamp.Utilities.Balance
         public float staminaRegenMult;
 
         // --- Curse. "Curse" in buffs says nothing about the roll, which ranges from -30% max life alone to +80 defense
-        // with Ring of Artorias. Both curses can be active at once. Null when that curse is not active. ---
-        /// <summary>Multiplier on curse boons: 1, or 1.34 with Ring of Artorias.</summary>
+        // with Ring of Khalid. Both curses can be active at once. Null when that curse is not active. ---
+        /// <summary>Multiplier on curse boons: 1, or 1.34 with Ring of Khalid.</summary>
         public float cursePositiveMult;
         public CurseRoll curse;
         public CurseRoll powerfulCurse;

@@ -471,8 +471,8 @@ namespace tsorcRevamp.Systems
             public static readonly SpawnCondition WyvernMageShadow = new(context =>
                 tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.GhostWyvernMage.WyvernMageShadow>())));
 
-            public static readonly SpawnCondition Artorias = new(context =>
-                tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>())));
+            public static readonly SpawnCondition Khalid = new(context =>
+                tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>())));
         }
 
         // The world's stage as a plain test, for rules that gate on it instead of carrying a weight per stage.
@@ -1332,9 +1332,9 @@ namespace tsorcRevamp.Systems
             Spawn("RedKnight", Depth.Underworld, hm: 0.00091f, shm: 0.0033f);
 
             // Sandbox only: Adventure Mode places the Royal Knight through its own events. A rare dungeon elite, and the
-            // sky-island elite once Artorias is dead. max counts the live type, so two from any mix of rules blocks a third.
+            // sky-island elite once Khalid is dead. max counts the live type, so two from any mix of rules blocks a third.
             Spawn("RoyalKnight", Mode.Sandbox & Zone.Dungeon, shm: 0.01f, max: 2);
-            Spawn("RoyalKnight", Mode.Sandbox & Slain.Artorias & SkyIslandTop, shm: 0.2f, max: 2);
+            Spawn("RoyalKnight", Mode.Sandbox & Slain.Khalid & SkyIslandTop, shm: 0.2f, max: 2);
 
             // The lava-wall line (0.15) was meant to be the richer spot inside the underworld, but the old plain underworld line (0.1)
             // returned first and hid it; with the highest weight winning here, it now works. Hardmode adds the underground desert.

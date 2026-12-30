@@ -89,7 +89,7 @@ namespace tsorcRevamp.NPCs.Bosses.VesselOfSouls
             Rectangle src = new Rectangle(0, 0, 1, 1);
 
             // Black swallow fade. The old phase-2 wash was removed because PostDrawInterface tinted the
-            // UI as well as the world instead of behaving like Artorias' in-world abyss presentation.
+            // UI as well as the world instead of behaving like Khalid' in-world abyss presentation.
             float a = MathHelper.Clamp(FadeAlpha, 0f, 1f);
             if (a > 0.001f)
                 spriteBatch.Draw(px, full, src, Color.Black * a);

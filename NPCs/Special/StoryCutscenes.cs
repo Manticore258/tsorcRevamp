@@ -186,7 +186,7 @@ namespace tsorcRevamp.NPCs.Special
         private const float ArazStandTile = 7322.5f;
         private const float CounselStopTile = 7318.5f;
         public const int WispShaftTileX = 7304;
-        private const int VillageRowY = 712;
+        internal const int VillageRowY = 712;
         private const float WellStopTile = 4208.6f;
         private const float WellShaftTile = 4205.5f;
         private const float WellSpeckRowY = 735f;
@@ -1742,11 +1742,11 @@ namespace tsorcRevamp.NPCs.Special
             bool aaron = npc.type == NPCID.Guide && CutsceneSystem.SceneId == SceneId(StoryScene.Idol);
             bool dryad = npc.type == NPCID.Dryad && CutsceneSystem.SceneId == SceneId(StoryScene.DryadGift);
             bool solaire = npc.type == ModContent.NPCType<Friendly.SolaireOfAstora>() && CutsceneSystem.SceneId == SceneId(StoryScene.SolaireTower);
-            return bodhi || aaron || dryad || solaire;
+            return bodhi || aaron || dryad || solaire || ZahirDeathScene.HoldsVillager(npc);
         }
 
         /// <summary>Puts the real villager on their mark. If they have died, this brings them back under the same name.</summary>
-        private static int PlaceVillager(int npcType, string nameKey, float tileX, int legacyRowY, int facing)
+        internal static int PlaceVillager(int npcType, string nameKey, float tileX, int legacyRowY, int facing)
         {
             int villagerIndex = NPC.FindFirstNPC(npcType);
             if (villagerIndex < 0)
@@ -3034,7 +3034,7 @@ namespace tsorcRevamp.NPCs.Special
     }
 
     /// <summary>
-    /// Lets Bodhi and Aaron act in their own scenes. While held, vanilla town AI stops and ai[0-3] mean cue, cue timer, facing
+    /// Lets villagers act in scenes, Zahir's death included. While held, vanilla town AI stops and ai[0-3] mean cue, cue timer, facing
     /// and walk target, so every machine plays the same movement from the same synced values.
     /// </summary>
     public class StoryHeldNPC : GlobalNPC
@@ -3053,7 +3053,7 @@ namespace tsorcRevamp.NPCs.Special
 
         public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
         {
-            return entity.type == NPCID.ArmsDealer || entity.type == NPCID.Guide || entity.type == NPCID.Dryad || entity.type == ModContent.NPCType<Friendly.SolaireOfAstora>();
+            return entity.type == NPCID.ArmsDealer || entity.type == NPCID.Guide || entity.type == NPCID.Dryad || entity.type == NPCID.Mechanic || entity.type == ModContent.NPCType<Friendly.SolaireOfAstora>();
         }
 
         public override bool PreAI(NPC npc)
@@ -4536,7 +4536,7 @@ namespace tsorcRevamp.NPCs.Special
     {
         public override CommandType Type => CommandType.World;
         public override string Command => "storyscene";
-        public override string Usage => "/storyscene buried|graves|remains|gate|reunion|wisp|counsel|homecoming|well|idol|elijah|firetemple|shadow|desert|rage|dryad|sanctuary|solaire|credits";
+        public override string Usage => "/storyscene buried|graves|remains|gate|reunion|wisp|counsel|homecoming|well|idol|elijah|firetemple|shadow|desert|rage|dryad|sanctuary|solaire|undyingsun|undyingsunback|credits";
         public override string Description => "Debug: moves you to a story cutscene and plays it, or plays the credits.";
 
         public override void Action(CommandCaller caller, string input, string[] args)
@@ -4553,7 +4553,24 @@ namespace tsorcRevamp.NPCs.Special
             switch (args[0].ToLowerInvariant())
             {
                 case "credits":
-                    CreditsRoll.StartForEveryone();
+                    CreditsRoll.StartForEveryone(CreditsRoll.AfterBossDelayTicks);
+                    return;
+
+                case "undyingsunback":
+                    // Lets a test world choose again after The Last Pallbearer.
+                    tsorcRevampWorld.UndyingSunGone = false;
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.WorldData);
+                    }
+                    caller.Reply("The Undying Sun can be chosen again in this world.", Color.Orange);
+                    return;
+
+                case "undyingsun":
+                    if (!ZahirDeathScene.StartTest(caller.Player))
+                    {
+                        caller.Reply("Another cutscene is already running.", Color.OrangeRed);
+                    }
                     return;
 
                 case "buried":

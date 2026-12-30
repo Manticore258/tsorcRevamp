@@ -138,6 +138,7 @@ namespace tsorcRevamp.Systems
         private const byte PacketDirectPlayer = 9;
         private const byte PacketSetSkipAllowed = 10;
         private const byte PacketStartCredits = 11;
+        private const byte PacketSetFade = 12;
 
         private const int BarEaseTicks = 20;
         private const float BarScreenFraction = 0.11f;
@@ -199,6 +200,12 @@ namespace tsorcRevamp.Systems
         private static float zoomTo = 1f;
         private static int zoomTimer;
         private static int zoomTicks;
+
+        // Black over the world but under the bars, eased from fadeFrom to fadeTo (opacity 0-1) over fadeTicks.
+        private static float fadeFrom;
+        private static float fadeTo;
+        private static int fadeTimer;
+        private static int fadeTicks;
 
         // A focus change can glide from wherever this client's camera was, instead of cutting.
         private static Vector2 lastCameraPoint;
@@ -436,11 +443,13 @@ namespace tsorcRevamp.Systems
         }
 
         /// <summary>Server side: tells every client to queue its own private credits roll.</summary>
-        internal static void SendCreditsStart()
+        internal static void SendCreditsStart(int delayTicks)
         {
             if (Main.netMode == NetmodeID.Server)
             {
-                NewPacket(PacketStartCredits).Send();
+                ModPacket packet = NewPacket(PacketStartCredits);
+                packet.Write(delayTicks);
+                packet.Send();
             }
         }
 
@@ -457,6 +466,25 @@ namespace tsorcRevamp.Systems
             {
                 ModPacket packet = NewPacket(PacketSetZoom);
                 packet.Write(targetZoom);
+                packet.Write(easeTicks);
+                packet.Send();
+            }
+        }
+
+        /// <summary>Eases the world to black (1) or back to clear (0), for cuts between distant shots. Ends with the scene.</summary>
+        public static void SetFade(float targetOpacity, int easeTicks)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient || !IsActive)
+            {
+                return;
+            }
+
+            BeginFade(targetOpacity, easeTicks);
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                ModPacket packet = NewPacket(PacketSetFade);
+                packet.Write(targetOpacity);
                 packet.Write(easeTicks);
                 packet.Send();
             }
@@ -522,7 +550,7 @@ namespace tsorcRevamp.Systems
                     break;
 
                 case PacketStartCredits:
-                    CreditsRoll.Queue(CreditsRoll.AfterBossDelayTicks);
+                    CreditsRoll.Queue(reader.ReadInt32());
                     break;
 
                 case PacketSetZoom:
@@ -530,6 +558,14 @@ namespace tsorcRevamp.Systems
                     float targetZoom = reader.ReadSingle();
                     int easeTicks = reader.ReadInt32();
                     BeginZoom(targetZoom, easeTicks);
+                    break;
+                }
+
+                case PacketSetFade:
+                {
+                    float targetOpacity = reader.ReadSingle();
+                    int easeTicks = reader.ReadInt32();
+                    BeginFade(targetOpacity, easeTicks);
                     break;
                 }
 
@@ -672,6 +708,10 @@ namespace tsorcRevamp.Systems
             zoomTo = 1f;
             zoomTimer = 0;
             zoomTicks = 0;
+            fadeFrom = 0f;
+            fadeTo = 0f;
+            fadeTimer = 0;
+            fadeTicks = 0;
             focusEaseTimer = 0;
             focusEaseTicks = 0;
         }
@@ -701,6 +741,28 @@ namespace tsorcRevamp.Systems
             zoomTo = targetZoom;
             zoomTimer = 0;
             zoomTicks = easeTicks;
+        }
+
+        private static void BeginFade(float targetOpacity, int easeTicks)
+        {
+            fadeFrom = CurrentFade;
+            fadeTo = targetOpacity;
+            fadeTimer = 0;
+            fadeTicks = easeTicks;
+        }
+
+        private static float CurrentFade
+        {
+            get
+            {
+                if (fadeTicks <= 0)
+                {
+                    return fadeTo;
+                }
+
+                float progress = MathHelper.Clamp(fadeTimer / (float)fadeTicks, 0f, 1f);
+                return MathHelper.SmoothStep(fadeFrom, fadeTo, progress);
+            }
         }
 
         private static float CurrentZoom
@@ -973,6 +1035,7 @@ namespace tsorcRevamp.Systems
 
             Timer++;
             zoomTimer++;
+            fadeTimer++;
             focusEaseTimer++;
 
             if (lineActive)
@@ -1047,6 +1110,13 @@ namespace tsorcRevamp.Systems
                     seenScenes.Add("Kraken.Arrival");
                     continue;
                 }
+
+                if (sceneId == "OrnsmoughIntro")
+                {
+                    seenScenes.Add(NPCs.Bosses.Pallbearers.PallbearersDirector.IntroScene);
+                    continue;
+                }
+
                 seenScenes.Add(sceneId);
             }
         }
@@ -1069,6 +1139,13 @@ namespace tsorcRevamp.Systems
             if (CreditsRoll.IsShowing)
             {
                 CreditsRoll.ApplyInterfaceLayers(layers);
+
+                // Credits that start while a scene is still up darken over it, so its bars stay beneath them.
+                if (IsParticipant(Main.LocalPlayer))
+                {
+                    layers.Insert(0, new LegacyGameInterfaceLayer("tsorcRevamp: Cutscene Bars", DrawBars, InterfaceScaleType.None));
+                }
+
                 return;
             }
 
@@ -1152,6 +1229,13 @@ namespace tsorcRevamp.Systems
             Rectangle pixelSource = new Rectangle(0, 0, 1, 1);
             Rectangle topBar = new Rectangle(0, 0, Main.screenWidth, barHeight);
             Rectangle bottomBar = new Rectangle(0, Main.screenHeight - barHeight, Main.screenWidth, barHeight);
+
+            float fade = CurrentFade;
+            if (IsActive && fade > 0f)
+            {
+                Rectangle fadeArea = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
+                Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, fadeArea, pixelSource, Color.Black * fade);
+            }
 
             Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, topBar, pixelSource, Color.Black);
             Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, bottomBar, pixelSource, Color.Black);

@@ -394,7 +394,7 @@ namespace tsorcRevamp
                 // The world Abyss leaves the night sky visible behind its stars. Combat voids and the Abyss curse
                 // outside it still black out the whole background.
                 float blackoutOpacity = AbyssVisualOpacity;
-                if (Systems.AbyssWorldSystem.Active && !IsVesselVoidVisualActive() && !IsArtoriasAbyssSurgeActive())
+                if (Systems.AbyssWorldSystem.Active && !IsVesselVoidVisualActive() && !IsKhalidAbyssSurgeActive())
                 {
                     blackoutOpacity = Systems.AbyssWorldSystem.BlackoutOpacity;
                 }
@@ -403,13 +403,13 @@ namespace tsorcRevamp
             }
         }
 
-        private static Artorias FindActiveArtorias()
+        private static Khalid FindActiveKhalid()
         {
             for (int i = 0; i < Main.maxNPCs; i++)
             {
-                if (Main.npc[i].active && Main.npc[i].ModNPC is Artorias artorias)
+                if (Main.npc[i].active && Main.npc[i].ModNPC is Khalid khalid)
                 {
-                    return artorias;
+                    return khalid;
                 }
             }
 
@@ -422,7 +422,7 @@ namespace tsorcRevamp
             {
                 if (Main.gameMenu) return 0f;
                 // Combat voids retain their full-strength visuals, independent of world progression.
-                if (IsVesselVoidVisualActive() || IsArtoriasAbyssSurgeActive()) return 1f;
+                if (IsVesselVoidVisualActive() || IsKhalidAbyssSurgeActive()) return 1f;
                 if (Systems.AbyssWorldSystem.Active) return Systems.AbyssWorldSystem.Darkness;
                 return Main.LocalPlayer?.HasBuff(ModContent.BuffType<Abyss>()) == true ? 1f : 0f;
             }
@@ -430,9 +430,9 @@ namespace tsorcRevamp
 
         internal static bool IsAbyssVisualActive() => AbyssVisualOpacity > 0f;
 
-        internal static bool IsArtoriasAbyssSurgeActive()
+        internal static bool IsKhalidAbyssSurgeActive()
         {
-            return FindActiveArtorias()?.AbyssSurgeActive == true;
+            return FindActiveKhalid()?.AbyssSurgeActive == true;
         }
 
         private static bool IsVesselVoidVisualActive()

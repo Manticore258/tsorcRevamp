@@ -2180,7 +2180,7 @@ namespace tsorcRevamp.NPCs
             // Clamp minRange so it's always strictly less than range.
             minRange = Math.Max(1, Math.Min(minRange, range - 1));
 
-            // Flanking teleporters (Artorias): aim for the far side of the player from where the NPC stands, close in,
+            // Flanking teleporters (Khalid): aim for the far side of the player from where the NPC stands, close in,
             // for the first FlankAttempts tries; after that any side and the generic range, so it never fails for lack of a flank spot.
             tsorcRevampGlobalNPC teleporterGlobal = npc.GetGlobalNPC<tsorcRevampGlobalNPC>();
             const int FlankAttempts = 60;

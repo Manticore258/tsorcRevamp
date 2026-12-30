@@ -72,8 +72,8 @@ namespace tsorcRevamp
         private static readonly Rectangle ForgottenCityDistrict = new Rectangle(4080, 1450, 1140, 375);
         // Native 2400-tile map coordinates from the reviewed 1.5.07 outline.
         // Keep the chasm, Fire Temple, arena above and eastern vertical cavern outside these bounds.
-        private static readonly Rectangle ArtoriasWestRuins = new Rectangle(4245, 2008, 587, 222);
-        private static readonly Rectangle ArtoriasEastRuins = new Rectangle(4862, 2000, 1283, 220);
+        private static readonly Rectangle KhalidWestRuins = new Rectangle(4245, 2008, 587, 222);
+        private static readonly Rectangle KhalidEastRuins = new Rectangle(4862, 2000, 1283, 220);
         // Native 2400-tile map coordinates from 1.6.38 for Gwyn's Castle in the sky above the desert.
         // Ends along the bottom cloud shelf wire (Y = 678) so the desert arch below keeps desert music.
         private static readonly Rectangle GwynCastle = new Rectangle(1587, 0, 1045, 680);
@@ -105,7 +105,7 @@ namespace tsorcRevamp
             new Rectangle(585, 320, 630, 30),
             new Rectangle(580, 350, 635, 51)
         };
-        private static readonly Point[] ArtoriasEastCeiling =
+        private static readonly Point[] KhalidEastCeiling =
         {
             new Point(4862, 2039),
             new Point(4886, 2030),
@@ -515,7 +515,7 @@ namespace tsorcRevamp
                 int playerTileX = player.Center.ToTileCoordinates().X;
                 return playerTileX >= 3300 && playerTileX < 4200;
             }, mainTrack: "Pillars", priority: SceneEffectPriority.Environment, scope: MusicWorldScope.Adventure);
-            RegisterAreaMusic(IsInArtoriasRuins, mainTrack: "Witchlands",
+            RegisterAreaMusic(IsInKhalidRuins, mainTrack: "Witchlands",
                 priority: SceneEffectPriority.Environment, scope: MusicWorldScope.Adventure);
             // Gwyn's Castle spans across ZoneSkyHeight (Y = 407) and tsorcMusic's SkyTemple cutoff (Y = 470).
             // Registering at Environment keeps SkyTemple consistent across both keeps while still yielding to bosses and Primordial Age.
@@ -533,11 +533,11 @@ namespace tsorcRevamp
             // Every invader gets a pack-specific default automatically. Explicit entries
             // below are registered afterwards and therefore replace this fallback.
             //
-            // ArtoriasPhantom is excluded: the NPC-encounter scan below has no priority tiebreak
+            // KhalidPhantom is excluded: the NPC-encounter scan below has no priority tiebreak
             // between two active matches — whichever active NPC it finds LAST in Main.npc[] simply
-            // overwrites cachedAssignment. The phantom is a companion spawned WHILE Artorias himself
+            // overwrites cachedAssignment. The phantom is a companion spawned WHILE Khalid himself
             // is still alive and active, so if it had its own (generic) entry here, the fight's music
-            // would flip to this default every time the phantom was out and only return to Artorias's
+            // would flip to this default every time the phantom was out and only return to Khalid's
             // Boss6 track (registered below) once it faded, instead of playing Boss6 the whole fight.
             //
             // Only BOSS-flagged puppets (the invaders) get it. Puppets reused as regular enemies (Skeleton
@@ -552,7 +552,7 @@ namespace tsorcRevamp
                     && npc is not NPCs.Enemies.GhostFighter.GhostOfTheForgottenWarrior
                     && npc is not NPCs.Enemies.GhostFighter.GhostOfTheForgottenKnight
                     && npc is not NPCs.Enemies.GhostFighter.GhostOfTheDarkmoonKnight
-                    && npc is not NPCs.Bosses.SuperHardMode.ArtoriasPhantom)
+                    && npc is not NPCs.Bosses.SuperHardMode.KhalidPhantom)
                 {
                     Assignments[npc.Type] = new TrackAssignment(
                         Path("SlugBattle"),
@@ -607,7 +607,7 @@ namespace tsorcRevamp
             Register("TheSorrow", "Boss12", "Boss12", MusicID.Boss2);
             Register("TheHunter", "Boss10", "Boss22", MusicID.Boss2);
             RegisterGroup(new[] { "Cataluminance", "RetinazerV2", "SpazmatismV2" }, "Boss8", "Boss8", MusicID.Boss2);
-            Register("Artorias", "Boss6", "Boss6", MusicID.Boss2);
+            Register("Khalid", "Boss6", "Boss6", MusicID.Boss2);
             Register("Witchking", "Boss14", "Boss14", MusicID.Boss2);
             Register("Blight", "Pillars", "Boss19", MusicID.Boss2);
             RegisterGroup(new[] { "WyvernMage", "WyvernMageDiscipleHead" }, "Boss12", "Boss12", MusicID.Boss2);
@@ -623,9 +623,9 @@ namespace tsorcRevamp
             RegisterGroup(new[] { "SeathTheScalelessHead", "PrimordialCrystal" }, "Boss9", "Boss9", MusicID.Boss2);
             RegisterGroup(new[] { "GrandOccultist", "AbysmalOolacileSorcererOriginal" }, "Boss14", "Boss14", MusicID.Boss3);
 
-            // The Golem's track runs unbroken from the Golem through the cutscene and the Ornstein & Smough fight.
+            // The Golem's track runs unbroken from the Golem through the cutscene and the Alaudeen & Tariq fight.
             // BossMedium beats the temple's own music, which both music packs play at BossLow.
-            RegisterGroup(new[] { "Ornstein", "Smough" }, "Boss7", "Boss7", MusicID.Boss4);
+            RegisterGroup(new[] { "Alaudeen", "Tariq" }, "Boss7", "Boss7", MusicID.Boss4);
             Assignments[NPCID.Golem] = new TrackAssignment(Path("Boss7"), Path("Boss7"), MusicID.Boss4, SceneEffectPriority.BossMedium);
 
             Register("Gwyn", "Gwyn", "Gwyn", MusicID.Boss2);
@@ -880,7 +880,7 @@ namespace tsorcRevamp
             return false;
         }
 
-        private static bool IsInArtoriasRuins(Player player)
+        private static bool IsInKhalidRuins(Player player)
         {
             if (!tsorcRevampWorld.ExpandedAdventure)
             {
@@ -889,22 +889,22 @@ namespace tsorcRevamp
 
             Point playerTile = player.Center.ToTileCoordinates();
 
-            if (ArtoriasWestRuins.Contains(playerTile))
+            if (KhalidWestRuins.Contains(playerTile))
             {
                 return true;
             }
 
-            if (!ArtoriasEastRuins.Contains(playerTile))
+            if (!KhalidEastRuins.Contains(playerTile))
             {
                 return false;
             }
 
             // Follow the fixed roof outline across the eastern district. Interpolating tile Y
             // between authored points excludes the arena and tree cavern above the ruins.
-            for (int i = 1; i < ArtoriasEastCeiling.Length; i++)
+            for (int i = 1; i < KhalidEastCeiling.Length; i++)
             {
-                Point previous = ArtoriasEastCeiling[i - 1];
-                Point next = ArtoriasEastCeiling[i];
+                Point previous = KhalidEastCeiling[i - 1];
+                Point next = KhalidEastCeiling[i];
 
                 if (playerTile.X <= next.X)
                 {

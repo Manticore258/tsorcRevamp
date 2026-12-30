@@ -30,7 +30,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 {
     ///<summary>
     ///Gwyn, Lord of Cinder — the final boss, rebuilt from near-scratch on the Puppet system (the
-    ///Artorias-revamp pattern: a puppet Player wearing the LordGwyn armor set, swinging the Great
+    ///Khalid-revamp pattern: a puppet Player wearing the LordGwyn armor set, swinging the Great
     ///Lord Greatsword through the melee combo system).
     ///
     ///PHASE 1 (this file): the foundation. Core stats carried over from the old Gwyn, plus the three
@@ -48,10 +48,10 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
     class Gwyn : PuppetNPC, IHumanoidMeleeHitEffects
     {
         // PuppetNPC overrides Texture to the shared puppet placeholder, so point the boss-head
-        // icon at the existing Gwyn head texture explicitly (same workaround as Artorias).
+        // icon at the existing Gwyn head texture explicitly (same workaround as Khalid).
         public override string BossHeadTexture => "tsorcRevamp/NPCs/Bosses/SuperHardMode/Gwyn_Head_Boss";
 
-        protected override string InvaderTitle => "Gwyn, Lord of Cinder";
+        protected override string InvaderTitle => "Zahir, Lord of the First Dawn";
 
         // ── Loadout: the Lord of Cinder's own regalia ────────────────────────────
         protected override int HeadArmorItemType => ModContent.ItemType<LordGwynHelm>();
@@ -134,7 +134,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
         protected override int RangedDamage => 0;
 
-        // DS1 Gwyn is shockingly fast for his size — relentless pressure, heavier than Artorias' grace.
+        // DS1 Gwyn is shockingly fast for his size — relentless pressure, heavier than Khalid' grace.
         // Wrath of Gwyn (below 30% HP) turns the dial up: faster, more aggressive.
         protected override float TopSpeed => _wrathActive ? 3.2f : 2.6f;
         protected override float Acceleration => _wrathActive ? 0.19f : 0.14f;
@@ -255,7 +255,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         // recoveries keep the blade drawn throughout (MeleeComboRecovery is always a visible phase);
         // only the bespoke recoveries (JumpSlash, Stab, Tendril...) stop drawing it after the hold.
         // V2 clips ignore this entirely.
-        // Artorias runs 30 with a comparable greatsword; the shorter beat suits Gwyn's faster kit.
+        // Khalid runs 30 with a comparable greatsword; the shorter beat suits Gwyn's faster kit.
         protected override int MeleeRecoveryLingerTicks => 14;
 
         // Wrath Flurry's swipes share endpoints, so the pause between them must HOLD the landed pose
@@ -376,7 +376,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         }
 
         // The flurry's leaps carry the sword overhead through the air and swing when the player is
-        // in reach or on the projected landing (Artorias's leap pose). Without this the chop sweeps
+        // in reach or on the projected landing (Khalid's leap pose). Without this the chop sweeps
         // over the sword's 32-tick useAnimation from takeoff and finishes mid-ascent. Cindering Leap and
         // Roll-Catch use the same landing-timed path, so their steps end on landing, not mid-air.
         protected override bool UseLandingTimedLeapSlam => WrathFlurrySwinging || CinderingLeapSwinging || RollCatchSwinging;
@@ -2134,7 +2134,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         // as Gwyn's own pathing drifted toward or away from a stationary player — the player could
         // not learn where it was safe to stand, because "safe" moved with the boss. Capturing the
         // spawn point once and measuring from there gives a fixed, learnable arena boundary, the
-        // same contract Artorias uses for its ring (see Artorias.OnSpawn / _ringCenter).
+        // same contract Khalid uses for its ring (see Khalid.OnSpawn / _ringCenter).
         const float RainOfDeathRange = 600f;   // distance from the ARENA CENTRE, not from Gwyn
         protected virtual float RainOfDeathStartRange => RainOfDeathRange;
         //One orb every 12 ticks = 10 per 2 seconds; every 8 ticks (15 per 2s) once Wrath ignites.
@@ -2213,7 +2213,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         }
 
         protected virtual bool TooEarly =>
-            !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Artorias>())) ||
+            !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Blight>())) ||
             !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Seath.SeathTheScalelessHead>())) ||
             !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Nahdir.Nahdir>())) ||
             !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<FireFiendMarilith>())) ||
@@ -2223,6 +2223,8 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         int protectedHoldTimer;   // keeps the 9999 penalty (and the broadcast) from re-triggering every tick
         float cowardGraceTimer = 90;
         bool announcedCoward;
+        bool _spokeOfDawnborn;
+        bool _spokeOfNextWorld;
 
         protected virtual bool HalfHealthMovesUnlocked => NPC.life <= NPC.lifeMax * 0.50f;
 
@@ -2237,7 +2239,104 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         protected virtual void OnFinalDeath()
         {
             tsorcRevampWorld.InitiateTheEnd();
-            Systems.CreditsRoll.StartAfterGwyn();
+
+            // His death scene rolls the credits itself, over its last shot.
+            if (!Special.ZahirDeathScene.IsRunning)
+            {
+                Systems.CreditsRoll.StartAfterGwyn(Systems.CreditsRoll.AfterBossDelayTicks);
+            }
+        }
+
+        // ── Farewell ─────────────────────────────────────────────────────────────
+        // Zahir's first defeat plays ZahirDeathScene. The killing blow leaves him at 1 life, standing still and untouchable,
+        // until the scene calls FinishFarewell. Both flags are synced, so clients neither fight on nor predict his death.
+        private bool _farewell;
+        private bool _farewellDone;
+
+        /// <summary>Every machine answers this the same way, because everything it reads is synced.</summary>
+        private bool FarewellDue => NPC.type == ModContent.NPCType<Gwyn>() && !TooEarly && Special.ZahirDeathScene.CanPlay();
+
+        protected override int OnKillDustType
+        {
+            get
+            {
+                if (_farewell)
+                {
+                    return DustID.GoldFlame;
+                }
+
+                return base.OnKillDustType;
+            }
+        }
+
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            // This runs before CheckDead refuses the blow, so the death burst has to wait for the real one.
+            bool blowRefused = !_farewellDone && (_farewell || FarewellDue);
+            if (!blowRefused)
+            {
+                base.HitEffect(hit);
+            }
+        }
+
+        public override bool CheckDead()
+        {
+            if (_farewellDone || (!_farewell && !FarewellDue))
+            {
+                return base.CheckDead();
+            }
+
+            NPC.life = 1;
+            if (!_farewell && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                _farewell = true;
+                EnterFarewell();
+
+                // Clients must hear this before the scene starts: once it runs, FarewellDue is false for them.
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, NPC.whoAmI);
+                }
+
+                Special.ZahirDeathScene.StartFor(this);
+            }
+
+            return false;
+        }
+
+        /// <summary>Every machine, once: drops whatever attack he was in and lets go of any grabbed player.</summary>
+        private void EnterFarewell()
+        {
+            OnPartyWipeDespawnStarted();
+            ClearSetPieces();
+            NPC.dontTakeDamage = true;
+            NPC.noGravity = false;
+            NPC.noTileCollide = false;
+            NPC.rotation = 0f;
+
+            // Burning or bleeding would keep striking him down through the scene.
+            Array.Clear(NPC.buffType);
+            Array.Clear(NPC.buffTime);
+
+            foreach (Player player in Main.ActivePlayers)
+            {
+                player.GetModPlayer<tsorcRevampPlayer>().ImpaleFreezeTimer = 0;
+            }
+        }
+
+        /// <summary>Server or single player: the scene is done with him, so he dies with his loot and world changes intact.</summary>
+        internal void FinishFarewell()
+        {
+            _farewellDone = true;
+            NPC.dontTakeDamage = false;
+
+            // The flag must reach clients before the strike does, or they would refuse the kill.
+            if (Main.netMode == NetmodeID.Server)
+            {
+                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, NPC.whoAmI);
+            }
+
+            NPC.StrikeInstantKill();
         }
 
         /// <summary>True while any bespoke set-piece owns the boss.</summary>
@@ -2267,7 +2366,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             NPC.noGravity = false;
         }
 
-        NPCDespawnHandler despawnHandler;
+        protected NPCDespawnHandler despawnHandler;
 
         public override void SetStaticDefaults()
         {
@@ -2304,7 +2403,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             gwynGlobalNPC.Agility = 0.35f; // proactive dodges (see EvadesProjectiles)
             gwynGlobalNPC.NavSearchRadius = 80;
 
-            // On-hit dodgeroll bundle, same family as Artorias — the Lord does not stand in combos
+            // On-hit dodgeroll bundle, same family as Khalid — the Lord does not stand in combos
             EvasiveProfile.RedKnight(gwynGlobalNPC);
         }
 
@@ -2382,6 +2481,8 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             writer.WriteVector2(_aerialDashVelocity);
             writer.Write((byte)Math.Clamp(_delayedSwingHoldTicks, 0, byte.MaxValue));
             writer.Write(_flashStepCount);
+            writer.Write(_farewell);
+            writer.Write(_farewellDone);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -2432,6 +2533,14 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 FlashBurst(NPC.Center);
             }
 
+            bool wasInFarewell = _farewell;
+            _farewell = reader.ReadBoolean();
+            _farewellDone = reader.ReadBoolean();
+            if (_farewell && !wasInFarewell)
+            {
+                EnterFarewell();
+            }
+
             if (!wasPursuitAirborne && _flurryPursuitAirborne && !Main.dedServ)
             {
                 SpawnFlurryPursuitDust(12, 1.65f);
@@ -2441,6 +2550,18 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
         public override void AI()
         {
+            // Beaten and waiting to die: he stands facing Red and does nothing else.
+            if (_farewell)
+            {
+                NPC.velocity.X = 0f;
+                NPC.timeLeft = NPC.activeTime;
+                ExpertDamage.Contact(NPC, 0);
+                int farewellFacing = Special.ZahirDeathScene.FacingToward(NPC);
+                NPC.direction = farewellFacing;
+                NPC.spriteDirection = farewellFacing;
+                return;
+            }
+
             // Gwyn owns this check instead of letting the puppet base start a second party-wipe
             // sequence. Despawning must suspend the combat machine before it can move, attack, or
             // continue drawing a committed attack over the dissolve effect.
@@ -2561,6 +2682,28 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             TickCowardRing();
             TickRainOfDeath();
             TickProximityDebuffs();
+            // Zahir speaks twice as he weakens: at 75% health about the Dawnborn, at 50% about the world he wants.
+            // Prime Zahir shares this AI but wakes in the new world, so he stays silent. BroadcastText only sends from the server.
+            if (NPC.type == ModContent.NPCType<Gwyn>() && !TooEarly)
+            {
+                float lifeFraction = NPC.life / (float)NPC.lifeMax;
+                bool dawnbornSlain = tsorcRevampWorld.BossDefeated(ModContent.NPCType<Birds.TheRage>())
+                    && tsorcRevampWorld.BossDefeated(ModContent.NPCType<Birds.TheSorrow>())
+                    && tsorcRevampWorld.BossDefeated(ModContent.NPCType<Birds.TheHunter>());
+
+                if (!_spokeOfDawnborn && dawnbornSlain && lifeFraction <= 0.75f)
+                {
+                    _spokeOfDawnborn = true;
+                    UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.Gwyn.DawnbornSlain"), 255, 200, 60);
+                }
+
+                if (!_spokeOfNextWorld && lifeFraction <= 0.50f)
+                {
+                    _spokeOfNextWorld = true;
+                    UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.Gwyn.NothingWillDie"), 255, 200, 60);
+                }
+            }
+
             TickWrath();
             TickFirestorm();
             TickDescent();
@@ -2675,7 +2818,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             if (!_wrathActive && NPC.life < NPC.lifeMax * 0.30f)
             {
                 _wrathActive = true;
-                SetAttackLabel("Wrath of Gwyn", 120);
+                SetAttackLabel("Wrath of Zahir", 120);
                 _firestormCd = System.Math.Min(_firestormCd, 120);
                 _descentCd = System.Math.Min(_descentCd, 240);
                 if (Main.netMode != NetmodeID.Server)
@@ -2708,7 +2851,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         }
 
         // ── Lord's Embrace (half-health full-arena dash grab) ────────────────────
-        // Reuses the proven Artorias pierce/impale state machine, but the weapon is suppressed and
+        // Reuses the proven Khalid pierce/impale state machine, but the weapon is suppressed and
         // the hand itself is the threat. The target position stays live during the readable windup,
         // then locks 100px beyond the player when the dash commits. A hit stops Gwyn immediately;
         // a miss ends at that cached overshoot instead of carrying him blindly across the arena.
@@ -5356,7 +5499,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
             // Riposte guard tell: the same silhouette aura as the unblockable dash, but purple, so "this blade is a
             // counter" reads differently from "this attack can't be blocked". Redrawn from the held-weapon snapshot
-            // the puppet draw stores (hand, origin, rotation), the way Artorias does for his pierce.
+            // the puppet draw stores (hand, origin, rotation), the way Khalid does for his pierce.
             bool guardAuraVisible = RiposteGuardActive
                 && !Main.dedServ
                 && DebugHeldItemType > 0
@@ -5457,7 +5600,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         // ring. Triggers at three HP thresholds (one-shot each) and, otherwise, occasionally when the
         // player is point-blank so hugging him during a slow moment is answered.
         protected override bool CanNova           => true;
-        protected override int  NovaChargeTicks    => 60;   // shorter than Artorias' — a snappier boss beat
+        protected override int  NovaChargeTicks    => 60;   // shorter than Khalid' — a snappier boss beat
         protected override int  NovaBlastHoldTicks => 20;
         protected override int  NovaRecoveryTicks  => 45;
 
@@ -5830,7 +5973,8 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         {
             Vector2 vector8 = new Vector2(NPC.position.X + (NPC.width * 0.5f), NPC.position.Y + (NPC.height / 2));
 
-            if (!Main.dedServ)
+            // In his farewell he burns away into the Undying Sun, so he leaves no body and no explosion.
+            if (!Main.dedServ && !_farewell)
             {
                 Gore.NewGore(NPC.GetSource_Death(), NPC.position, new Vector2((float)Main.rand.Next(-30, 31) * 0.2f, (float)Main.rand.Next(-30, 31) * 0.2f), Mod.Find<ModGore>("Gwyn Gore 1").Type, 1.5f);
                 Gore.NewGore(NPC.GetSource_Death(), NPC.position, new Vector2((float)Main.rand.Next(-30, 31) * 0.2f, (float)Main.rand.Next(-30, 31) * 0.2f), Mod.Find<ModGore>("Gwyn Gore 2").Type, 1.5f);

@@ -448,11 +448,28 @@ Mods: {
 				Miakoda: Miakoda
 				// Dryad: Dryad
 				// Solaire: Solaire
+				// Alaudeen: Alaudeen
+				// Tariq: Tariq
+				Zahir: 扎希尔
 			}
 
 			UI: {
 				Next: 继续
 				Skip: 跳过
+			}
+
+			Zahir: {
+				Dying: Everyone alive today will die, whether I kill them or time does. Finish the Undying Sun, and those who come after them never will.
+			}
+
+			Pallbearers: {
+				// Line01: The gods lie dead, and not one was laid to rest.
+				// Line02: You carry their remains like coin.
+				// Line03: When Attraidies falls, the Abyss will open. We have seen what lies beyond his death.
+				// Line04: You would damn this world for vengeance.
+				// Line05: And so our watch must end with you.
+				// TariqFell: You have carried the weight of gods, brother. Let me carry yours.
+				// AlaudeenFell: I have buried a thousand gods. I never thought I would bury you.
 			}
 
 			Curse.Taunt: 瑞德，你这狂妄的蠢货。玩弄你确实很有趣，但你真该听阿拉兹的话。
@@ -468,13 +485,13 @@ Mods: {
 				Line07: ……我还告诉了他想要听到的话，这样他就会认为把石头交给你是在保护自己。
 				Line08: 保护石不只被施了两次魔法，而是三次。
 				Line09: 第一次是为了创造保护石，我用它换取了你父亲的位置。第二次是为了把他的生命绑定在石头上。
-				Line10: 第三次，是为了释放这个世界有史以来最强大的毁灭力量。
-				Line11: 但我需要你，瑞德。你看，黑暗因黑暗而壮大。
-				Line12: 禁锢这支军队的咒语，一直被你父亲的纯洁精神封印着。
-				Line13: 要打破封印，一个纯真无瑕的战士必须被复仇的欲望所腐蚀。
-				Line14: 而你正中我的下怀。你正中我的下怀。
-				Line15: 你所需要的……瑞德……只是轻轻一推。
-				Line16: 但我会给你一个机会，瑞德。看看你能不能应付这个。
+				Line10: And a third time, to raise the dead who were buried beneath the Forgotten City. You knew them as the Wall of Flesh.
+				Line11: They gave their lives to stop three machines that nearly destroyed this world. When you broke the Wall, the machines woke.
+				Line12: I needed someone strong enough to break it, and angry enough not to ask what it was.
+				Line13: 而你正中我的下怀。你正中我的下怀。
+				Line14: 你所需要的……瑞德……只是轻轻一推。
+				Line15: This cave belongs to the Sorrow. She has felt my magic here, and she is coming to kill me.
+				Line16: But I won't be here, Red. You will.
 			}
 
 			ThroughGate: {
@@ -515,10 +532,10 @@ Mods: {
 				Line01: 阿拉兹，你能帮帮我吗？自从你被抓走，情况变得糟糕多了。
 				Line02: 自从我杀了那个向阿卓迪斯出卖我们的告密者，世界上涌现出了更强大的野兽和恶魔。
 				Line03: 腐化蔓延得越来越远、越来越快。我不知道该如何阻止它。
-				Line04: 情况确实严峻，瑞德。我能感觉到发生了什么。一道传送门从另一个更加地狱般的世界打开了。
-				Line05: 我在梦中见过那个地方。传说那个世界的恶魔曾统治这片土地，直到在大灾变的战争中被驱逐。
-				Line06: 我相信它们已回到曾经统治的土地。你已经击败了其中之一，愤怒。但还有六个在等着你。
-				Line06NoRage: 我相信它们已回到曾经统治的土地。它们一共有七个。
+				Line04: This is grave indeed, Red. When the Wall fell, I felt great powers wake across the whole world.
+				Line05: Some are the war machines that nearly destroyed us in the Cataclysm. Others are the Dawnborn, who are older than any tribe. I do not know why they have woken.
+				Line06: You have already defeated one, the Rage. But six more await.
+				Line06NoRage: Seven of them await.
 				Line07: 悲伤、猎手、毁灭者、机械、三子魔眼和被遗忘的石巨人。你必须逐一战胜它们，才能削弱阿卓迪斯的力量并杀死他。
 				Line08: 用这七位神祇各自的碎片，你就能制造出足以保护你免受他力量侵害的催化剂。
 				Line09: 没有它就不要去找他，瑞德。
@@ -530,9 +547,25 @@ Mods: {
 				Line13NoRage: 向东前往冻洋。悲伤在等着你……祝你好运！
 			}
 
+			Endings: {
+				TheEnd: 终
+				LastPallbearer:
+					'''
+					You let the souls go: the gods, the Dawnborn, Aaron, and everyone else you have killed. All the strength they gave you goes with them.
+					The Undying Sun goes out.
+					The first tribes knew that the whole world is alive, and that each living thing is only given its life for a time. When it dies, it gives that life back.
+					The gods broke that agreement. While the Undying Sun burned, bodies died but souls could not. The flesh returned to the soil, but the life that had moved it stayed locked inside the soul.
+					With every death, the world had less life to give, and it grew sick. The souls were left behind, where anyone strong enough could take them. The gods took them, then Attraidies, and then you.
+					Now a soul can die with its body again. All that it was goes back to the earth and the stars, and new life is made from it.
+					The grass will grow from the dead, the deer will eat the grass, and the wolf will eat the deer. This is how the world lived before the gods changed it. Every river, every forest and every animal was once something else that lived and died.
+					You go home to Asha. You will grow old together, and one day you will die. The earth will take you both back, and other lives will begin from yours.
+					'''
+			}
+
 			Credits: {
 				Title: 红云传说
 				Thanks: 感谢游玩。
+				StillHolding: You are still holding the Undying Sun.
 				ReplayHint: 使用以重温结局
 			}
 
@@ -713,7 +746,7 @@ Mods: {
 			FrozenCathedralEvent: 瑞德，你想像之前的那些傻瓜一样被永远冰封吗？
 			ShadowTempleEvent: 一只奇怪的远古幻影妖从你的恐惧中显现......
 			ShadowTempleEvent2: 一名圣骑士出现，准备对你进行制裁！
-			WingTrio: 三鸟重聚于世，惩罚你这不敬之人！
+			WingTrio: 黎明之裔已然重生，它们还记得你！
 			SandstormElementalEvent: 一个强大的沙尘精被召唤出来了！
 			Dutchman: 荷兰飞盗船入侵了热带地区！
 			AttraidiesIllusionRemixEvent: 你正面对阿卓迪斯军团的一位强大魔法师！
@@ -725,23 +758,23 @@ Mods: {
 			RedKnight1: 你的世界被一位红骑士入侵了...
 			RedKnight2: 你的世界被一位红骑士入侵了...
 			JungleWyvern: 你打搅了失落之城的古林飞龙！
-			SeathTheScaleless: 冰龙希斯已苏醒！
+			// SeathTheScaleless: Varaq: You carry more souls than anyone I have met, Red. I will have them, and yours.
 			WyvernMage: 你给我留下了深刻的印象，瑞德！但这将是你旅程的终点！
 			SlograAndGaibon: 斯洛格拉和盖波从深处苏醒！
 			Serris: 赛里斯被激怒了！
-			Marilith: default
+			// Marilith: Layla: I have watched every universe end, Red. The next one will not.
 			TheMachine: default
 			Kraken: 克拉肯已苏醒！
 			GwynTombVisions: default
 			AbyssPortal: default
-			Gwyn: 葛温已苏醒，将你的旅程推向终焉...
+			Gwyn: 扎希尔已苏醒，将你的旅程推向终焉...
 			GrandOccultist: 乌拉席露大秘术师将杀死你...
 			Witchking: 巫师王已经在等你...
-			Blight: 枯萎从洋面上升起！
+			// Blight: The Godswarm surfaces from the ocean!
 			Chaos: 混沌已经进入这个维度！
 			WyvernMageShadow: 飞龙法师堕魂已经从他的桎梏中释放！
 			DarkCloud: 你的阴暗面已经从你最黑暗的恐惧中脱离出来...
-			Artorias: 亚尔特留斯，深渊漫步者前来抹除你的存在...
+			// Khalid: Khalid: I sealed myself in the Abyss to stop the gods from taking souls. Now I find you, carrying more than any of them.
 			BlackKnight: 一位黑骑士从阴影中显现...
 			SorrowAttraidies: '''[c/D3D3D3:阿卓迪斯:] "看你能不能搞定这个。"'''
 			TwinEaters: 双子吞噬者从大地深处浮出水面！
@@ -759,7 +792,7 @@ Mods: {
 			EnragedQB: 一只愤怒的蜂后出现了！
 			HellkiteDragon: 村庄受到袭击！一条炼狱鸢龙前来捕食...
 			RemixHellkiteDragon: 一条炼狱鸢龙开始了它的狩猎...
-			PrimeGwyn: 原初葛温，初代帝王，降临以迎接最初的黎明！
+			PrimeGwyn: 原初扎希尔，初代帝王，降临以迎接最初的黎明！
 			ThunderBird: 惊雷王鹰出现了！
 			QueenJellyfish: 湖中水母皇后正注视着你...
 			Viscount: 蝙蝠子爵正渴求你的鲜血！
@@ -787,7 +820,7 @@ Mods: {
 				// MapStyle: Minimap Style
 				// WolfRing: Wolf Ring
 				// DragoonBoots: Dragoon Boots
-				// WingsOfSeath: Wings of Seath Speed
+				// WingsOfSeath: Wings of Varaq Speed
 				// ReflectionShift: Reflection Shift
 			}
 
@@ -796,6 +829,16 @@ Mods: {
 				// ChangeTab: Change Tab
 				// SearchStorage: Search Storage
 				// PickMarker: Pick Marker
+			}
+
+			UndyingSunChoice: {
+				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a world without death.
+				Question: You can finish his work, or you can end it.
+				Finish: Finish the Undying Sun
+				LetGo: Let it go out
+				NotYet: Not yet
+				FinishWarning: This world and everyone in it will be gone for good, and so will every Dark Soul you are carrying. This can't be undone.
+				LetGoWarning: The Undying Sun will be gone for good, and so will every Dark Soul you are carrying. This can't be undone.
 			}
 
 			ControllerOffer: {
@@ -1087,9 +1130,9 @@ Mods: {
 				在地下深处的灰烬洞窟中找到他，那里笼罩在极度黑暗之中...
 				重构版地图: 找到暗影神庙中隐藏的奇怪飞船...
 				'''
-			ArtoriasDesc:
+			KhalidDesc:
 				'''
-				深渊的力量渗透了遗忘之城东边的隧道...
+				深渊的力量渗透了遗忘之城地底深处的哈立德废墟...
 				重构版地图: 找到丛林中大铸造厂里被遗忘的通往阿卓迪斯的的通路...
 				'''
 			SeathTheScalelessDesc: 追寻冻样深处的丛林蜥蜴砖大门...
@@ -1103,7 +1146,7 @@ Mods: {
 				探索西部沙漠的丛林蜥蜴砖大门下不为人知的秘密...
 				重构版地图: 找到火焰神庙岩浆中的奇怪飞船...
 				'''
-			BlightName: 枯萎
+			// BlightName: The Godswarm
 			BlightDesc: 冰冻海洋上的裂缝翻腾着深渊的能量...
 			WyvernMageShadowDesc: 寻找雪山之巅的玻璃监狱...
 			ChaosDesc:
@@ -1119,7 +1162,7 @@ Mods: {
 				'''
 			// MarikName: Marik of the Smoldering Bog
 			// MarikDesc: A fading champion awaits. In sandbox worlds, use the Soul of Marik spawner.
-			GwynName: 葛温—灰烬帝王
+			GwynName: 扎希尔—初曙之主
 			GwynDesc: 西海之下的珊瑚礁引导你找到他的坟墓
 		}
 
@@ -1756,9 +1799,9 @@ Mods: {
 				Tooltip:
 					'''
 					为了靠近深渊印记，你必须锤死深渊六大领主：
-					亚尔特留斯、“枯萎”、飞龙法师堕魂—渊影、无鳞冰龙_希斯、和“混沌”
+					克拉肯、纳迪尔、Layla、Godswarm、飞龙法师堕魂—渊影和冰龙瓦拉克
 					带上这些恶魔领主的灵魂
-					你就能召唤最后一位领主：葛温—灰烬帝王
+					你就能召唤最后一位领主：扎希尔—初曙之主
 					为了合成这些领主的召唤物，你得回到这八个常见的地方：
 					并且收集你能在那里找到的敌怪掉落的独一无二物品：
 					西（左）海洋、地下、腐化/猩红之地、丛林、地牢、地狱和东（右）海洋
@@ -1911,8 +1954,8 @@ Mods: {
 					'''
 			}
 
-			CovenantOfArtoriasItem: {
-				// DisplayName: Covenant of Artorias
+			CovenantOfKhalidItem: {
+				// DisplayName: Covenant of Khalid
 				// Tooltip: '''[c/ffbf00:Grants protection from the harmful effects of The Abyss when equipped.]					'''
 			}
 
@@ -2026,7 +2069,7 @@ Mods: {
 				// DisplayName: Wolf Ring
 				/* Tooltip:
 					'''
-					One of the special rings granted to the four knights of Gwyn.
+					One of the special rings granted to the four knights of Zahir.
 					Press Wolf Ring to massively increase life regen and damage taken temporarily
 					Removes the life regen if hit during the effect and puts it on a long cooldown
 					Immunity to Blackout, Obstructed, Freezing and Acid Venom
@@ -2282,11 +2325,11 @@ Mods: {
 					'''
 			}
 
-			RingofArtorias: {
-				DisplayName: 亚尔特留斯之戒
+			RingofKhalid: {
+				DisplayName: 哈立德之戒
 				Tooltip:
 					'''
-					亚尔特留斯曾佩戴的戒指
+					哈立德曾佩戴的戒指
 					曾拥有着这个世界所无法承受的力量
 					{$CommonItemTooltip.PercentIncreasedDamage}并{$CommonItemTooltip.ArmorPen@1}
 					[c/ffbf00:提高 {2}% 被诅咒时获得的正面属性增益]
@@ -2315,10 +2358,10 @@ Mods: {
 			}
 
 			WingsOfSeath: {
-				DisplayName: 希斯之翼
+				DisplayName: 瓦拉克之翼
 				Tooltip:
 					'''
-					冰龙希斯的羽翼
+					冰龙瓦拉克的羽翼
 					能够在空中更好的移动
 					在空中可以悬停行走
 					{$Items.WingsOfSeath.Keybind1}{$Keybinds.Wings of Seath speed toggle.DisplayName}{$Items.WingsOfSeath.Keybind2}
@@ -2747,11 +2790,11 @@ Mods: {
 					'''
 			}
 
-			ArtoriasHelmet: {
-				DisplayName: 亚尔特留斯之盔
+			KhalidHelmet: {
+				DisplayName: 哈立德之盔
 				Tooltip:
 					'''
-					亚尔特留斯的附魔头盔
+					哈立德的附魔头盔
 					{$CommonItemTooltip.PercentIncreasedMeleeCritChance}
 					'''
 				TooltipSetBonus:
@@ -2763,20 +2806,20 @@ Mods: {
 					'''
 			}
 
-			ArtoriasArmor: {
-				DisplayName: 亚尔特留斯盔甲
+			KhalidArmor: {
+				DisplayName: 哈立德盔甲
 				Tooltip:
 					'''
-					亚尔特留斯的附魔盔甲
+					哈立德的附魔盔甲
 					{$CommonItemTooltip.PercentIncreasedMeleeDamage}
 					'''
 			}
 
-			ArtoriasGreaves: {
-				DisplayName: 亚尔特留斯之靴
+			KhalidGreaves: {
+				DisplayName: 哈立德之靴
 				Tooltip:
 					'''
-					亚尔特留斯的附魔腿甲
+					哈立德的附魔腿甲
 					{$CommonItemTooltip.PercentIncreasedMeleeSpeed}
 					{$CommonItemTooltip.PercentIncreasedMovementSpeed@1}
 					'''
@@ -3382,8 +3425,8 @@ Mods: {
 					''' */
 			}
 
-			ArtoriasOfTheAbyssArmor: {
-				// DisplayName: Abysswalker Armor
+			KhalidOfTheAbyssArmor: {
+				// DisplayName: Nightbearer Armor
 				/* Tooltip:
 					'''
 					Increases melee critical strike chance chance by {0}%
@@ -3393,8 +3436,8 @@ Mods: {
 					''' */
 			}
 
-			ArtoriasOfTheAbyssGreaves: {
-				// DisplayName: Abysswalker Greaves
+			KhalidOfTheAbyssGreaves: {
+				// DisplayName: Nightbearer Greaves
 				/* Tooltip:
 					'''
 					Increases movement speed by {0}%
@@ -3404,8 +3447,8 @@ Mods: {
 					''' */
 			}
 
-			ArtoriasOfTheAbyssHelm: {
-				// DisplayName: Abysswalker Helm
+			KhalidOfTheAbyssHelm: {
+				// DisplayName: Nightbearer Helm
 				/* Tooltip:
 					'''
 					Increases melee damage by {0}%
@@ -3785,8 +3828,8 @@ Mods: {
 					'''
 			}
 
-			SmoughArmor: {
-				DisplayName: 斯摩盔甲
+			GravebearerArmor: {
+				// DisplayName: Gravebearer Plate
 				Tooltip:
 					'''
 					增加 {2} 最大生命值
@@ -3796,11 +3839,12 @@ Mods: {
 					减少 {1}% 暴击伤害
 					增加 {0}% 魔力消耗
 					对同一敌人的每第 {4} 次攻击为粉碎一击，造成的韧性伤害增加 {5}%
+					Built for a weight no one should carry alone.
 					'''
 			}
 
-			SmoughGreaves: {
-				DisplayName: 斯摩腿甲
+			GravebearerGreaves: {
+				// DisplayName: Gravebearer Greaves
 				Tooltip:
 					'''
 					{$CommonItemTooltip.NoKnockback}
@@ -3808,8 +3852,8 @@ Mods: {
 					'''
 			}
 
-			SmoughHelmet: {
-				DisplayName: 斯摩头盔
+			GravebearerHelmet: {
+				// DisplayName: Gravebearer Helm
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedDamage}
@@ -4096,14 +4140,14 @@ Mods: {
 			}
 
 			BequeathedSoul: {
-				DisplayName: 遗赠领主冰龙希斯的灵魂碎片
-				Tooltip:
+				// DisplayName: Sunlit Crystal Shard
+				/* Tooltip:
 					'''
-					无鳞冰龙希斯的灵魂
-					火焰时代黎明时发现的领主灵魂碎片
-					希斯与葛温结盟对抗龙群，因此他被授予公爵，
-					被皇室接受，并被赐予一个伟大灵魂的碎片
-					'''
+					A piece of the great crystal that Varaq, the Sleepless Scholar, used to study the sun.
+					Light carries the pattern of whatever made it. Zahir's light passed through this crystal
+					for ages, and it slowly grew to match his soul.
+					Every shard still holds that pattern.
+					''' */
 			}
 
 			BloodredMossClump: {
@@ -4125,7 +4169,7 @@ Mods: {
 					一种稀有且珍贵的矿石
 					摸起来冰冷，散发着神圣的力量
 					深渊中的敌人更容易掉落
-					[c/00ffd4:请装备亚尔特留斯之约以进入深渊]
+					[c/00ffd4:请装备哈立德之约以进入深渊]
 					'''
 			}
 
@@ -4134,8 +4178,8 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			ArtoriasBag: {
-				DisplayName: 宝藏袋（亚尔特留斯）
+			KhalidBag: {
+				DisplayName: 宝藏袋（哈立德）
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4150,7 +4194,7 @@ Mods: {
 			}
 
 			BlightBag: {
-				DisplayName: 宝藏袋（枯萎）
+				// DisplayName: Treasure Bag (The Godswarm)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4175,12 +4219,12 @@ Mods: {
 			}
 
 			GwynBag: {
-				DisplayName: 宝藏袋（葛温—灰烬帝王）
+				DisplayName: 宝藏袋（扎希尔—初曙之主）
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			OrnsmoughBag: {
-				DisplayName: 宝藏袋（翁斯坦与斯摩）
+			PallbearersBag: {
+				// DisplayName: Treasure Bag (The Pallbearers)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4225,7 +4269,7 @@ Mods: {
 			}
 
 			MarilithBag: {
-				DisplayName: 宝藏袋（火焰恶魔-玛瑞丽斯）
+				// DisplayName: Treasure Bag (Layla)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4245,7 +4289,7 @@ Mods: {
 			}
 
 			SeathBag: {
-				DisplayName: 宝藏袋（无鳞冰龙-希斯）
+				// DisplayName: Treasure Bag (Varaq, the Sleepless Scholar)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4316,12 +4360,12 @@ Mods: {
 			}
 
 			BlightStone: {
-				DisplayName: 枯萎之石
+				// DisplayName: Godswarm Stone
 				Tooltip:
 					'''
-					召唤「枯萎」，深渊七守卫之一
+					召唤「Godswarm」，深渊七守卫之一
 					你必须在地表上战斗
-					在你佩戴饰品「亚尔特留斯之约」时枯萎不会受伤
+					在你佩戴饰品「哈立德之约」时 Godswarm 不会受伤
 					'''
 				Angery: '''"你"'''
 			}
@@ -4406,10 +4450,10 @@ Mods: {
 				Tooltip:
 					'''
 					逐渐消逝的火焰水晶
-					召唤火焰恶魔—玛瑞里斯 
+					Summons Layla, Mother of the Undying Sun.
 					物品不被消耗
 					'''
-				Summon: 火焰恶魔—玛瑞里斯从黑暗的火焰柱中爆发！
+				// Summon: Layla: I have watched every universe end, Red. The next one will not.
 			}
 
 			DyingWaterCrystal: {
@@ -4572,29 +4616,29 @@ Mods: {
 				DisplayName: 初晓余烬
 				Tooltip:
 					'''
-					比火焰更古老的石头，仍带着无人见过的那个清晨的温度。
-					使用后让世界回归原初之貌，再度唤来第一道黎明。
+					The heart of the Undying Sun, still burning.
+					Use it to choose what becomes of it.
 					'''
 				Warning: 此举无法撤销。
 				AlreadyReturned: 第一道黎明的时代已经归来。
 				AgeBegins: 世界回归原初时代。
-				Summon: 原初葛温迎着第一道黎明而起！
-				TooFar: 余烬只会在与葛温交战之地呼唤它的君主。
-				Confirm: 余烬在你手中燃得更炽热了。再次使用以将其释放。
+				Summon: 原初扎希尔迎着第一道黎明而起！
+				TooFar: 余烬只会在与扎希尔交战之地呼唤它的君主。
+				GoneOut: The Undying Sun has gone out.
 				Return: 余烬将你带回最初的黎明。
 				NoReturnPoint: 余烬在此处找不到可以送你回去的黎明。
 			}
 
 			LostScrollOfGwyn: {
-				DisplayName: 葛温遗失的卷轴
+				DisplayName: 扎希尔遗失的卷轴
 				Tooltip:
 					'''
-					用于召唤葛温—灰烬帝王 
-					葛温在你击败七名深渊守护者之前几乎是不可能战胜的，他们是：
-					亚尔特留斯，无鳞冰龙希斯，纳迪尔, 克拉肯，马瑞丽斯，枯萎与堕渊飞龙法师之影
+					用于召唤扎希尔—初曙之主 
+					扎希尔在你击败六名深渊守护者之前几乎是不可能战胜的，他们是：
+					冰龙瓦拉克，纳迪尔, 克拉肯，Layla，Godswarm 与堕渊飞龙法师之影
 					只有真正NB的战士，才能屹立不倒
 					'''
-				Summon: 打败我，你将继承这个世界的火焰...
+				Summon: "I gave life to this world, Red. With the souls you carry, I will give life to the next."
 			}
 
 			MindCube: {
@@ -4641,16 +4685,14 @@ Mods: {
 			}
 
 			StoneOfSeath: {
-				DisplayName: 希斯之石
-				Tooltip:
+				DisplayName: 瓦拉克之石
+				/* Tooltip:
 					'''
-					召唤无鳞冰龙—希斯，一条因为帮了葛温灭了不死龙群 
-					而被赐予了领主之魂的一个碎片和封爵的巨龙 
-					希斯在研究对它遥不可及的永生之鳞时魔怔了
-					讽刺的是，它现在反倒成了一个实实在在的永生亡灵 
-					通过研究始源晶簇，这种它叛变时从龙群中偷到的东西
-					'''
-				Summon: 死亡只能浇筑出我的不朽，瑞德...
+					Summons Varaq, the Sleepless Scholar, god of crystal.
+					When a person dies, everything they knew is lost. Varaq could not accept this,
+					so he stored the souls of the dead in the Reliquary Crystals.
+					''' */
+				// Summon: Varaq: You carry more souls than anyone I have met, Red. I will have them, and yours.
 			}
 
 			MasterRing: {
@@ -4766,7 +4808,7 @@ Mods: {
 				//   24  [HM]  The Machine (PrimeV2)  (Bosses/PrimeV2/TheMachine)          — modded
 				//   25  [HM]  Cataluminance / Triad  (Bosses/Triad/Cataluminance)         — modded
 				//   26  [HM]  Plantera               (VanillaChanges.cs)                  — vanilla
-				//   27  [HM]  Ornstein & Smough      (Bosses/Ornsmough; GolemHeadFree in VanillaChanges.cs)
+				//   27  [HM]  Alaudeen & Tariq      (Bosses/Pallbearers; GolemHeadFree in VanillaChanges.cs)
 				//   28  [HM]  Empress of Light       (VanillaChanges.cs, HallowBoss)      — vanilla
 				//   29  [HM]  Attraidies hidden phases (not shown as their own Tome entry)
 				//   30  [HM]  Attraidies (Real)      (Bosses/Okiku/FinalForm/Attraidies)  — modded
@@ -4775,10 +4817,10 @@ Mods: {
 				//   33  [SHM] Moon Lord              (VanillaChanges.cs, MoonLordFreeEye) — vanilla
 				//   34  [SHM] Kraken     (Bosses/SuperHardMode/Kraken/Kraken)   — modded
 				//   35  [SHM] Nahdir       (Bosses/SuperHardMode/Nahdir/Nahdir)     — modded
-				//   36  [SHM] Fire Fiend Marilith    (Bosses/SuperHardMode/Fiends/FireFiendMarilith)  — modded
-				//   37  [SHM] Blight                 (Bosses/SuperHardMode/Blight)        — modded
+				//   36  [SHM] Layla (Marilith)    (Bosses/SuperHardMode/Fiends/FireFiendMarilith)  — modded
+				//   37  [SHM] Godswarm (Blight)      (Bosses/SuperHardMode/Blight)        — modded
 				//   38  [SHM] Abysmal Oolacile Sorc. (Bosses/SuperHardMode/AbysmalOolacileSorcerer)   — modded
-				//   39  [SHM] Artorias               (Bosses/SuperHardMode/Artorias)      — modded
+				//   39  [SHM] Khalid               (Bosses/SuperHardMode/Khalid)      — modded
 				//   40  [SHM] Seath the Scaleless    (Bosses/SuperHardMode/Seath/SeathTheScalelessHead) — modded
 				//   41  [SHM] Wyvern Mage Shadow     (Bosses/SuperHardMode/GhostWyvernMage/WyvernMageShadow) — modded
 				//   42  [SHM] Chaos                  (Bosses/SuperHardMode/Chaos)         — modded (currently has no rarity set; defaults to 0 — fix in its SetDefaults)
@@ -4843,7 +4885,7 @@ Mods: {
 				36: "{$BossChecklist.FireFiendMarilithDesc}"
 				37: "{$BossChecklist.BlightDesc}"
 				38: "{$BossChecklist.AbysmalOolacileSorcererDesc}"
-				39: "{$BossChecklist.ArtoriasDesc}"
+				39: "{$BossChecklist.KhalidDesc}"
 				40: "{$BossChecklist.SeathTheScalelessDesc}"
 				41: "{$BossChecklist.WyvernMageShadowDesc}"
 				42: "{$BossChecklist.ChaosDesc}"
@@ -5327,13 +5369,13 @@ Mods: {
 				Tooltip: 这件物品来自未来，上面的文本模糊不清。你必须在你的冒险中取得更大的进展才能揭示它...
 				Obscured:
 					'''
-					[c/ffbf00:恭喜！你已经解锁了游戏的真实结局！]
-					在击败葛温之后，阿卓迪斯在他死亡时打开的裂隙已经关闭
-					最后，你终于可以感受到腐败的能量正在失去对世界的控制
-					黑暗退回到大地深处，再次与光明和谐相处
-					你想到了等待你的阿莎，一想到回家你就十分高兴
-					你花点时间想想你所经历的一切...你将名垂青史，作为这个时代的英雄
-					几个世纪后，长辈们将讲述你的故事，名为红云物语的故事
+					[c/ffbf00:Congratulations! You have defeated Zahir!]
+					Zahir is dead. The darkness recedes back into the Abyss, and the portal that Attraidies opened
+					at the moment of his death closes behind it.
+					The sun rises for the first time since Attraidies fell, and you can feel the corruption losing its hold on the world.
+					You think of Asha and Bodhi, waiting for you in the village, and rejoice at the thought of going home.
+					You take a moment to think about all that you have been through...
+					Centuries from now, elders will still be telling your story. The story of Red Cloud.
 					'''
 			}
 
@@ -5390,7 +5432,7 @@ Mods: {
 					'''
 					来自深渊焚烬万物的永恒之火
 					[c/ffbf00:只有深渊中堕落的生物掉落]
-					[c/00ffd4:请装备亚尔特留斯之约以进入深渊]
+					[c/00ffd4:请装备哈立德之约以进入深渊]
 					'''
 			}
 
@@ -6314,7 +6356,7 @@ Mods: {
 					一种稀有而珍贵的矿石
 					散发着热量，闪烁着禁忌的地牢魔法
 					深渊中的敌人更容易掉落
-					[c/00ffd4:请装备亚尔特留斯之约以进入深渊]
+					[c/00ffd4:请装备哈立德之约以进入深渊]
 					'''
 			}
 
@@ -6327,19 +6369,39 @@ Mods: {
 					'''
 			}
 
-			SoulOfArtorias: {
-				DisplayName: 亚尔特留斯之魂
-				Tooltip: 深渊行者—亚尔特留斯的精华
+			SoulOfKhalid: {
+				DisplayName: 哈立德之魂
+				/* Tooltip:
+					'''
+					I sealed the door behind me. There was no other way to close it.
+					Nothing dies here. The void has taken my arm, and it is still spreading.
+					Brothers, if the door ever opens, do not welcome me home. Bring the spear.
+					''' */
 			}
 
-			SoulOfOrnstein: {
-				DisplayName: 翁斯坦之魂
-				Tooltip: 猎龙者翁斯坦的精华
+			SoulOfAlaudeen: {
+				DisplayName: 阿劳丁之魂
+				/* Tooltip:
+					'''
+					[c/ffbf00:The Pallbearers' Oath]
+					All that lives has a spirit, and every spirit must one day be let go.
+					We sat with the river when it ran dry. We buried the mountain when it forgot its name.
+					Then the Abyss came. It did not kill the gods. It would not let them die.
+					So we swore: no god shall be denied its grave, and that door shall never open again.
+					It takes six to carry a god. Two of us still do.
+					''' */
 			}
 
-			SoulOfSmough: {
-				DisplayName: 斯摩之魂
-				Tooltip: 刽子手斯摩的精华
+			SoulOfTariq: {
+				DisplayName: 塔里克之魂
+				/* Tooltip:
+					'''
+					[c/ffbf00:The Third Bearer]
+					There were three of us at the end. Khalid was the best of us.
+					When the door would not hold, he went through, to close it from the other side.
+					It closed. We all knew it could not be opened for him.
+					I dug his grave myself. I have never had the heart to fill it.
+					''' */
 			}
 
 			SoulOfCinder: {
@@ -6357,7 +6419,7 @@ Mods: {
 			}
 
 			SoulOfBlight: {
-				DisplayName: 枯萎之魂
+				// DisplayName: Soul of the Godswarm
 				Tooltip: 毁灭的本质
 			}
 
@@ -6367,8 +6429,8 @@ Mods: {
 			}
 
 			MarilithSoul: {
-				// DisplayName: Marilith Soul
-				// Tooltip: "'The essence of Fire Fiend Marilith'"
+				// DisplayName: Soul of Layla
+				// Tooltip: "'The soul of the void. She saw countless universes burn out, and wanted to make one that would last.'"
 			}
 
 			SoulOfLife: {
@@ -6966,12 +7028,12 @@ Mods: {
 			}
 
 			LordGwynHelm: {
-				// DisplayName: Crown of the Lord of Cinder
-				// Tooltip: Worn by he who linked the First Flame
+				// DisplayName: Crown of the First Dawn
+				// Tooltip: Worn by Zahir when he made the first living things.
 				/* SetBonus:
 					'''
-					Lord of Cinder: melee hits kindle Cinder; at {0} stacks restore {1} mana.
-					Above 50% mana, gain flame power and empower the Sword of Lord Gwyn.
+					Lord of the First Dawn: melee hits kindle Cinder; at {0} stacks restore {1} mana.
+					Above 50% mana, gain flame power and empower the Sword of Lord Zahir.
 					Dodge through attacks to arm a sunlight strike.
 					Burning kills restore mana and stamina.
 					Above 50% mana, lethal damage triggers Last Cinder.
@@ -6979,13 +7041,13 @@ Mods: {
 			}
 
 			LordGwynArmor: {
-				// DisplayName: Cuirass of the Lord of Cinder
-				// Tooltip: Worn by he who linked the First Flame
+				// DisplayName: Cuirass of the First Dawn
+				// Tooltip: Worn by Zahir when he made the first living things.
 			}
 
 			LordGwynLeggings: {
-				// DisplayName: Greaves of the Lord of Cinder
-				// Tooltip: Worn by he who linked the First Flame
+				// DisplayName: Greaves of the First Dawn
+				// Tooltip: Worn by Zahir when he made the first living things.
 			}
 
 			EnemySwordOfGwyn: {
@@ -8377,7 +8439,7 @@ Mods: {
 					一种稀有而有价值的矿石
 					纯白的表面，投下紫红的邪恶阴影
 					深渊中的敌人更容易掉落
-					[c/00ffd4:请装备亚尔特留斯之约以进入深渊]
+					[c/00ffd4:请装备哈立德之约以进入深渊]
 					'''
 			}
 
@@ -8513,7 +8575,7 @@ Mods: {
 					当前[c/708090:突刺冷却]: {0} 秒
 					[c/708090:突刺]和[c/708090:旋风]造成双倍伤害
 					'''
-				SmoughBalance: 从斯摩盔甲获得的暴击率不会被加倍
+				GravebearerBalance: 从 Gravebearer 盔甲获得的暴击率不会被加倍
 			}
 
 			PlasmaWhirlwind: {
@@ -9071,8 +9133,8 @@ Mods: {
 				DisplayName: 黑魔法之戒
 				Tooltip:
 					'''
-					一枚暗黑魔戒，Miakoda曾告诫你此物可召唤深渊行者—亚尔特留斯
-					身为葛温麾下四骑士之一，这位神圣战士拥有钢铁般不屈的意志
+					一枚暗黑魔戒，Miakoda曾告诫你此物可召唤 Khalid, the Nightbearer
+					The third Pallbearer, Khalid was a holy warrior with an unbendable will of steel. He sealed the Abyss from the inside, and gave up the world to do it.
 					'''
 			}
 
@@ -9433,8 +9495,8 @@ Mods: {
 			}
 
 			FieryScale: {
-				DisplayName: 炽焰甲片
-				Tooltip: ""
+				// DisplayName: Fragment of the Undying Sun
+				// Tooltip: "'It burns without anything to feed it.'"
 			}
 
 			LightningBolt: {
@@ -10043,8 +10105,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			OrnsteinHead: {
-				DisplayName: 翁斯坦的狮盔
+			LastRiteHead: {
+				// DisplayName: Last Rite Lion Helm
 				Tooltip:
 					'''
 					增加 {0}% 近战和魔法暴击率
@@ -10052,8 +10114,8 @@ Mods: {
 					'''
 			}
 
-			OrnsteinBody: {
-				DisplayName: 翁斯坦的盔甲
+			LastRiteBody: {
+				// DisplayName: Last Rite Mantle
 				Tooltip:
 					'''
 					增加 {0}% 近战和魔法伤害
@@ -10065,11 +10127,12 @@ Mods: {
 					魔法命中获得 {7} 秒充能之刃：下一次近战命中发射一道闪电，造成该次伤害的 {8}%
 					受到攻击时清除静电和充能之刃
 					翻滚变为冲刺。消耗 {9} 点魔力时变为闪电冲刺，造成 {10} 点伤害并积累静电
+					Worn at the bedside of dying gods.
 					'''
 			}
 
-			OrnsteinLegs: {
-				DisplayName: 翁斯坦的护腿
+			LastRiteLegs: {
+				// DisplayName: Last Rite Greaves
 				Tooltip:
 					'''
 					增加 {0}% 移动速度
@@ -10254,8 +10317,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			EnemyArtoriasGreatsword: {
-				// DisplayName: Enemy Artorias Greatsword
+			EnemyVigil: {
+				// DisplayName: Enemy Khalid Greatsword
 				// Tooltip: ""
 			}
 
@@ -10264,8 +10327,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			ArtoriasGreatsword: {
-				// DisplayName: Artorias Greatsword
+			Vigil: {
+				// DisplayName: Vigil, Greatsword of Khalid
 				/* Tooltip:
 					'''
 					Tap: alternating overhead and rising cuts, opening opposite your last swing; each cut throws an abyss crescent for {0} mana
@@ -10273,6 +10336,7 @@ Mods: {
 					The combo ends in a slam for {3}x damage
 					Hold: forward-flip leap toward the cursor (up to {4} tiles) that slams for {6}x damage
 					and sends a wall of abyss smoke {5} tiles along the ground each way
+					Khalid fought the gods with this sword for thousands of years in the Abyss. The edge is worn almost smooth.
 					''' */
 			}
 
@@ -10282,10 +10346,10 @@ Mods: {
 			}
 
 			SwordOfLordGwyn: {
-				// DisplayName: Sword Of Lord Gwyn
+				// DisplayName: Sword Of Lord Zahir
 				/* Tooltip:
 					'''
-					Tap left click: a First Flame combo of alternating cuts whose final slam calls down lightning
+					Tap left click: a First Dawn combo of alternating cuts whose final slam calls down lightning
 					Hold left click: spend {0} mana on a Sunlight Spear
 					Tap right click: spend {1} mana on a rising flame dash
 					Hold right click: spend {2} mana on Cinder Nova
@@ -10294,7 +10358,7 @@ Mods: {
 				/* AdvancedTooltip:
 					'''
 					Aim at or above a point 3 tiles below your feet:
-					Tap left click: a First Flame combo of alternating cuts whose final slam calls down lightning
+					Tap left click: a First Dawn combo of alternating cuts whose final slam calls down lightning
 					Hold left click: spend {0} mana on a Sunlight Spear
 					Aim more than 3 tiles below your feet:
 					Tap left click: spend {1} mana on a rising flame dash
@@ -10347,14 +10411,18 @@ Mods: {
 				// DisplayName: Great Royal Halberd
 			}
 
-			OrnsteinSpearItem: {
-				// DisplayName: Ornstein's Spear
+			Valediction: {
+				// DisplayName: Valediction, Divine Spear of Alaudeen
 				// Tooltip: Hold right-click to charge Dragonslayer's Lunge and release to thrust toward the cursor. At full charge, the first enemy hit conducts a bolt down the thrust line.
 			}
 
-			SmoughGreatHammer: {
-				DisplayName: 斯摩的大锤
-				Tooltip: 右键发动震地重击。从地面跃起下砸，或在空中直接下坠，落地时沿地面释放冲击波。
+			Vesselbreaker: {
+				// DisplayName: Vesselbreaker, Burial Hammer of Tariq
+				Tooltip:
+					'''
+					右键发动震地重击。从地面跃起下砸，或在空中直接下坠，落地时沿地面释放冲击波。
+					What the spear sets free, the hammer lays to rest.
+					'''
 			}
 
 			EnemyBeastClaw: {
@@ -11493,22 +11561,22 @@ Mods: {
 				Description: 冷却结束前你不能再使用瞬步冲刺
 			}
 
-			ArtoriasAbysswalkerPoise: {
+			KhalidAbysswalkerPoise: {
 				// DisplayName: Abyssal Poise
 				// Description: Your next melee or magic hit releases an abyss counterattack
 			}
 
-			OrnsteinStatic: {
+			LastRiteStatic: {
 				DisplayName: 静电
 				Description: "{0} 层：下一次施法增加 {1}% 伤害并释放闪电"
 			}
 
-			OrnsteinChargedEdge: {
+			LastRiteChargedEdge: {
 				DisplayName: 充能之刃
 				Description: 下一次近战命中发射一道闪电
 			}
 
-			ArtoriasAbysswalkerPoiseCooldown: {
+			KhalidAbysswalkerPoiseCooldown: {
 				// DisplayName: Abyssal Poise Cooldown
 				// Description: Dodge through danger again after this runs out
 			}
@@ -11956,7 +12024,7 @@ Mods: {
 		}
 
 		Projectiles: {
-			OrnsteinLightning.DisplayName: 翁斯坦的闪电
+			// LastRiteLightning.DisplayName: Last Rite Lightning
 			// DworcFlask.DisplayName: Dworc Flask
 			// DworcFireFlame.DisplayName: Lingering Fire
 			// DworcStormRing.DisplayName: Abyss Storm
@@ -12040,8 +12108,8 @@ Mods: {
 			EnchantedThrowingSpear.DisplayName: 附魔投矛
 			AntiGravityBlast.DisplayName: 反重力爆破
 			ArcherBolt.DisplayName: 十字弩箭
-			ArtoriasDarkBead.DisplayName: 亚尔特留斯暗影球
-			ArtoriasGreatsword.DisplayName: 亚尔特留斯巨剑
+			KhalidDarkBead.DisplayName: 哈立德暗影球
+			KhalidGreatsword.DisplayName: 哈立德巨剑
 			BlackBreath.DisplayName: 暗黑之息
 			BlackKnightGhostSpear.DisplayName: 黑骑士幽灵之矛
 			BlackKnightSpear.DisplayName: 黑骑士之矛
@@ -12183,9 +12251,9 @@ Mods: {
 			FarronHailSpawner.DisplayName: 法兰冰雹生成器
 			GreatFarronDart.DisplayName: 强力法兰短箭
 			GreatFarronDartSpawner.DisplayName: 强力法兰短箭生成器
-			SwordOfLordGwyn.DisplayName: 葛温之刃
+			SwordOfLordGwyn.DisplayName: 扎希尔之刃
 			// SwordOfCinder.DisplayName: Severing Dusk
-			TackleProjectile.DisplayName: 葛温
+			TackleProjectile.DisplayName: 扎希尔
 			Hellwing.DisplayName: 地狱之翼
 			HerosArrow.DisplayName: 英雄之箭
 			// HeroPotionBomb.DisplayName: Potion Bomb
@@ -12197,12 +12265,12 @@ Mods: {
 			JellyfishLightning.DisplayName: 激光
 			JungleWyvernFire.DisplayName: 丛林之息
 			CataclysmicFirestorm.DisplayName: 灾厄风暴燚
-			MarilithAura.DisplayName: 马瑞丽斯烈焰风暴
-			MarilithCataclysm.DisplayName: 马瑞丽斯发生器
-			MarilithFireball.DisplayName: 马瑞丽斯灾祸之力
-			MarilithFirestorm.DisplayName: 马瑞丽斯风暴
-			MarilithFirewall.DisplayName: 马瑞丽斯火墙
-			MarilithHoldBall.DisplayName: 马瑞丽斯之球
+			// MarilithAura.DisplayName: Cataclysmic Firestorm
+			// MarilithCataclysm.DisplayName: Cataclysmic Detonator
+			// MarilithFireball.DisplayName: Pyroclastic Detonator
+			// MarilithFirestorm.DisplayName: Pyroclastic Detonation
+			// MarilithFirewall.DisplayName: Undying Firewall
+			// MarilithHoldBall.DisplayName: Undying Orb
 			MarilithLightning.DisplayName: 激光
 			MediumWeaponSlash.DisplayName: 中型武器斩击
 			MediumWeaponSlashCrimson.DisplayName: 绯红的中型武器突刺
@@ -12489,9 +12557,9 @@ Mods: {
 			FetidExhaust.DisplayName: 腐败吐息
 			ForgottenPearlSpearProj.DisplayName: 被遗忘的珍珠矛
 			PilgrimSpontoonProj.DisplayName: 被遗忘的长枪
-			OrnsteinSpearProj.DisplayName: 翁斯坦的长枪
-			OrnsteinSpearLunge.DisplayName: 猎龙者突刺
-			SmoughHammerSlam.DisplayName: 刽子手震地击
+			// ValedictionProj.DisplayName: Valediction
+			// ValedictionLunge.DisplayName: Severing Rite
+			// VesselbreakerSlam.DisplayName: Burial Rite
 			ForgottenRadiantLanceProj.DisplayName: 被遗忘的光辉之枪
 			GaeBolgProj.DisplayName: 盖博尔格
 			HiRyuuSpearProj.DisplayName: 空域之矛
@@ -12710,7 +12778,7 @@ Mods: {
 			AbyssBulletProjectile.DisplayName: 深渊弹
 			RealityBomb.DisplayName: Reality Bomb
 			RealityFracture.DisplayName: 次元碎片
-			BlightCataclysm.DisplayName: 枯萎风暴
+			// BlightCataclysm.DisplayName: Godswarm Cataclysm
 			FreezeBolt3.DisplayName: 霜与电高阶
 			StarstormProjectile.DisplayName: 星爆
 			DominatrixThorn.DisplayName: 主宰
@@ -12752,7 +12820,7 @@ Mods: {
 			NecromanticSerpentBody.DisplayName: 巫妖骨蟒
 			NecromanticSerpentHead.DisplayName: 巫妖骨蟒
 			NecromanticSerpentTail.DisplayName: 巫妖骨蟒
-			GwynAura.DisplayName: Gwyn Aura
+			GwynAura.DisplayName: Zahir Aura
 			BlackArrow.DisplayName: Black Arrow
 			WingedSpearProj.DisplayName: 翼矛
 			WingedSpearAirwave.DisplayName: 翼矛
@@ -12877,22 +12945,22 @@ Mods: {
 			// AbyssTeleportBlast.DisplayName: Abyss Teleport Blast
 			// AbyssTeleportMistLinger.DisplayName: Abyss Teleport Mist Linger
 			// AbyssSlash.DisplayName: Abyss Slash
-			// ArtoriasAbyssBlast.DisplayName: Artorias Abyss Blast
-			// ArtoriasAbyssBlaze.DisplayName: Artorias Abyss Blaze
-			// ArtoriasAbyssPillar.DisplayName: Artorias Abyss Pillar
-			// ArtoriasFlameOrb.DisplayName: Artorias Flame Orb
-			// ArtoriasImpalingSword.DisplayName: Artorias Impaling Sword
+			// KhalidAbyssBlast.DisplayName: Khalid Abyss Blast
+			// KhalidAbyssBlaze.DisplayName: Khalid Abyss Blaze
+			// KhalidAbyssPillar.DisplayName: Khalid Abyss Pillar
+			// KhalidFlameOrb.DisplayName: Khalid Flame Orb
+			// KhalidImpalingSword.DisplayName: Khalid Impaling Sword
 			// GhostBubbleBolt.DisplayName: Ghost Bubble Bolt
-			// ArtoriasAbyssShockwave.DisplayName: Artorias Abyss Shockwave
-			// ArtoriasAbyssSlash.DisplayName: Artorias Abyss Slash
+			// KhalidAbyssShockwave.DisplayName: Khalid Abyss Shockwave
+			// KhalidAbyssSlash.DisplayName: Khalid Abyss Slash
 			// GreatBlackKnightFlail.DisplayName: Great Black Knight Flail
 			// GreatBlackKnightFlailEmber.DisplayName: Great Black Knight Flail Ember
 			// GreatBlackKnightFlailEmberLingering.DisplayName: Great Black Knight Flail Ember Lingering
 			// GreatBlackKnightFlailPulse.DisplayName: Great Black Knight Flail Pulse
 			// GreatBlackKnightSkyfallBurst.DisplayName: Great Black Knight Skyfall Burst
-			// ArtoriasAbyssTendril.DisplayName: Artorias Abyss Tendril
+			// KhalidAbyssTendril.DisplayName: Khalid Abyss Tendril
 			// HomingAbyssOrb.DisplayName: Homing Abyss Orb
-			// ArtoriasChargeNova.DisplayName: Artorias Charge Nova
+			// KhalidChargeNova.DisplayName: Khalid Charge Nova
 			// AbyssShard.DisplayName: Abyss Shard
 			// EnemyGreatFireAxeFireball.DisplayName: Enemy Great Fire Axe Fireball
 			// ConsecratedLightning.DisplayName: Consecrated Lightning
@@ -12906,13 +12974,13 @@ Mods: {
 			// StickySpitCloud.DisplayName: Sticky Spit Cloud
 			// ToxicGasNovaFog.DisplayName: Toxic Gas Nova Fog
 			// ToxicGasNovaGlow.DisplayName: Toxic Gas Nova Glow
-			// SwordOfLordGwynSunlightSpear.DisplayName: Sword Of Lord Gwyn Sunlight Spear
-			// SwordOfLordGwynSlash.DisplayName: Sword Of Lord Gwyn Slash
-			// SwordOfLordGwynController.DisplayName: Sword Of Lord Gwyn Controller
-			// SwordOfLordGwynCinderTrail.DisplayName: Sword Of Lord Gwyn Cinder Trail
-			// SwordOfLordGwynCinderNova.DisplayName: Sword Of Lord Gwyn Cinder Nova
-			// LordGwynSunlightStrike.DisplayName: Lord Gwyn Sunlight Strike
-			// LordGwynShortFlame.DisplayName: Lord Gwyn Short Flame
+			// SwordOfLordGwynSunlightSpear.DisplayName: Sword Of Lord Zahir Sunlight Spear
+			// SwordOfLordGwynSlash.DisplayName: Sword Of Lord Zahir Slash
+			// SwordOfLordGwynController.DisplayName: Sword Of Lord Zahir Controller
+			// SwordOfLordGwynCinderTrail.DisplayName: Sword Of Lord Zahir Cinder Trail
+			// SwordOfLordGwynCinderNova.DisplayName: Sword Of Lord Zahir Cinder Nova
+			// LordGwynSunlightStrike.DisplayName: Lord Zahir Sunlight Strike
+			// LordGwynShortFlame.DisplayName: Lord Zahir Short Flame
 			// GravemawController.DisplayName: Gravemaw Controller
 			// GravemawMaw.DisplayName: Gravemaw Maw
 			// GravemawNova.DisplayName: Gravemaw Nova
@@ -12921,7 +12989,7 @@ Mods: {
 			// LesserVessel.DisplayName: Lesser Vessel
 			// LesserVesselSkull.DisplayName: Lesser Vessel Skull
 			// TeleportIllusionDissolve.DisplayName: Teleport Illusion Dissolve
-			// ArtoriasSurgeAura.DisplayName: Artorias Surge Aura
+			// KhalidSurgeAura.DisplayName: Khalid Surge Aura
 			// PuppetGroundDustWave.DisplayName: Puppet Ground Dust Wave
 			// PuppetSnareBolt.DisplayName: Puppet Snare Bolt
 			// PuppetSnareNet.DisplayName: Puppet Snare Net
@@ -12938,14 +13006,14 @@ Mods: {
 			// KhaiosSeraphEcho.DisplayName: Seraphic Echo
 			// KhaiosShieldLightBeam.DisplayName: Consecrated Light
 			// PuppetFirefallPillar.DisplayName: Puppet Firefall Pillar
-			// GwynDescentColumn.DisplayName: Gwyn Descent Column
+			// GwynDescentColumn.DisplayName: Zahir Descent Column
 			// HumanoidMeleeHitbox.DisplayName: Humanoid Melee Hitbox
-			// GwynCinderNovaTelegraph.DisplayName: Gwyn Cinder Nova Telegraph
-			// GwynGroundFireWave.DisplayName: Gwyn Ground Fire Wave
-			// ArtoriasBoundaryVFX.DisplayName: Artorias Boundary V F X
-			// ArtoriasLandingImpactVFX.DisplayName: Artorias Landing Impact V F X
+			// GwynCinderNovaTelegraph.DisplayName: Zahir Cinder Nova Telegraph
+			// GwynGroundFireWave.DisplayName: Zahir Ground Fire Wave
+			// KhalidBoundaryVFX.DisplayName: Khalid Boundary V F X
+			// KhalidLandingImpactVFX.DisplayName: Khalid Landing Impact V F X
 			// VesselSoulRuptureVFX.DisplayName: Vessel Soul Rupture V F X
-			// SwordOfLordGwynImpactLightning.DisplayName: Sword Of Lord Gwyn Impact Lightning
+			// SwordOfLordGwynImpactLightning.DisplayName: Sword Of Lord Zahir Impact Lightning
 			// BlackKnightGravefallTelegraph.DisplayName: Black Knight Gravefall Telegraph
 			// EnemyShaderBurst.DisplayName: Enemy Shader Burst
 			// CrimsonDominionController.DisplayName: Crimson Dominion Controller
@@ -12955,8 +13023,8 @@ Mods: {
 			// RedKnightLungeHitbox.DisplayName: Red Knight Lunge Hitbox
 			// RedKnightStandard.DisplayName: Red Knight Standard
 			// RedKnightVFXBurst.DisplayName: Red Knight V F X Burst
-			// ArtoriasSwordSlashTrail.DisplayName: Artorias Sword Slash Trail
-			// ArtoriasFanSourceVFX.DisplayName: Artorias Fan Source V F X
+			// KhalidSwordSlashTrail.DisplayName: Khalid Sword Slash Trail
+			// KhalidFanSourceVFX.DisplayName: Khalid Fan Source V F X
 			// CrimsonDominionExecutionLane.DisplayName: Crimson Dominion Execution Lane
 			// EvilEyeTeleportBlast.DisplayName: Evil Eye Teleport Blast
 			// ElandVenomSplash.DisplayName: Eland Venom Splash
@@ -13010,7 +13078,7 @@ Mods: {
 			// CinderDarkBeadPreview.DisplayName: Cinder Dark Bead Preview
 			// CinderBlueWisp.DisplayName: Cinder Blue Wisp
 			// CinderRemoteFlame.DisplayName: Cinder Remote Flame
-			// GwynEmbraceOrb.DisplayName: Gwyn Embrace Orb
+			// GwynEmbraceOrb.DisplayName: Zahir Embrace Orb
 			// CinderWispTelegraph.DisplayName: Cinder Wisp Telegraph
 			// InvisibleNothingProj.DisplayName: Invisible Nothing Proj
 			// OccultistAxeImpactField.DisplayName: Occultist Axe Impact Field
@@ -13080,7 +13148,7 @@ Mods: {
 			// ShadowSmokeCaltrop.DisplayName: Smoke Caltrop
 			// ShadowSmokeCloud.DisplayName: Smoke Cloud
 			// ShadowNinjaStarProj.DisplayName: Shadow Ninja Star Proj
-			// ArtoriasCurseCloud.DisplayName: Artorias Curse Cloud
+			// KhalidCurseCloud.DisplayName: Khalid Curse Cloud
 			// MiasmaBreathPuff.DisplayName: Miasma Breath Puff
 			// EaterToxicOoze.DisplayName: Eater Toxic Ooze
 			// MinotaurFloorFlame.DisplayName: Minotaur Floor Flame
@@ -13108,12 +13176,12 @@ Mods: {
 			// AbyssalNinjaStar.DisplayName: Abyssal Ninja Star
 			// DarkrootHalberdHeld.DisplayName: Darkroot Halberd Held
 			// GreatswordSwing.DisplayName: Greatsword Swing
-			// ArtoriasGreatswordLeap.DisplayName: Artorias Greatsword Leap
-			// ArtoriasGreatswordSlash.DisplayName: Artorias Greatsword Slash
-			// ArtoriasGreatswordSmokeWave.DisplayName: Artorias Greatsword Smoke Wave
-			// SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Gwyn Slam Lightning
+			// VigilLeap.DisplayName: Khalid Greatsword Leap
+			// VigilSlash.DisplayName: Khalid Greatsword Slash
+			// VigilSmokeWave.DisplayName: Khalid Greatsword Smoke Wave
+			// SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Zahir Slam Lightning
 			// DarkrootHalberdRoot.DisplayName: Darkroot Halberd Root
-			// ArtoriasBladeSlash.DisplayName: Artorias Blade Slash
+			// KhalidBladeSlash.DisplayName: Khalid Blade Slash
 			// DarkmoonDeathCloud.DisplayName: Darkmoon Death Cloud
 			// IceGigasHalberdHitbox.DisplayName: Ice Gigas Halberd Hitbox
 			// HellkiteDrakeAttack.DisplayName: Hellkite Drake Attack
@@ -13152,7 +13220,7 @@ Mods: {
 			// WarlockWallPrism.DisplayName: Warlock Wall Prism
 			// WarlockWardRing.DisplayName: Warlock Ward Ring
 			// ManHunterLobArrow.DisplayName: Man Hunter Lob Arrow
-			// GwynLordsVerdictBlade.DisplayName: Gwyn Lords Verdict Blade
+			// GwynLordsVerdictBlade.DisplayName: Zahir Lords Verdict Blade
 			// GrandOolacileAxeController.DisplayName: Grand Oolacile Axe Controller
 			// GrandOolacileDarkBolt.DisplayName: Grand Oolacile Dark Bolt
 			// GrandOolacileDestinedBurst.DisplayName: Grand Oolacile Destined Burst
@@ -13324,12 +13392,13 @@ Mods: {
 			}
 
 			FireFiendMarilith: {
-				DisplayName: 火焰恶魔马瑞丽斯
-				DespawnHandler: 火焰恶魔马瑞丽斯让你堕入下界...
+				// DisplayName: Layla, Mother of the Undying Sun
+				// DespawnHandler: Layla takes your soul into the Undying Sun...
 				Abyss: 深渊的力量弥漫在这里，没有保护你将无法生存...
+				// Defeated: Layla: Then this universe will end like all the others, and nothing will be left of it.
 			}
 
-			MarilithDeath.DisplayName: 火焰恶魔马瑞丽斯
+			// MarilithDeath.DisplayName: Layla, Mother of the Undying Sun
 			MarilithIntro.DisplayName: ?????
 			NahdirOld.DisplayName: 纳迪尔（旧版）
 			// AncientCentipede.DisplayName: Ancient Centipede
@@ -13468,20 +13537,21 @@ Mods: {
 				Defeated: 黑暗笼罩于世...
 			}
 
-			Artorias: {
-				DisplayName: 亚尔特留斯
-				DespawnHandler: 亚尔特留斯胜利了...
-				Open: 亚尔特留斯扩大了深渊！
+			Khalid: {
+				// DisplayName: Khalid, the Nightbearer
+				// DespawnHandler: Khalid lays you to rest...
+				// Open: Khalid calls upon the darkness of the Abyss!
 				Immune: 免疫！
+				// Defeated: The third Pallbearer may rest. His grave has waited long enough.
 			}
 
-			ArtoriasPhantom.DisplayName: 幽灵亚尔特留斯
+			KhalidPhantom.DisplayName: 幽灵哈立德
 
 			Blight: {
-				DisplayName: 枯萎
+				// DisplayName: The Godswarm
 				DespawnHandler: 命中注定难过此劫！
-				OutOfRange: 枯萎把自己包裹在无法穿透的光线中—你离它太远了！
-				CataclysmWarning: 枯萎开始撕裂世界和深渊之间的屏障
+				// OutOfRange: The Godswarm encloses itself in impenetrable light -- you're too far away!
+				// CataclysmWarning: The Godswarm's instability begins tearing the barrier between the world and the Abyss
 				Cataclysm: 障碍被打破了！！除了黑暗什么都没有留下...
 			}
 
@@ -13536,22 +13606,23 @@ Mods: {
 			}
 
 			PrimeGwyn: {
-				DisplayName: 原初葛温，初代帝王
-				SecondPhase: 初始之火回应了它的君主！
+				DisplayName: 原初扎希尔，初代帝王
+				DespawnHandler: 你倒在了初曙之主面前……
+				SecondPhase: 初曙回应了它的君主！
 				FirstDawn: 第一道黎明降临在这片没有生命的世界！
 			}
 
 			Gwyn: {
-				DisplayName: 葛温，灰烬帝王
-				DespawnHandler: 你被灰烬帝王打败了...
-				SwordShattered: 葛温的剑已然碎裂！葛温被削弱了！
-				RainOfDeath: 葛温的死亡之球增强了！
-				Fury: 葛温怒火中烧！
-				Protected: 葛温受到燃灰之魂的保护:你离得太远了！
-				RainsDeath: 葛温降下死亡之球
-				TidalWave: 葛温召唤了死亡汐漩！
-				Challenge: 面对我！
-				GiveUp: 投降吧，瑞德！接受你的命运！
+				DisplayName: 扎希尔，初曙之主
+				DespawnHandler: Zahir takes the souls you carried, and the Undying Sun grows brighter...
+				SwordShattered: 扎希尔的剑已然碎裂！扎希尔被削弱了！
+				RainOfDeath: 扎希尔的死亡之球增强了！
+				Fury: 扎希尔怒火中烧！
+				Protected: 扎希尔受到燃灰之魂的保护:你离得太远了！
+				RainsDeath: 扎希尔降下死亡之球
+				TidalWave: 扎希尔召唤了死亡汐漩！
+				DawnbornSlain: Zahir: The Dawnborn were the first lives I made. You killed all three.
+				NothingWillDie: Zahir: Everything I made here dies. In the next world, nothing will.
 				Coward: 燃灰之魂将焚尽懦夫的肉体:你离得太远了！
 			}
 
@@ -13560,7 +13631,7 @@ Mods: {
 				BulletHell: 受死吧
 			}
 
-			SwordOfLordGwyn.DisplayName: 葛温之刃
+			SwordOfLordGwyn.DisplayName: 扎希尔之刃
 			HellkiteDragonBody.DisplayName: 炼狱鸢龙
 			HellkiteDragonBody2.DisplayName: 炼狱鸢龙
 			HellkiteDragonBody3.DisplayName: 炼狱鸢龙
@@ -13583,25 +13654,25 @@ Mods: {
 				// DespawnHandler: The Great Serpent slithers away into the dark...
 			}
 
-			PrimordialCrystal.DisplayName: 始源晶簇
-			SeathTheScalelessBody.DisplayName: 无鳞的冰龙—希斯
-			SeathTheScalelessBody2.DisplayName: 无鳞的冰龙—希斯
-			SeathTheScalelessBody3.DisplayName: 无鳞的冰龙—希斯
+			// PrimordialCrystal.DisplayName: Reliquary Crystal
+			// SeathTheScalelessBody.DisplayName: Varaq, the Sleepless Scholar
+			// SeathTheScalelessBody2.DisplayName: Varaq, the Sleepless Scholar
+			// SeathTheScalelessBody3.DisplayName: Varaq, the Sleepless Scholar
 
 			SeathTheScalelessHead: {
-				DisplayName: 无鳞的冰龙—希斯
-				DespawnHandler: 希斯在吞噬你的灵魂...
+				// DisplayName: Varaq, the Sleepless Scholar
+				// DespawnHandler: Varaq seals your soul in crystal...
 				Spawn:
 					'''
 					村庄被袭击了！
-					无鳞的冰龙—希斯毁灭了一切...
+					冰龙瓦拉克毁灭了一切...
 					'''
-				Crystal: 希斯召唤了一个始源晶簇...
-				FinalCrystal: 希斯召唤了它最后的始源晶簇...
+				// Crystal: Varaq calls upon a Reliquary Crystal. Nothing can harm him while it stands...
+				// FinalCrystal: Varaq calls upon the last of the Reliquary Crystals...
 			}
 
-			SeathTheScalelessLegs.DisplayName: 无鳞的冰龙—希斯
-			SeathTheScalelessTail.DisplayName: 无鳞的冰龙—希斯
+			// SeathTheScalelessLegs.DisplayName: Varaq, the Sleepless Scholar
+			// SeathTheScalelessTail.DisplayName: Varaq, the Sleepless Scholar
 
 			Witchking: {
 				DisplayName: 巫师王
@@ -13673,7 +13744,7 @@ Mods: {
 			StoryElijahActor.DisplayName: 以利亚
 			StoryMiakodaActor.DisplayName: Miakoda
 			Faraam.DisplayName: 法汉
-			GwynBossVision.DisplayName: 葛温Boss
+			GwynBossVision.DisplayName: 扎希尔Boss
 			LeonhardPhase1.DisplayName: 李奥纳德
 			IchorGlob.DisplayName: 灵焰
 			IchorMissile.DisplayName: 灵焰飞弹
@@ -13768,8 +13839,8 @@ Mods: {
 				BestiaryDescription: 身披火山玻璃护甲的神殿哨兵。唯有入侵者踏入长矛的攻击范围，他们耐心拉紧的弓弦才会沉寂。
 			}
 
-			MarilithSeeker.DisplayName: 马瑞丽斯求索者
-			MarilithSpiritTwin.DisplayName: 马瑞里斯双子幽灵
+			// MarilithSeeker.DisplayName: Void Seeker
+			// MarilithSpiritTwin.DisplayName: Void Twin
 			MutantToad.DisplayName: 突变蟾蜍
 			Necromancer.DisplayName: 死灵法师
 			BoneChaplain.DisplayName: 堕落巫师
@@ -13819,7 +13890,7 @@ Mods: {
 
 			Elemental.DisplayName: 海德里斯元素
 			ElementalNecromancer.DisplayName: 海德里斯死灵法师
-			IceSkeleton.DisplayName: 希斯门徒
+			IceSkeleton.DisplayName: 瓦拉克门徒
 			// SkeletonWarrior.DisplayName: Skeleton Warrior
 
 			RoyalKnight: {
@@ -13827,14 +13898,15 @@ Mods: {
 				DespawnHandler: 皇家骑士占了上风...
 			}
 
-			Ornstein: {
-				DisplayName: 屠龙骑士翁斯坦
-				DespawnHandler: 翁斯坦回到了他的岗位...
+			Alaudeen: {
+				// DisplayName: Alaudeen, the Divine Spear
+				// DespawnHandler: "Alaudeen: Rest."
 			}
 
-			Smough: {
-				DisplayName: 处刑者斯摩
-				DespawnHandler: 斯摩拖着巨锤退回了黑暗...
+			Tariq: {
+				// DisplayName: Tariq, the Gravemaker
+				// DespawnHandler: "Tariq: We will carry you from here."
+				// Defeated: The last of the Pallbearers has fallen. There are none left to bury the gods.
 			}
 
 			ManOfWar.DisplayName: 战争缔造者
@@ -14151,8 +14223,8 @@ Mods: {
 					'''
 				WallofFleshBiomeHintPart1:
 					'''
-					遗忘之城深处有一片被深渊之火腐化的土地—地狱
-					传说伊扎利斯的魔女在此误创了这欲吞噬万物的邪物
+					Deep under the Forgotten City lies a land of fire, the Underworld.
+					The city's last people went down there willingly, but the spirits will not tell me why.
 					'''
 				WallofFleshBiomeHintPart2:
 					'''
@@ -14162,7 +14234,7 @@ Mods: {
 				WallofFleshJungleLeverHint: 应该有另一条从地狱通往遗忘之城上层并开启大门的路径
 				WallofFleshHellLeversHint:
 					'''
-					传闻地狱之门曾被葛温骑士团封印以退却深渊
+					The Pallbearers locked the Underworld after they buried the last people of the Forgotten City there. They did not want the grave disturbed.
 					欲破此障，须寻得散落地狱各处的钥匙，方能开启通往更深处的道路
 					'''
 				SolidWallsHiddenPathsHint:
@@ -14174,12 +14246,12 @@ Mods: {
 				ProjectileHiddenPathsHintPart1:
 					'''
 					如果遇到未以拉杆、开关或钥匙上锁的大门，勿慌！或许另有解法
-					最古老的隐秘通路由伊扎利斯人建造
+					最古老的隐秘通路由遗忘之城的居民建造
 					他们栖居地下，以奇诡魔法造诣闻名于世
 					'''
 				ProjectileHiddenPathsHintPart2:
 					'''
-					伊扎利斯人的某些通道仅能通过击中青色压力板开启，此类机关常藏于拐角或门扉上方
+					遗忘之城居民的某些通道仅能通过击中青色压力板开启，此类机关常藏于拐角或门扉上方
 					他们以可控魔法开启通路为荣，然而藏匿拙劣，凡铁之矢亦能破之
 					'''
 				BreakableBlocksHint:
@@ -14196,54 +14268,62 @@ Mods: {
 					'''
 				HardmodeLorePart1:
 					'''
-					自你斩开隔绝凡人与超自然伟力的血肉之墙后
-					七位具有强大力量的恶魔守护者自长眠中苏醒					
+					That Wall was raised from a grave, {0}. It was made from the people who gave their lives to end the Cataclysm.
+					Its fall has woken beings of great power. Three of them are the Dawnborn, and I can feel them drawing strength from the world.
 					'''
 				HardmodeLorePart2:
 					'''
-					它们连结元素，吞噬世界以滋长己身，其合力重压初火，若任其长醒，此世将坠永恒暗夜
-					你须猎杀七位恶魔守护者，集齐元素之冠，其残躯蕴藏着治愈破碎现实的关键
+					I fear there will be nothing left if they go on. Defeat them, and take their crests.
+					We need seven crests to stand against the Mindflayer King.
 					'''
 				3WingsLorePart1:
 					'''
-					欲知恶魔守护者详情？且从“三鸟”之首说起...
-					愤怒司掌怒焰、激情与焚烬。身负涅槃神威的传奇火凰，纵使陨灭亦将化卵重生
-					悲伤司掌哀恸、绝望与潮涌。此鸟鲜为人知，唯知其以命相护一枚金簪
+					The Dawnborn were the first living things in this world. All three hatched from one egg, on the first morning. No one has seen them since the Cataclysm.
+					The Rage is a phoenix of fire. When he is slain, he is reborn from an egg.
+					The Sorrow is an eagle of cold water. She wears a golden hairpin and guards it with her life. No one knows who it belonged to.
 					'''
 				3WingsLorePart2:
 					'''
-					猎主乃三鸟至强，司掌傲慢与弱肉强食铁则。其蔑视浸染天地，凡被视作猎物者，翔空之能皆受禁锢
-					任一鸟受创至深，本能防御机制即启。此将使其狂暴，诸般攻势威能倍增！
-					慎之，此三者皆非凡敌
+					The Hunter is a great vulture, and the strongest of the three. While she is near, nothing she hunts can fly for long.
+					If you hurt any of them too quickly, they will become enraged, and all their attacks will grow stronger. Be careful, {0}.
+					'''
+				DawnbornTruth:
+					'''
+					I was wrong about the Dawnborn, {0}. They fought the war machines during the Cataclysm, and they were gathering their strength to fight them again.
+					They attacked you because you broke the Wall and woke the machines. I told you they were draining the world, and you killed them because of it.
+					We will have to finish this war without them.
 					'''
 				3MachinesLorePart1:
 					'''
-					欲知恶魔守护者更多秘辛？且听吾道来三机之事
-					它们诞生自某位上古邪神的亵渎残骸，在远古时期几乎毁灭万物
-					活在末世岁月中的生灵，皆难逃厄运
+					Do you wish to know more about the three war machines? They brought about the Cataclysm, the war that nearly destroyed this world.
+					They were built by the Makers, who ruled a great city on the surface, during a war their people were losing. At first the Makers kept them under strict control, but with each defeat they granted the machines more freedom to act on their own.
+					By the time the Makers wished for peace, they no longer had any means of stopping them.
 					'''
 				3MachinesLorePart2:
 					'''
-					毁灭者乃三机之首，行星吞噬之器，其穿行地母血肉，所过之处唯余腐化
-					如今世界的地底隧道网络，正是这位毁灭者留下的疤痕，古龙将其封印于暗影神庙迷宫
-					作为它们成年试炼的场地：火焰、流水、翱翔与力量之试炼，或许这正是巨龙传奇力量的奥秘？
+					The people who survived the Makers fled underground and founded the Forgotten City. They became known as the Keepers.
+					The machines never stopped fighting in their name. The Keepers asked the Pallbearers to end their lives, so that the machines would have no one left to fight for.
+					On the day they were buried, all three machines stopped.
 					'''
 				3MachinesLorePart3:
 					'''
-					旧日机械支配者位列其二，乃灭世之火雨。其降临时，胆敢立足地表者皆遭屠戮
-					无数文明覆灭于此极恶之器。危亡之际，月之部族哀祷，竟得月华回应
-					此械被诱入月之神殿，终以天降豪雨永封，洪流没殿，灾劫长眠
+					The Destroyer is the first of the three. It dug beneath its enemies and brought their cities down from below. Many of the tunnels under this world were left by it.
+					When it went still, the Orid Tribe built the Shadow Labyrinth around it. They were the greatest builders left alive.
 					'''
 				3MachinesLorePart4:
 					'''
-					三子魔眼位居其末，乃死亡之眼。其奉命剿灭上古英杰，绝众生希望，即便地底也非安全之所
-					目视即死，无人生还，然此器乃三机中唯一未败而止者
-					泰拉人为其筑玻璃圣殿，许其端踞水晶观星台恣意观测万象，传说它们至今仍在注视着这个世界
+					The Machine is the second of the three. It rained fire on the land, and killed anyone who set foot on the surface.
+					When it went still, the Moon Tribe dragged it into their own temple and called on the Moon. The rain that came flooded the temple, and they never lived there again.
+					'''
+				3MachinesLorePart5:
+					'''
+					The Triad is the last of the three. They hunted down the leaders of every army sent against the machines, and killed them one by one.
+					When they went still, the survivors built a temple of glass around them, so that the guards would see at once if they moved. The guards kept watch for generations, until no one remembered why.
 					'''
 				RageBiomeHint:
 					'''
 					寻找神圣洞穴，用血肉之墙掉落的熔岩镐，敲开东边的钴门
-					精灵们告诉我，第一位恶魔守护者熔火飞鸟，已经把它们的家园变成了它的巢穴
+					精灵们告诉我，第一位黎明之裔熔火飞鸟，已经在那里筑了巢穴
 					'''
 				RageEscapeHell:
 					'''
@@ -14258,7 +14338,7 @@ Mods: {
 					'''
 				SorrowBiomeHintPart1:
 					'''
-					我等需继续东行，下一位恶魔守护者寒霜飞鸟栖于冻洋的深处
+					我等需继续东行，下一位黎明之裔寒霜飞鸟栖于冻洋的深处
 					不幸的是，我们的前进道路目前受阻
 					'''
 				SorrowBiomeHintPart2:
@@ -14295,7 +14375,7 @@ Mods: {
 					'''
 				HunterElengadRuinReady:
 					'''
-					既获踏熔岩而无伤之能，汝当深入埃伦加德沙漠遗迹，击败恶魔守护者-猎手
+					既获踏熔岩而无伤之能，汝当深入埃伦加德沙漠遗迹，击败最后一位黎明之裔——猎手
 					此行险恶，{0}，务必小心
 					'''
 				FireWalkHint:
@@ -14311,7 +14391,7 @@ Mods: {
 					'''
 				HunterClose:
 					'''
-					{0}，继续前进，我们快到了！谨慎行动，猎手乃三鸟至强
+					{0}，继续前进，我们快到了！谨慎行动，猎手乃黎明之裔中至强
 					我还感知到有另一只凶兽的气息，此战绝非孤敌
 					'''
 				TempleOfSerris:
@@ -14343,9 +14423,8 @@ Mods: {
 					'''
 				DestroyerLabrynthGates:
 					'''
-					暗影神庙迷宫遍布，需以开关、拉杆或压力板开启封闭大门
-					传言通过迷宫者，可唤醒毁灭者
-					然此物已成恶魔守护者一员，须尽快摧毁
+					The Orid Tribe built the Shadow Labyrinth around the Destroyer, so that no one could ever reach it. It is full of gates that need a switch, lever, or wall-mounted plate to open.
+					But the Destroyer is already awake. It woke when the Wall of Flesh fell, and it has been digging its way out ever since.
 					'''
 				DestroyerLabrynthSecretPaths:
 					'''
@@ -14398,7 +14477,7 @@ Mods: {
 					'''
 				PlanteraLorePart1:
 					'''
-					想了解更多关于恶魔守护者的真相吗？且听我讲述丛林瘟疫—世纪之花的起源
+					想了解更多关于丛林瘟疫——世纪之花的真相吗？
 					丛林本是自然之母的心脏，当毁灭者贯穿其躯体时，残留的腐化虽未吞噬丛林，却引发了更深层的异变
 					'''
 				PlanteraLorePart2:
@@ -14418,12 +14497,17 @@ Mods: {
 					传说封印分为两部：月之部族掌管锁印—他们居于现今被淹没的机械神殿
 					而钥匙竟与疯狂本源相连：若能摧毁世纪之花，自由之钥自现
 					'''
+				/* PallbearersLore:
+					'''
+					In the Old World, every river, stone and star had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
+					No one has seen them in centuries.
+					''' */
 				GolemEnter:
 					'''
 					石巨人神庙与丛林、日月魔力共鸣，通过丛林金字塔进入神庙时务必谨慎
 					此处散发的疯狂与恶意超乎想象，{0}
 					'''
-				TriadLocationHint: 命运指引我们寻访远古守望者三子魔眼，它们应栖居于阿拉齐姆双峰之巅的圣所
+				TriadLocationHint: Our path leads us now to the Triad. Their glass temple stands upon the Twin Peaks of Arazium.
 				TriadCaution: "{0}，务必小心！凡胆敢直视三子魔眼者，无人生还。在挑战前请尽可能提升实力"
 				AttraidiesEmpressOfLight:
 					'''
@@ -14433,7 +14517,7 @@ Mods: {
 					'''
 				AttraidesLocation:
 					'''
-					干得好{0}！你已击败所有恶魔守护者并集齐元素之冠，初火将长明不熄
+					结束了，{0}。七位皆已倒下，它们的元素之冠已在你手中
 					切勿为复仇在西部沙漠寻找阿特拉迪斯，他正企图用你收集的世界精华唤醒上古之恶
 					'''
 				ToShaman:
@@ -14445,24 +14529,26 @@ Mods: {
 					'''
 					我们需先潜入大裂谷，找到阻挡通往旧日之树的神庙砖门
 					据萨满长老所言，这正是克拉肯的巢穴所在
-					它是我们迎战灰烬帝王葛温前，必须斩杀的首个目标
+					它是我们迎战初曙之主扎希尔前，必须斩杀的首个目标
 					'''
 				RemixKrakenHint:
 					'''
 					菌丝林园的西侧，暗影神庙旁隐匿着通往梦幻洞窟的小径
 					据萨满长老说，此地是克拉肯的巢穴
-					唯有先击败它，我们才能挑战灰烬帝王葛温
+					唯有先击败它，我们才能挑战初曙之主扎希尔
 					'''
 				FireFiendMarilithHint:
 					'''
 					在埃伦加德遗迹与暗影神庙以东，通往地下墓穴的路径中
-					盘踞着混沌先驱—火焰恶魔马瑞丽斯
+					There you will find Layla. She is the goddess of the void, which existed before our universe did.
+					She created the Undying Sun with Zahir to begin a new universe that would never die out. If they finish it, ours will be destroyed.
 					这是我们必须消灭的第二个目标
 					'''
 				RemixFireFiendMarilithHint:
 					'''
 					灼烬之路自遗忘之城下方的地狱发端，精灵们告诉我：熔岩深处封存着一条被世人遗忘的甬道
-					混沌先驱火焰恶魔马瑞丽斯便蛰伏于此
+					There you will find Layla. She is the goddess of the void, which existed before our universe did.
+					She created the Undying Sun with Zahir to begin a new universe that would never die out. If they finish it, ours will be destroyed.
 					这是我们必须击败的第二位恶魔
 					'''
 				NahdirHint1:
@@ -14485,54 +14571,56 @@ Mods: {
 					'''
 				SeathTheScalelessHint:
 					'''
-					还记得与悲伤交战之处吗？在冻洋之下，栖息着龙族叛徒—无鳞者希斯
-					如今世界枷锁已碎，希斯将再度翱翔于天际
+					Do you remember where you last fought The Sorrow? Deep within the frozen ocean lies Varaq, the Sleepless Scholar.
+					He stores souls in crystal and reads everything their owners ever knew. Once he took only the dead. Now he takes the living too.
+					如今世界枷锁已碎，瓦拉克将再度翱翔于天际
 					若你能击败它并夺取龙翼，苍穹之下将无人能敌
 					'''
 				WitchkingHint:
 					'''
 					精灵们向我揭示另一位存在—非但未逃离深渊，反以其为居所的巫师王
-					他与葛温无关，却掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
+					他与扎希尔无关，却掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
 					在人性幻魔阻隔的隐秘帷幕以东，深渊灰烬洞穴中可寻其踪迹
 					'''
 				RemixWitchkingHint:
 					'''
 					精灵们向我揭示另一位存在—非但未逃离深渊，反以其为居所的巫师王
-					他与葛温无关，却掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
+					他与扎希尔无关，却掌握着对抗宿敌的关键，需携带能破除魔法结界的利刃
 					在人性幻魔阻隔的隐秘帷幕以东，魔古尔遗迹的阴影深处可寻其踪迹
 					'''
 				WyvernMageShadowHint:
 					'''
 					{0}，我从巫师王给你的大蓝玉中感应到禁忌魔法波动，飞龙法师并未消亡...
-					重返其堡垒调查。若要与葛温决战，必须彻底消灭他
+					重返其堡垒调查。若要与扎希尔决战，必须彻底消灭他
 					'''
 				WyvernMageNotKilledHint:
 					'''
 					飞龙法师曾是夺心魔王的盟友，如今盘踞在隐形死亡笼罩的山巅堡垒
 					大蓝玉与要塞某处存在魔法链接，我们必须前往探查
 					'''
-				ArtoriasHint:
+				KhalidHint:
 					'''
-					伊扎里斯的骑士，如今沦为深渊傀儡的阿尔特留斯，是我们下一个目标
-					前往遗忘之城与丛林金字塔的交界处
-					他的安息之地就在那里
+					Khalid was one of the Pallbearers. He sealed the Abyss from the inside, knowing that he could never leave.
+					Now that it is open he has come back, and he believes that you are becoming what he gave up his life to stop.
+					哈立德废墟就在遗忘之城的地底深处，他正在那里等待着你
 					'''
-				RemixArtoriasHint:
+				RemixKhalidHint:
 					'''
-					伊扎里斯的骑士，如今沦为深渊傀儡的阿尔特留斯，是我们下一个目标
+					Khalid was one of the Pallbearers. He sealed the Abyss from the inside, knowing that he could never leave.
+					Now that it is open he has come back, and he believes that you are becoming what he gave up his life to stop.
 					他长眠于遗忘之城与地下丛林接壤的交界地
 					但遗迹中的通路似乎已被阻断，我们需要另寻他途
 					精灵们告诉我唯有穿越大铸造厂才能进入，它的入口就在地表丛林的一座桥下
 					'''
 				ChaosHint:
 					'''
-					从阿尔特留斯处获得的大紫晶，实为封印地狱之王混沌的钥匙
+					从哈立德处获得的大紫晶，实为封印地狱之王混沌的钥匙
 					与此前的恶魔类似，此存在的力量过于强大而被封印
 					月之力将其禁锢，若欲挑战，请从丛林金字塔向东进发
 					'''
 				RemixChaosHint:
 					'''
-					从阿尔特留斯处获得的大紫晶，实为封印地狱之王混沌的钥匙
+					从哈立德处获得的大紫晶，实为封印地狱之王混沌的钥匙
 					与此前的恶魔类似，此存在的力量过于强大而被封印
 					神圣的伟力将其禁锢，若欲挑战，请返回神圣洞穴，那里正在被黑暗入侵
 					'''
@@ -14540,7 +14628,7 @@ Mods: {
 					'''
 					我们该再次东行，{0}，前往冻洋的表面
 					那里有高等存在的微小具现，正试图撕裂世界裂缝完全降临
-					它是世界的灾疽，若其得逞，我们的位面必将崩毁
+					它名为 Godswarm，若其得逞，我们的位面必将崩毁
 					'''
 				GrandOccultist:
 					'''
@@ -14566,9 +14654,9 @@ Mods: {
 					'''
 				GwynHint:
 					'''
-					你已准备好面对深渊之王、火焰守护者葛温。曾为他提供权力的存在尽数败于你手
-					他是深渊最后的屏障。击败他，你将成为新任火焰守护者并关闭深渊之门
-					前往西部海洋寻找他的隐秘陵墓。我相信你，{0}！
+					You are ready to face Zahir, {0}. The other gods are dead, and you carry their souls.
+					He needs those souls to finish the Undying Sun. If he takes them from you, this world will end.
+					He is the last one holding the Abyss open. Seek out his Tomb, hidden somewhere within the Western Ocean. I believe in you.
 					'''
 				CannotHelp: 你已做得足好了，{0}，我无更多谏言可予
 				ExhaustedDialogue: "{0}，我们谈得够多了，眼下我实在无话可说"
@@ -14598,6 +14686,7 @@ Mods: {
 				Quote6: 人类文明的精神疾病很严重—认为自己比一切造物都优越。认为整个世界是为他们而创造的！
 				Quote7: 阿帕切人说过，「多言不如少言，少言不如实干」。
 				Quote8: 臧克家说过：“有些人活着，但他已经死了；有些人已经死了，但他还活着。”（注：原文为：“塔斯卡罗拉曾说过，「活在他们心中的人并没有死去」。”）
+				// PallbearersFallen: You met the Pallbearers. They kept the old ways before my people had a name for them. Do not hate them, Red. They were not wrong to fear what comes next.
 				PreAttraidies1: "[c/ffbf00:如果你能打败阿卓迪斯，来西海之上找我。] 我有一些东西要给你..."
 				PreAttraidies2: "[c/ffbf00:过一段时间，我将离开灰烬峰，回到西海那边的家。]去那里找我..."
 				button2v1: 询问深渊
@@ -14607,25 +14696,28 @@ Mods: {
 					瑞德，这正是我所担心的。通过杀死阿卓迪斯，
 					一个来自深渊的传送门打开了，向世界释放了更多的黑暗能量。
 					祖先告诉我，传送门可以关闭，
-					但你必须首先击败三个元素恶魔：
-					[c/2f8ee0:水]、[c/fcff00:大地]、[c/f53d0a:火焰].
-					你还必须击败另外四个深渊守护者：
-					[c/ffbf00:亚尔特留斯], [c/00ffd4:枯萎], [c/aa00ff:飞龙法师堕魂—渊影], and [c/18ffe2:无鳞冰龙—希斯].
+					you must first defeat three of the old gods: the god of the [c/2f8ee0:Sea],
+					the god of the [c/fcff00:Earth], and [c/f53d0a:Layla], the goddess of the void.
+					你还必须击败另外三个深渊守护者：
+					[c/00ffd4:Godswarm], [c/aa00ff:飞龙法师堕魂—渊影], and [c/18ffe2:冰龙瓦拉克].
+					This is the door the Pallbearers died to keep shut. One of them is still behind it.
 					'''
 				AdvModeSHMQuote2:
 					'''
-					我的心为你而绝望，瑞德。这不容易，但是如果你成功了，你将有力量面对最后的敌人。
-					自世界诞生以来，他一直在照料深渊的火焰。
-					在祖先的记载中，他被称为[c/ff6618:葛温，灰烬帝王]。
-					葛温的坟墓埋在西海的某个地方，
+					My heart despairs for you, Red. It will not be easy. But if you succeed, you will have the strength
+					to face the last of the gods. The ancestors called him [c/ff6618:Zahir, Lord of the First Dawn].
+					He made the sun, and then he made all life on Earth.
+					He gave the fire for the Undying Sun, and he will destroy this world to finish it.
+					扎希尔的坟墓埋在西海的某个地方，
 					但如果你还没有从其他深渊守护者那里获得力量，他肯定会杀了你。
 					'''
 				RemixAdvModeSHMQuote2:
 					'''
-					我的心为你而绝望，瑞德。这不容易，但是如果你成功了，你将有力量面对最后的敌人。
-					自世界诞生以来，他一直在照料深渊的火焰。
-					在祖先的记载中，他被称为[c/ff6618:葛温，灰烬帝王]。
-					葛温的坟墓埋在永恒礁的某个地方，
+					My heart despairs for you, Red. It will not be easy. But if you succeed, you will have the strength
+					to face the last of the gods. The ancestors called him [c/ff6618:Zahir, Lord of the First Dawn].
+					He made the sun, and then he made all life on Earth.
+					He gave the fire for the Undying Sun, and he will destroy this world to finish it.
+					扎希尔的坟墓埋在永恒礁的某个地方，
 					但如果你还没有从其他深渊守护者那里获得力量，他肯定会杀了你。
 					'''
 				AdvModeSHMQuote3:
@@ -14645,7 +14737,7 @@ Mods: {
 					关于一个在这些土地上游荡被称为[c/383838:巫师王]的黑暗生物，
 					有一件事你应该知道，
 					[c/383838:巫师王]受到黑暗魔法的保护，使他几乎无敌，但我听说
-					[c/cffffa:火焰恶魔马瑞丽斯]和某些传说在天空中漫游的[c/cffffa:幻影]携带着凶猛的魔法之刃。
+					[c/cffffa:Layla]和某些传说在天空中漫游的[c/cffffa:幻影]携带着凶猛的魔法之刃。
 					名为[c/fcff00:巴罗之刃] 的武器或许足以粉碎他的防护屏障...
 					'''
 				/* RemixAdvModeSHMQuoteCHAOS:
@@ -14657,11 +14749,11 @@ Mods: {
 				AdvModeSHMQuote5: 祝你好运，瑞德。
 				SandboxSHMQuote1:
 					'''
-					要关闭通往深渊的传送门，你必须击败五个深渊领主：
-					[c/ffbf00:亚尔特留斯]、[c/00ffd4:枯萎]、[c/aa00ff:飞龙法师堕魂—渊影]、
-					[c/fcff00:混沌]和[c/18FF2:无鳞冰龙—希斯]。
+					要关闭通往深渊的传送门，你必须击败六个深渊领主：
+					[c/2f8ee0:克拉肯]、[c/fcff00:纳迪尔]、[c/f53d0a:Layla]、
+					[c/00ffd4:Godswarm]、[c/aa00ff:飞龙法师堕魂—渊影]和[c/18ffe2:冰龙瓦拉克]。
 					有了这些领主的灵魂，
-					你将能够召唤出最后一个领主-[c/ff6618:葛温，灰烬帝王]
+					你将能够召唤出最后一个领主-[c/ff6618:扎希尔，初曙之主]
 					'''
 				SandboxSHMQuote2:
 					'''
@@ -14673,15 +14765,15 @@ Mods: {
 					'''
 				SandboxSHMQuote3:
 					'''
-					然而没有一些情报，就不可能打败[c/ffbf00:亚尔特留斯]。
+					然而没有一些情报，就不可能打败[c/ffbf00:哈立德]。
 					要找到他，你必须找到[c/383838:巫师王]并拿到他掉落的黑魔法戒指。
 					他有时会出现在夜间，更经常出现在地下，尤其是地牢里，
-					然而，找到他最可靠的方法是自己佩戴亚尔特留斯之约戒指进入深渊。
+					然而，找到他最可靠的方法是自己佩戴哈立德之约戒指进入深渊。
 					'''
 				SandboxSHMQuote4:
 					'''
 					传说[c/383838:巫师王]受到黑暗魔法的保护，但我听说
-					[c/cffffa:火焰恶魔马瑞丽斯]和某些传说在天空中漫游的[c/cffffa:幻影]携带着凶猛的魔法之刃。
+					[c/cffffa:Layla]和某些传说在天空中漫游的[c/cffffa:幻影]携带着凶猛的魔法之刃。
 					这样强大的武器或许足以粉碎他的防护屏障...
 					'''
 
@@ -15133,7 +15225,7 @@ Mods: {
 			"Dodge Roll.DisplayName": 翻滚
 			"Special Ability.DisplayName": 特殊能力键
 			"Wolf Ring.DisplayName": 苍狼戒指
-			"Wings of Seath speed toggle.DisplayName": 希斯之翼加速度切换
+			"Wings of Seath speed toggle.DisplayName": 瓦拉克之翼加速度切换
 			Shunpo.DisplayName: 瞬步
 			"Krakens Cast.DisplayName": 海妖旋风
 			"Witchking Scream.DisplayName": 巫师尖啸
@@ -15701,6 +15793,16 @@ Mods: {
 		}
 
 		Achievements: {
+			EndingFirstDawn: {
+				FriendlyName: The First Dawn
+				Description: Finish the Undying Sun and defeat Zahir in the new world.
+			}
+
+			EndingLastPallbearer: {
+				FriendlyName: The Last Pallbearer
+				Description: Let the Undying Sun go out and lay every soul to rest.
+			}
+
 			ChallengerEternalCrystalAchievement: {
 				FriendlyName: 我要水晶！
 				Description: 去找找宇宙晶蜥。
@@ -15814,7 +15916,7 @@ Mods: {
 
 			SlayerHunter: {
 				// FriendlyName: Hunting Time
-				// Description: Defeat the Hunter, the ferocious great vulture of the desert, the strongest of the Three Wings.
+				// Description: Defeat the Hunter, the ferocious great vulture of the desert, the strongest of the Dawnborn.
 			}
 
 			ExploreWifeRescured: {
@@ -15824,12 +15926,12 @@ Mods: {
 
 			SlayerMachine: {
 				// FriendlyName: Flooded Gears
-				// Description: Defeat the Machine, the ancient keeper of the forgotten Machine Temple.
+				// Description: Defeat the Machine, locked away in the temple of the Moon Tribe.
 			}
 
 			SlayerTriad: {
 				// FriendlyName: Triple Attack
-				// Description: Defeat the Triad, the eyes of death constantly observing the world from their giant shrine of glass.
+				// Description: Defeat the Triad in the glass temple that was built to hold them.
 			}
 
 			SlayerAttraidies: {
@@ -15858,8 +15960,8 @@ Mods: {
 			}
 
 			SlayerMarilith: {
-				// FriendlyName: Fire Master
-				// Description: Defeat Fire Fiend Marilith, the demonic fire goddess from the abyss.
+				// FriendlyName: The Undying Sun
+				// Description: Defeat Layla, Mother of the Undying Sun, goddess of the void.
 			}
 
 			SlayerWitchking: {
@@ -15872,19 +15974,19 @@ Mods: {
 				// Description: Defeat the Grand Occultist of Oolacile, a powerful sorcerer from the distant, ruined land of Oolacile.
 			}
 
-			SlayerArtorias: {
-				// FriendlyName: A Mighty Knight
-				// Description: Defeat Artorias, the great knight of Izalith, waiting in the ruins of the city.
+			SlayerKhalid: {
+				// FriendlyName: The Third Pallbearer
+				// Description: Defeat Khalid, waiting in the Lost Ruins.
 			}
 
 			SlayerBlight: {
 				// FriendlyName: ???
-				// Description: Defeat Blight, a strange entity from the abyss on the surface of the Frozen Ocean.
+				// Description: Defeat the Godswarm, a strange entity from the abyss on the surface of the Frozen Ocean.
 			}
 
 			SlayerSeath: {
-				// FriendlyName: End of Immortality
-				// Description: Defeath Seath the Scaleless, the great undead dragon in search of immortality.
+				// FriendlyName: Shattered Crystal
+				// Description: Defeat Varaq, the Sleepless Scholar, and break the Reliquary Crystals.
 			}
 
 			SlayerWyvernShadow: {
@@ -15903,8 +16005,8 @@ Mods: {
 			}
 
 			SlayerGwyn: {
-				// FriendlyName: The First Flame
-				// Description: Defeat Gwyn.
+				// FriendlyName: Lord of the First Dawn
+				// Description: Defeat Zahir, Lord of the First Dawn.
 			}
 		}
 

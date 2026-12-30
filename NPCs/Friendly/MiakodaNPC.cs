@@ -365,29 +365,33 @@ namespace tsorcRevamp.NPCs.Friendly
                 chat.Add(ChatUtil("ArazSuspicion"));
             }
 
-            // Introducing the awakened bosses from hardmode
-            if (tsorcRevampWorld.HardModeNotSHM)
+            // Once all three birds are dead, Miakoda stops warning about them and tells the truth instead (DawnbornTruth below).
+            bool dawnbornDefeated = BossDefeated(ModContent.NPCType<TheRage>()) && BossDefeated(ModContent.NPCType<TheSorrow>()) && BossDefeated(ModContent.NPCType<TheHunter>());
+
+            // Introducing the beings that woke when the Wall fell
+            if (tsorcRevampWorld.HardModeNotSHM && !dawnbornDefeated)
             {
-                dialogue.Add(ChatUtil("HardmodeLorePart1"));
+                dialogue.Add(ChatUtil("HardmodeLorePart1", player.name));
                 dialogue.Add(ChatUtil("HardmodeLorePart2"));
                 chat.Add(dialogue);
             }
 
-            // Lore relevant to the first three hardmode bosses - the Wings of the Awakened
-            if (tsorcRevampWorld.HardModeNotSHM)
+            // Lore relevant to the first three hardmode bosses - the Dawnborn
+            if (tsorcRevampWorld.HardModeNotSHM && !dawnbornDefeated)
             {
                 dialogue.Add(ChatUtil("3WingsLorePart1"));
-                dialogue.Add(ChatUtil("3WingsLorePart2"));
+                dialogue.Add(ChatUtil("3WingsLorePart2", player.name));
                 chat.Add(dialogue);
             }
 
-            // Lore relevant to the 4th and 5th hardmode bosses along with the final one - The Calamities of the Awakened
+            // Lore relevant to the 4th and 5th hardmode bosses along with the final one - the war machines. Makers first, then the Keepers who died to stop them, then each machine's prison
             if (tsorcRevampWorld.HardModeNotSHM)
             {
                 dialogue.Add(ChatUtil("3MachinesLorePart1"));
                 dialogue.Add(ChatUtil("3MachinesLorePart2"));
                 dialogue.Add(ChatUtil("3MachinesLorePart3"));
                 dialogue.Add(ChatUtil("3MachinesLorePart4"));
+                dialogue.Add(ChatUtil("3MachinesLorePart5"));
                 chat.Add(dialogue);
             }
 
@@ -401,8 +405,20 @@ namespace tsorcRevamp.NPCs.Friendly
                 {
                     dialogue.Add(ChatUtil("GolemLorePart1"));
                     dialogue.Add(ChatUtil("GolemLorePart2"));
+
+                    // Foreshadows the Pallbearers, who replace the Golem partway through his fight.
+                    if (!NPC.downedGolemBoss)
+                    {
+                        dialogue.Add(ChatUtil("PallbearersLore"));
+                    }
                 }
                 chat.Add(dialogue);
+            }
+
+            // Miakoda admits she was wrong about the Dawnborn. Added late so it is one of the first things she says after the third bird dies.
+            if (dawnbornDefeated && tsorcRevampWorld.HardModeNotSHM)
+            {
+                chat.Add(ChatUtil("DawnbornTruth", player.name));
             }
 
             // Player doesn't have a shadow key but can get one
@@ -750,14 +766,14 @@ namespace tsorcRevamp.NPCs.Friendly
                     }
                 }
 
-                // Artorias is present between the Pyramid and the Forgotten City
+                // Khalid waits in the Lost Ruins, deep below the Forgotten City
                 // Mention needing a forgotten Gaia Sword or Barrow Blade for his initial defenses
-                if (!BossDefeated(ModContent.NPCType<Artorias>()))
+                if (!BossDefeated(ModContent.NPCType<Khalid>()))
                 {
-                    chat.Add(ChatUtil("ArtoriasHint"));
+                    chat.Add(ChatUtil("KhalidHint"));
                 }
                 else if (!BossDefeated(ModContent.NPCType<Chaos>()))
-                // Defeating artorias opens the way to Chaos.
+                // Defeating khalid opens the way to Chaos.
                 // Hint about the Amythyst locked gate to the right of the Pyramid
                 {
                     chat.Add(ChatUtil("ChaosHint"));
@@ -779,11 +795,11 @@ namespace tsorcRevamp.NPCs.Friendly
             // Time to beat the final boss!
             else
             {
-                // Blight is optional now — it no longer gates Gwyn, but keep advertising it
-                // if still undefeated. Added before GwynHint so the Gwyn clue stays higher-weighted.
-                if (!BossDefeated(ModContent.NPCType<Blight>()))
+                // Khalid is optional and doesn't gate Gwyn, but keep advertising him if still undefeated.
+                // Added before GwynHint so the Gwyn clue stays higher-weighted.
+                if (!BossDefeated(ModContent.NPCType<Khalid>()))
                 {
-                    chat.Add(ChatUtil("BlightHint", player.name));
+                    chat.Add(ChatUtil("KhalidHint"));
                 }
 
                 // Tell the player Gwyn's location.

@@ -406,7 +406,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Weapons
         /// <summary>
         /// Draw the planted spear (and its flame) BEHIND tiles, so it reads as physically driven
         /// into the ground rather than pasted on top of it. Matches the repo's existing convention
-        /// for this — e.g. ArtoriasImpalingSword uses the same DrawBehind + Projectile.hide pair.
+        /// for this — e.g. KhalidImpalingSword uses the same DrawBehind + Projectile.hide pair.
         /// The flame rides the same layer, which is what we want: everything above the floor is in
         /// open air and unoccluded, while the shader's new downward billow is naturally masked by
         /// the floor it is burning against.

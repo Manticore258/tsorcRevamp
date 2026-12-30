@@ -85,8 +85,8 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Darkmoon
         { target.AddBuff(BuffID.WitheredArmor, 300); target.AddBuff(ModContent.BuffType<BrokenSpirit>(), 300); }
     }
     /// <summary>
-    /// Crescent Severance's blade wave: Artorias's sword-swipe shader (the AbyssSlash look) in turquoise with a white
-    /// core. The swipe animation loops every SwipeCycleTicks; drawn smaller than Artorias's 94x110 so the visual
+    /// Crescent Severance's blade wave: Khalid's sword-swipe shader (the AbyssSlash look) in turquoise with a white
+    /// core. The swipe animation loops every SwipeCycleTicks; drawn smaller than Khalid's 94x110 so the visual
     /// stays close to this shot's 20x40 lens hitbox.
     /// </summary>
     public class DarkmoonCrescent : DarkmoonOwnedShot
@@ -122,7 +122,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Darkmoon
         {
             float swipeProgress = Projectile.localAI[0] % SwipeCycleTicks / SwipeCycleTicks;
             Lighting.AddLight(Projectile.Center, new Vector3(0.2f, 0.8f, 0.85f) * Opacity);
-            global::tsorcRevamp.Content.Projectiles.Enemy.ArtoriasVFX.DrawSwordSwipe(Projectile.Center, Projectile.rotation, SwipeSize,
+            global::tsorcRevamp.Content.Projectiles.Enemy.KhalidVFX.DrawSwordSwipe(Projectile.Center, Projectile.rotation, SwipeSize,
                 swipeProgress, 0.94f * Opacity, SwipeDark, SwipeMid, SwipeCore);
             return false;
         }

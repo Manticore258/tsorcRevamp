@@ -382,8 +382,8 @@ namespace tsorcRevamp.Systems
 
             Register(NPCID.Plantera, 67200, 70000);
             Register(NPCID.Golem, 90000, 100000);
-            RegisterMod("Ornstein", 78431, 78431); // authored directly: 100k removed per Master kill (x1.275); doubled 2026-11-30 to the Machine's tier
-            RegisterMod("Smough", 94118, 94118);   // authored directly: 120k removed per Master kill
+            RegisterMod("Alaudeen", 78431, 78431); // authored directly: 100k removed per Master kill (x1.275); doubled 2026-11-30 to the Machine's tier
+            RegisterMod("Tariq", 94118, 94118);   // authored directly: 120k removed per Master kill
             Register(NPCID.DukeFishron, 169000, 180000);
             Register(NPCID.HallowBoss, 198800, 200000);
 
@@ -428,7 +428,7 @@ namespace tsorcRevamp.Systems
             RegisterMod("Blight", 300000, 450000);
             RegisterMod("AncientDemon", 300000, 300000); // a boss since 2026-12-02; base already set in AncientDemon.cs, so no multiplier
             RegisterMod("GrandOccultist", 210000, 400000); // the rebuilt Abysmal Oolacile Sorcerer
-            RegisterMod("Artorias", 250000, 500000);
+            RegisterMod("Khalid", 250000, 500000);
             RegisterMod("Chaos", 450000, 500000);
             RegisterMod("Gwyn", 750000, 1000000);
             RegisterMod("PrimeGwyn", 1500000, 1500000); // base already set in PrimeGwyn.cs, so no multiplier

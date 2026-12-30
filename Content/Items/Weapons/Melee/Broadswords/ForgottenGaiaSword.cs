@@ -56,7 +56,7 @@ namespace tsorcRevamp.Content.Items.Weapons.Melee.Broadswords
 
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (target.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Witchking>() || target.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>())
+            if (target.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Witchking>() || target.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>())
             {
                 target.AddBuff(ModContent.BuffType<Buffs.DispelShadow>(), 36000);
                 if (Main.netMode != NetmodeID.SinglePlayer)

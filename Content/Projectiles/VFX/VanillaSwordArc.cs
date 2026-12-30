@@ -53,7 +53,7 @@ namespace tsorcRevamp.Content.Projectiles.VFX
         Flame,
         /// <summary>BlockyFireSlash: the original chunky material, clipped to the crescent sprite.</summary>
         Blocky,
-        /// <summary>VoidSlashCrescent (Effects/VoidSlashCrescent.fx): Artorias's abyss material, crisp
+        /// <summary>VoidSlashCrescent (Effects/VoidSlashCrescent.fx): Khalid's abyss material, crisp
         /// leading rim and a noise-frayed wake, clipped to the crescent sprite. The three
         /// CinderOverlay*Color fields feed its DarkColor / MidColor / CoreColor.</summary>
         Void,

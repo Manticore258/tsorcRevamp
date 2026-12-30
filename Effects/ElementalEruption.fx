@@ -1,7 +1,7 @@
 #include "PixelShaderCommon.fxh"
 
-// The Elemental Necromancer's eruption column: a copy of ArtoriasAbyssEruption's EruptionPixel (same plume, rise mask and
-// core maths) recoloured to a purple body, a white core and a BLUE outer edge. Never edit the Artorias shader for this one.
+// The Elemental Necromancer's eruption column: a copy of KhalidAbyssEruption's EruptionPixel (same plume, rise mask and
+// core maths) recoloured to a purple body, a white core and a BLUE outer edge. Never edit the Khalid shader for this one.
 
 sampler PrimarySampler : register(s0);
 sampler DetailSampler : register(s1);

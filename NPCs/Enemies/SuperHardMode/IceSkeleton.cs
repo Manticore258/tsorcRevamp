@@ -268,7 +268,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
         }
 
         // ── Puppet configuration ─────────────────────────────────────────────────────────────────────────────
-        protected override string InvaderTitle => "Adept of Seath";
+        protected override string InvaderTitle => "Adept of Varaq";
         protected override bool AnnounceInvasion => false;
         protected override bool AnnounceInvaderDefeat => false;
         public override bool UsesPuppetDifficultyScaling => false;

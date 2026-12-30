@@ -12,10 +12,10 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
     /// <summary>
     /// Generic visual-only sword ribbon for any PuppetNPC melee swing, driven by the puppet's own
     /// live hand position / blade direction / reach via <see cref="PuppetNPC.TryGetMeleeSlashTrailPose"/>.
-    /// Same shader and VertexStrip architecture as <see cref="ArtoriasSwordSlashTrail"/> — reuses
-    /// ArtoriasSwordTrail.fx directly, since its palette is entirely uniform-driven (slashDark/
+    /// Same shader and VertexStrip architecture as <see cref="KhalidSwordSlashTrail"/> — reuses
+    /// KhalidSwordTrail.fx directly, since its palette is entirely uniform-driven (slashDark/
     /// slashCenter/slashEdge), so no new shader was needed — generalized off PuppetNPC instead of
-    /// the concrete Artorias type so any puppet can opt in via HasSlashTrailVFX.
+    /// the concrete Khalid type so any puppet can opt in via HasSlashTrailVFX.
     /// </summary>
     public sealed class PuppetSwordSlashTrail : DynamicTrail
     {
@@ -54,7 +54,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
 
             if (!Main.dedServ)
             {
-                customEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ArtoriasSwordTrail",
+                customEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/KhalidSwordTrail",
                     ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             }
         }

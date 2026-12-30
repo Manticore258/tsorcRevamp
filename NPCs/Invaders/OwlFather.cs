@@ -1487,7 +1487,7 @@ namespace tsorcRevamp.NPCs.Invaders
             float bladeReach = ComboReachBase * 0.7f * step.ReachMult;
 
             // Landing-timed leap slams arm the shader and spawn their crescent from
-            // OnLandingTimedLeapSlamSwingTick instead (below), same as Gwyn/Artorias's own leap
+            // OnLandingTimedLeapSlamSwingTick instead (below), same as Gwyn/Khalid's own leap
             // landings. That hook fires after UpdateLeapSlamPose has refreshed this tick's weapon
             // rotation; this method runs before it, so anything positioned here reads last tick's
             // rotation - a full tick behind during the fast, non-linear downswing, which is why the
@@ -1509,7 +1509,7 @@ namespace tsorcRevamp.NPCs.Invaders
                 SpawnGreatfireCrescent();
         }
 
-        // Matches Gwyn's / Artorias's own landing-timed-leap sword arcs: this fires once
+        // Matches Gwyn's / Khalid's own landing-timed-leap sword arcs: this fires once
         // UpdateLeapSlamPose has updated _weaponRotation for the current tick, so the shader and
         // crescent both track the live, mid-air-predicted blade pose instead of last tick's.
         protected override void OnLandingTimedLeapSlamSwingTick(MeleeComboStep step, float progress)

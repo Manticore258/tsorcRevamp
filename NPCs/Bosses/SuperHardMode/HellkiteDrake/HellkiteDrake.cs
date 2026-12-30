@@ -1359,7 +1359,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.HellkiteDrake
                     Player held = Main.player[GrabTarget];
                     if (StateTimer < GrabHoldDuration)
                     {
-                        // Artorias's player pin accepts a center and draw tilt. Clip each step with the player's
+                        // Khalid's player pin accepts a center and draw tilt. Clip each step with the player's
                         // full collider so the jaws can swing beside a wall without dragging the victim through it.
                         Vector2 grip = ToWorld(bones[15].Map(GrabMouthSocket));
                         grip.Y = Math.Min(grip.Y, NPC.Bottom.Y - held.height * 0.5f - 2f);
@@ -6713,7 +6713,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.HellkiteDrake
                     released = true;
                 }
 
-                // Artorias uses a separate hit at release. Track only this victim until their client resolves it.
+                // Khalid uses a separate hit at release. Track only this victim until their client resolves it.
                 Projectile.Center = tossed.Center;
                 return;
             }

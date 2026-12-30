@@ -385,7 +385,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private bool _displayResetPending;
 
         #region Puppet loadout
-        // An invader boss, like Gwyn and Artorias: "Invaded by Witchking" on spawn (the PuppetNPC default). His defeat
+        // An invader boss, like Gwyn and Khalid: "Invaded by Witchking" on spawn (the PuppetNPC default). His defeat
         // banner comes from his registered boss encounter.
         protected override string InvaderTitle => "Witchking";
         public override bool UsesPuppetDifficultyScaling => false;
@@ -3254,7 +3254,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
         // Abyss: every client re-applies a short Abyss to its own player while he's alive and near, so it ends by
         // itself ~1s after he dies or despawns, clears on death and catches late joiners. Anti-flight on the
-        // targeted player's own machine, GRK's pattern. The Covenant of Artorias still cures Abyss.
+        // targeted player's own machine, GRK's pattern. The Covenant of Khalid still cures Abyss.
         private void ApplyFightCurses()
         {
             if (Main.dedServ)

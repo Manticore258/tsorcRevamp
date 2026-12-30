@@ -23,7 +23,7 @@ using tsorcRevamp.Content.Items.Weapons.Melee.Axes;
 using tsorcRevamp.Content.Items.Weapons.Melee.Broadswords;
 using tsorcRevamp.Content.Items.Weapons.Melee.Halberds;
 using tsorcRevamp.Content.Items.Weapons.Melee.Shortswords.SerpentsFang;
-using tsorcRevamp.Content.Items.Weapons.Melee.Spears.OrnsteinSpear;
+using tsorcRevamp.Content.Items.Weapons.Melee.Spears.ValedictionSpear;
 using tsorcRevamp.Content.Items.Weapons.Enemy;
 using tsorcRevamp.Content.Items.Weapons.Ranged.Bows;
 using tsorcRevamp.Content.Items.Weapons.Ranged.Bows.SerpentsCoil;
@@ -193,7 +193,7 @@ namespace tsorcRevamp.Systems
         public const int AstralEmberDropCount = 2;
 
         // Key Hardmode bosses (ProgressionScaling.HardmodeBossesDowned, 7 total) needed for each Hardmode level, indexed by level.
-        // +5 needs all 7, so it arrives with Attraidies rather than before Ornstein & Smough. Read by the cap and the gate label.
+        // +5 needs all 7, so it arrives with Attraidies rather than before Alaudeen & Tariq. Read by the cap and the gate label.
         private static readonly int[] HardmodeBossesForLevel = { 0, 0, 0, 2, 4, 7 };
 
         private static Dictionary<int, WeaponReinforcementEntry> registry;
@@ -487,7 +487,7 @@ namespace tsorcRevamp.Systems
                 [ModContent.ItemType<ChaosBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
                 [ModContent.ItemType<WyvernMageShadowBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
                 [ModContent.ItemType<OolacileSorcererBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
-                [ModContent.ItemType<ArtoriasBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
+                [ModContent.ItemType<KhalidBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
                 [ModContent.ItemType<HellkiteBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
                 [ModContent.ItemType<SeathBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
                 [ModContent.ItemType<WitchkingBag>()] = new BossShardDrop { ShardItemType = radiantEmber, Count = 2 },
@@ -708,7 +708,7 @@ namespace tsorcRevamp.Systems
                     MaxLevel = MaxShmLevel,
                     DamageByLevel = new[] { 95, 118, 135, 153, 174, 198 }
                 },
-                [ModContent.ItemType<ArtoriasGreatsword>()] = new WeaponReinforcementEntry
+                [ModContent.ItemType<Vigil>()] = new WeaponReinforcementEntry
                 {
                     IsRadiant = true,
                     NativeLevel = MaxPreShmLevel,
@@ -736,14 +736,14 @@ namespace tsorcRevamp.Systems
                     MaxLevel = MaxShmLevel,
                     DamageByLevel = new[] { 250, 320, 370, 430, 495, 575 }
                 },
-                [ModContent.ItemType<OrnsteinSpearItem>()] = new WeaponReinforcementEntry
+                [ModContent.ItemType<Valediction>()] = new WeaponReinforcementEntry
                 {
                     IsRadiant = true,
                     NativeLevel = MaxPreShmLevel,
                     MaxLevel = MaxShmLevel,
                     DamageByLevel = new[] { 230, 290, 335, 390, 450, 520 }
                 },
-                [ModContent.ItemType<SmoughGreatHammer>()] = new WeaponReinforcementEntry
+                [ModContent.ItemType<Vesselbreaker>()] = new WeaponReinforcementEntry
                 {
                     IsRadiant = true,
                     NativeLevel = MaxPreShmLevel,
@@ -951,7 +951,7 @@ namespace tsorcRevamp.Systems
             {
                 cap = Math.Max(cap, (byte)2);
 
-                // Count only the 7 required Hardmode bosses (Rage, Sorrow, Hunter, Destroyer, Triad, Machine, Golem = Ornstein & Smough).
+                // Count only the 7 required Hardmode bosses (Rage, Sorrow, Hunter, Destroyer, Triad, Machine, Golem = Alaudeen & Tariq).
                 // Plantera, Duke Fishron and Empress of Light are optional and excluded. Thresholds come from HardmodeBossesForLevel.
                 int keyHardmodeBosses = ProgressionScaling.HardmodeBossesDowned;
 

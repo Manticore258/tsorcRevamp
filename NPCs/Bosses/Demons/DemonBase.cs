@@ -4854,7 +4854,7 @@ namespace tsorcRevamp.NPCs.Bosses.Demons
                     grabPreviousContact = contact;
                     EmitGrabCharge(contact, 1f);
 
-                    // A local non-immune overlap is the same handshake as Artorias's impale. Other clients cannot volunteer a victim.
+                    // A local non-immune overlap is the same handshake as Khalid's impale. Other clients cannot volunteer a victim.
                     for (int index = 0; index < Main.maxPlayers; index++)
                     {
                         Player victim = Main.player[index];

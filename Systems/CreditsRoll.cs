@@ -12,13 +12,15 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
+using tsorcRevamp.Achievements;
 using tsorcRevamp.Utilities;
 
 namespace tsorcRevamp.Systems
 {
     /// <summary>
     /// The ending: the Epilogue text, the title, then CREDITS.txt scrolling over black to the Ending theme. It is drawn and
-    /// timed on each client separately, so one player's Skip never affects another's.
+    /// timed on each client separately, so one player's Skip never affects another's. The Last Pallbearer ending uses it too,
+    /// with its own text and "The End" in place of the credits.
     /// </summary>
     public class CreditsRoll : ModSystem
     {
@@ -31,6 +33,7 @@ namespace tsorcRevamp.Systems
             Title,
             Scroll,
             Thanks,
+            StillHolding,
             FadeOut,
         }
 
@@ -62,11 +65,15 @@ namespace tsorcRevamp.Systems
         private const string SeenKey = "GwynCredits";
         private const string CreditsFile = "CREDITS.txt";
 
-        private const int FadeInTicks = 120;
+        internal const int FadeInTicks = 120;
         private const int SentenceTicks = 270;
         private const int SentenceFadeTicks = 40;
+
+        // The Last Pallbearer's sentences are longer: 3 ticks per character (20 characters a second) on top of the fades.
+        private const int ReadingTicksPerCharacter = 3;
         private const int TitleTicks = 300;
         private const int ThanksTicks = 360;
+        private const int StillHoldingTicks = 330;
         private const int FadeOutTicks = 120;
         private const int SkipDelayTicks = 120;
         private const int HeldJumpSpeed = 4;
@@ -107,6 +114,10 @@ namespace tsorcRevamp.Systems
         private static readonly List<string> sentences = new List<string>();
         private static float contentHeight;
         private static string layoutCulture = "";
+
+        // The Last Pallbearer: its text, "The End" and nothing else.
+        private static bool lastPallbearer;
+        private static bool layoutLastPallbearer;
         private static int musicSlot = MusicID.Credits;
 
         private static readonly Ember[] embers = new Ember[EmberCount];
@@ -134,27 +145,31 @@ namespace tsorcRevamp.Systems
 
         public static int MusicSlot => musicSlot;
 
-        /// <summary>Server or single player, on Gwyn's first defeat in this world.</summary>
-        public static void StartAfterGwyn()
+        /// <summary>The reminder that the Undying Sun is still in Red's hands. Pointless once the First Dawn has come.</summary>
+        private static bool ShowsStillHolding => !tsorcRevampWorld.PrimordialAge && !tsorcRevampWorld.UndyingSunGone;
+
+        /// <summary>Server or single player, on Gwyn's first defeat in this world. False if they have already rolled.</summary>
+        public static bool StartAfterGwyn(int delayTicks)
         {
             if (Main.netMode == NetmodeID.MultiplayerClient || tsorcRevampWorld.PrimordialAge || CutsceneSystem.HasSeen(SeenKey))
             {
-                return;
+                return false;
             }
 
             CutsceneSystem.MarkSeen(SeenKey);
-            StartForEveryone();
+            StartForEveryone(delayTicks);
+            return true;
         }
 
-        public static void StartForEveryone()
+        public static void StartForEveryone(int delayTicks)
         {
             if (Main.netMode == NetmodeID.Server)
             {
-                CutsceneSystem.SendCreditsStart();
+                CutsceneSystem.SendCreditsStart(delayTicks);
                 return;
             }
 
-            Queue(AfterBossDelayTicks);
+            Queue(delayTicks);
         }
 
         /// <summary>Starts this client's credits after a delay. Ignored if they are already on their way.</summary>
@@ -170,6 +185,39 @@ namespace tsorcRevamp.Systems
             shownTicks = 0;
             scrollOffset = 0f;
             sentenceIndex = 0;
+            lastPallbearer = false;
+        }
+
+        /// <summary>Every client, once the Undying Sun has been let go: plays that ending's text, then "The End".</summary>
+        internal static void QueueLastPallbearer()
+        {
+            // The choice can't be made during the credits, but another player's replay of them must not swallow this.
+            phase = Phase.Idle;
+            Queue(0);
+            lastPallbearer = true;
+        }
+
+        /// <summary>The achievement comes with the world, or on leaving early: this ending can't be watched twice.</summary>
+        private static void FinishShowing()
+        {
+            Enter(Phase.Idle);
+            if (lastPallbearer)
+            {
+                lastPallbearer = false;
+                ModContent.GetInstance<EndingLastPallbearer>().SoulsAtRestCondition.Complete();
+            }
+        }
+
+        /// <summary>How long the current sentence stays up. The credits' epilogue keeps a fixed length, so the scroll still ends with the song.</summary>
+        private static int CurrentSentenceTicks()
+        {
+            if (!lastPallbearer || sentenceIndex >= sentences.Count)
+            {
+                return SentenceTicks;
+            }
+
+            int readingTicks = sentences[sentenceIndex].Length * ReadingTicksPerCharacter;
+            return Math.Max(SentenceTicks, SentenceFadeTicks * 2 + readingTicks);
         }
 
         private static void Enter(Phase nextPhase)
@@ -202,12 +250,13 @@ namespace tsorcRevamp.Systems
         private void BuildLayout()
         {
             string culture = Language.ActiveCulture.Name;
-            if (layoutCulture == culture)
+            if (layoutCulture == culture && layoutLastPallbearer == lastPallbearer)
             {
                 return;
             }
 
             layoutCulture = culture;
+            layoutLastPallbearer = lastPallbearer;
             rows.Clear();
             sentences.Clear();
             DynamicSpriteFont font = BodyFont;
@@ -218,6 +267,11 @@ namespace tsorcRevamp.Systems
             if (firstBreak >= 0)
             {
                 epilogue = epilogue.Substring(firstBreak + 1);
+            }
+
+            if (lastPallbearer)
+            {
+                epilogue = LangUtils.GetTextValue("Cutscenes.Endings.LastPallbearer");
             }
 
             epilogue = epilogue.Replace("\r", "").Replace("\n", " ");
@@ -312,6 +366,11 @@ namespace tsorcRevamp.Systems
 
                     // Every phase but the scroll has a fixed length, so the scroll is paced to end with the song.
                     int fixedTicks = FadeInTicks + sentences.Count * SentenceTicks + TitleTicks + ThanksTicks + FadeOutTicks;
+                    if (ShowsStillHolding)
+                    {
+                        fixedTicks += StillHoldingTicks;
+                    }
+
                     int scrollTicks = Math.Max(1, MusicTicks - fixedTicks);
                     float travel = contentHeight + Main.screenHeight / Main.UIScale;
                     scrollSpeed = MathHelper.Clamp(travel / scrollTicks, MinScrollSpeed, MaxScrollSpeed);
@@ -343,7 +402,7 @@ namespace tsorcRevamp.Systems
                     break;
 
                 case Phase.Epilogue:
-                    if (phaseTimer >= SentenceTicks)
+                    if (phaseTimer >= CurrentSentenceTicks())
                     {
                         sentenceIndex++;
                         phaseTimer = 0;
@@ -357,7 +416,14 @@ namespace tsorcRevamp.Systems
                 case Phase.Title:
                     if (phaseTimer >= TitleTicks)
                     {
-                        Enter(Phase.Scroll);
+                        if (lastPallbearer)
+                        {
+                            BeginFadeOut(1f);
+                        }
+                        else
+                        {
+                            Enter(Phase.Scroll);
+                        }
                     }
                     break;
 
@@ -372,6 +438,20 @@ namespace tsorcRevamp.Systems
                 case Phase.Thanks:
                     if (phaseTimer >= ThanksTicks)
                     {
+                        if (ShowsStillHolding)
+                        {
+                            Enter(Phase.StillHolding);
+                        }
+                        else
+                        {
+                            BeginFadeOut(1f);
+                        }
+                    }
+                    break;
+
+                case Phase.StillHolding:
+                    if (phaseTimer >= StillHoldingTicks)
+                    {
                         BeginFadeOut(1f);
                     }
                     break;
@@ -379,7 +459,7 @@ namespace tsorcRevamp.Systems
                 case Phase.FadeOut:
                     if (phaseTimer >= FadeOutTicks)
                     {
-                        Enter(Phase.Idle);
+                        FinishShowing();
                     }
                     break;
             }
@@ -506,7 +586,7 @@ namespace tsorcRevamp.Systems
                 case Phase.Epilogue:
                     if (sentenceIndex < sentences.Count)
                     {
-                        float sentenceAlpha = TimedFade(phaseTimer, SentenceTicks, SentenceFadeTicks);
+                        float sentenceAlpha = TimedFade(phaseTimer, CurrentSentenceTicks(), SentenceFadeTicks);
                         string[] sentenceLines = WrapToLines(sentences[sentenceIndex], font, EpilogueWidth);
                         float lineY = uiHeight * 0.5f - sentenceLines.Length * RowHeight * 0.5f;
                         foreach (string sentenceLine in sentenceLines)
@@ -521,6 +601,11 @@ namespace tsorcRevamp.Systems
                 {
                     float titleAlpha = TimedFade(phaseTimer, TitleTicks, 60);
                     string title = LangUtils.GetTextValue("Cutscenes.Credits.Title");
+                    if (lastPallbearer)
+                    {
+                        title = LangUtils.GetTextValue("Cutscenes.Endings.TheEnd");
+                    }
+
                     DynamicSpriteFont titleFont = FontAssets.DeathText.Value;
                     float titleScale = 1f;
                     if (Language.ActiveCulture.Name == "zh-Hans")
@@ -573,6 +658,14 @@ namespace tsorcRevamp.Systems
                     DrawCentered(font, thanks, centerX, uiHeight * 0.5f - RowHeight * 0.5f, Color.White, thanksAlpha, 1.3f);
                     break;
                 }
+
+                case Phase.StillHolding:
+                {
+                    float holdingAlpha = TimedFade(phaseTimer, StillHoldingTicks, 60);
+                    string holding = LangUtils.GetTextValue("Cutscenes.Credits.StillHolding");
+                    DrawCentered(font, holding, centerX, uiHeight * 0.5f - RowHeight * 0.5f, HeaderColor, holdingAlpha, 1.3f);
+                    break;
+                }
             }
 
             bool skipAvailable = shownTicks >= SkipDelayTicks && phase != Phase.FadeOut;
@@ -593,7 +686,16 @@ namespace tsorcRevamp.Systems
                 if (Main.mouseLeft && Main.mouseLeftRelease)
                 {
                     Main.mouseLeftRelease = false;
-                    BeginFadeOut(alpha);
+
+                    // Skipping jumps to the last line, because the ending goes on from it. A second skip leaves.
+                    if (ShowsStillHolding && phase != Phase.StillHolding)
+                    {
+                        Enter(Phase.StillHolding);
+                    }
+                    else
+                    {
+                        BeginFadeOut(alpha);
+                    }
                 }
             }
 
@@ -609,7 +711,7 @@ namespace tsorcRevamp.Systems
 
         public override void OnWorldUnload()
         {
-            phase = Phase.Idle;
+            FinishShowing();
             phaseTimer = 0;
         }
     }

@@ -101,6 +101,12 @@ namespace tsorcRevamp.NPCs.Friendly
             {
                 chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.PreAttraidies1"));
                 chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.PreAttraidies2"));
+
+                // The Pallbearers set the Golem flag when they die. Triple weight, so it surfaces within a few chats.
+                if (NPC.downedGolemBoss)
+                {
+                    chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.PallbearersFallen"), 3);
+                }
             }
             return chat;
         }

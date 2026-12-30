@@ -77,9 +77,9 @@ namespace tsorcRevamp.Content.Items.Accessories.Defensive.Shields
             }
             else player.noKnockback = true;
 
-            if (player.GetModPlayer<tsorcRevampPlayer>().SmoughShieldSkills)
+            if (player.GetModPlayer<tsorcRevampPlayer>().GravebearerShieldSkills)
             {
-                staminaCost = SmoughArmor.StaminaShieldCost;
+                staminaCost = GravebearerArmor.StaminaShieldCost;
                 player.GetModPlayer<tsorcRevampStaminaPlayer>().staminaResourceGainMult += BadStaminaRegen / 100f;
             }
 

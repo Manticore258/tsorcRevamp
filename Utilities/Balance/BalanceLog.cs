@@ -2319,7 +2319,7 @@ namespace tsorcRevamp.Utilities.Balance
             };
         }
 
-        /// <summary>One curse's live stats for the log. Boons get the Ring of Artorias multiplier and penalties stay as
+        /// <summary>One curse's live stats for the log. Boons get the Ring of Khalid multiplier and penalties stay as
         /// rolled, the same rule tsorcRevampPlayer.AddCurseStats applies. Called for the weak and the powerful curse.</summary>
         private static CurseRoll MakeCurseRoll(float maxLife, float lifeRegen, float defense, float resistance, float damage,
             float attackSpeed, float moveSpeed, float positiveMult)

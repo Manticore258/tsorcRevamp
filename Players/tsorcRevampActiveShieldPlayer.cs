@@ -715,10 +715,10 @@ namespace tsorcRevamp
             // ActiveShieldGlobalItem.UpdateEquip (which handles the accessory slots): the mod branch calls
             // ModItem.UpdateEquip directly, and ApplyEquipFunctional only invokes ItemLoader.UpdateAccessory,
             // not UpdateEquip. So this is the sole application point for a 2nd-slot shield — no double-dip.
-            // Smough's Armor cancels the Dragon Crest's tax, matching the accessory-slot path.
-            bool smoughCancelsPenalty = rc.type == ModContent.ItemType<DragonCrestShield>() && Player.GetModPlayer<tsorcRevampPlayer>().SmoughShieldSkills;
+            // Tariq's Armor cancels the Dragon Crest's tax, matching the accessory-slot path.
+            bool gravebearerCancelsPenalty = rc.type == ModContent.ItemType<DragonCrestShield>() && Player.GetModPlayer<tsorcRevampPlayer>().GravebearerShieldSkills;
 
-            if (data.PassiveRegenPenalty > 0f && !smoughCancelsPenalty)
+            if (data.PassiveRegenPenalty > 0f && !gravebearerCancelsPenalty)
             {
                 Player.GetModPlayer<tsorcRevampStaminaPlayer>().staminaResourceGainMult -= data.PassiveRegenPenalty;
             }
@@ -814,7 +814,7 @@ namespace tsorcRevamp
 
             if (data.Resource == ShieldResource.Stamina)
             {
-                cost = ApplySmoughBlockDiscount(cost);
+                cost = ApplyGravebearerBlockDiscount(cost);
             }
 
             tsorcRevampStaminaPlayer staminaPlayer = Player.GetModPlayer<tsorcRevampStaminaPlayer>();
@@ -850,7 +850,7 @@ namespace tsorcRevamp
                 {
                     stamSip = (int)Math.Ceiling(stamSip * PerfectParryCostMult);
                 }
-                stamSip = (int)ApplySmoughBlockDiscount(stamSip);
+                stamSip = (int)ApplyGravebearerBlockDiscount(stamSip);
                 tsorcRevampPlayer modPlayer = Player.GetModPlayer<tsorcRevampPlayer>();
                 if (Player.statMana >= cost && stamina.staminaResourceCurrent >= stamSip)
                 {
@@ -939,7 +939,7 @@ namespace tsorcRevamp
         /// The flat cost is what stops "ignite, drop the guard, re-ignite" from farming near-free flames.</summary>
         private void TryIgniteFireBreath()
         {
-            // Player.manaCost is the global "spells cost more/less" stat; honouring it means Smough's armor
+            // Player.manaCost is the global "spells cost more/less" stat; honouring it means Tariq's armor
             // (+50% mana cost, -50% attack speed) pays extra for the very trick its attack-speed penalty
             // makes attractive in the first place.
             int ignitionCost = (int)Math.Ceiling(DragonCrestFireIgnitionMana * Math.Max(0.1f, Player.manaCost));
@@ -1454,15 +1454,15 @@ namespace tsorcRevamp
             return false;
         }
 
-        // Smough's Armor: blocks cost less stamina. Mana is untouched, so a mana ward only saves on its stamina sip.
-        private float ApplySmoughBlockDiscount(float staminaCost)
+        // Tariq's Armor: blocks cost less stamina. Mana is untouched, so a mana ward only saves on its stamina sip.
+        private float ApplyGravebearerBlockDiscount(float staminaCost)
         {
-            if (!Player.GetModPlayer<tsorcRevampPlayer>().SmoughShieldSkills)
+            if (!Player.GetModPlayer<tsorcRevampPlayer>().GravebearerShieldSkills)
             {
                 return staminaCost;
             }
 
-            float costMultiplier = 1f - Content.Items.Armor.SmoughArmor.BlockStaminaDiscount / 100f;
+            float costMultiplier = 1f - Content.Items.Armor.GravebearerArmor.BlockStaminaDiscount / 100f;
             return (float)Math.Ceiling(staminaCost * costMultiplier);
         }
 
@@ -1474,14 +1474,14 @@ namespace tsorcRevamp
 
             if (data.Resource == ShieldResource.Stamina)
             {
-                blockCost = ApplySmoughBlockDiscount(blockCost);
+                blockCost = ApplyGravebearerBlockDiscount(blockCost);
                 stamina.staminaResourceCurrent = Math.Max(0f, stamina.staminaResourceCurrent - blockCost);
             }
             else
             {
                 // Mana wards mirror their ordinary block payment: scaled mana plus the flat stamina sip.
                 Player.GetModPlayer<tsorcRevampPlayer>().SpendManaOnHit((int)blockCost);
-                int staminaSip = (int)ApplySmoughBlockDiscount((float)Math.Ceiling(data.BaseCost / 3f));
+                int staminaSip = (int)ApplyGravebearerBlockDiscount((float)Math.Ceiling(data.BaseCost / 3f));
                 stamina.staminaResourceCurrent = Math.Max(0f, stamina.staminaResourceCurrent - staminaSip);
             }
 
@@ -1596,7 +1596,7 @@ namespace tsorcRevamp
         // Was an instant 3-flame burst dealing statDefense * 2 each, uncapped. That scaled off the exact stat a
         // shield/turtle build stacks, so the payoff for a parry grew past the payoff for actually attacking and
         // the optimal play became "stop swinging, only parry" (a player killed Queen Bee — 3400 HP, 8 defense —
-        // in ~6 parries in Smough's, whose -50% attack speed makes that trade even better). Note ProjectileID.Flames
+        // in ~6 parries in Tariq's, whose -50% attack speed makes that trade even better). Note ProjectileID.Flames
         // carries ArmorPenetration 15, so against most early/mid enemies the listed damage is the delivered damage.
         //
         // Now: flatter and CAPPED scaling, delivered as a sustained breath (dodgeable, and it costs you tempo since

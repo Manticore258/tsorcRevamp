@@ -237,7 +237,7 @@ namespace tsorcRevamp.NPCs.Invaders
 
         // Both arms follow the held weapon in every phase, so it never drifts out of the hand. Off only while drinking.
         protected override bool UseCompositeArmForAdditionalPhase => !DrinkingEstus;
-        // The spear stays out between attacks, like Ornstein's. Staffs and knives replace it only while they are used.
+        // The spear stays out between attacks, like Alaudeen's. Staffs and knives replace it only while they are used.
         protected override bool ForceHeldWeaponVisible => !DrinkingEstus;
         protected override int MagicWeaponRecoveryHoldTicks => 14;
         private bool DrinkingEstus => Phase == AttackPhase.FleeToHeal || Phase == AttackPhase.Healing;
@@ -248,7 +248,7 @@ namespace tsorcRevamp.NPCs.Invaders
         // = the drawn reach of a full thrust (129px) plus a small buffer, not the old 200:
         // starting a standing thrust any further out would whiff before the puppet's own approach.
         protected override float MeleeEngageRange => 160f;
-        // Keep pursuing through the wind-up so the player can't just step out of range, but plant at 90px (Ornstein) instead of
+        // Keep pursuing through the wind-up so the player can't just step out of range, but plant at 90px (Alaudeen) instead of
         // walking through a standing player and swinging at the air behind them. PostAI brakes; the base only stops pushing.
         protected override bool SlowDownBeforeMelee => false;
         protected override float ComboTelegraphAdvanceStopDistance => 90f;

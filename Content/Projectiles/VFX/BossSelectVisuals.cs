@@ -579,9 +579,9 @@ namespace tsorcRevamp.Content.Projectiles.VFX
             int frameHeight;
             float portraitScale;
 
-            if (primaryNpcType == ModContent.NPCType<Artorias>())
+            if (primaryNpcType == ModContent.NPCType<Khalid>())
             {
-                texturePath = "tsorcRevamp/NPCs/Bosses/SuperHardMode/Artorias";
+                texturePath = "tsorcRevamp/NPCs/Bosses/SuperHardMode/Khalid";
                 frameHeight = 42;
                 portraitScale = 1.5f;
             }

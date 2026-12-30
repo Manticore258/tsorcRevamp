@@ -803,7 +803,7 @@ namespace tsorcRevamp.NPCs
             // Bosses
             Add<Bosses.SuperHardMode.Gwyn>(0.15f, 150f); // the final boss — sturdiest poise in the game
             Add<Bosses.Primordial.PrimeGwyn>(0.15f, 150f);
-            Add<Bosses.SuperHardMode.Artorias>(0.25f, 120f); // flinch only in neutral (NoFlinchDuringAttacks, set in Artorias.SetDefaults)
+            Add<Bosses.SuperHardMode.Khalid>(0.25f, 120f); // flinch only in neutral (NoFlinchDuringAttacks, set in Khalid.SetDefaults)
             Add<Bosses.SuperHardMode.Witchking>(0.15f, 120f);
             Add<Bosses.SuperHardMode.GrandOccultist.GrandOccultist>(0.15f, 120f); // the one stagger window is Dark Bead Barrage's first 55t
             Add<Bosses.SuperHardMode.Chaos>(0.15f, 120f); // the one stagger window is the Fireball Storm channel's first 66t
@@ -861,10 +861,10 @@ namespace tsorcRevamp.NPCs
             Add<Enemies.Hydra>(0.2f, 60f);
             Add<Enemies.SuperHardMode.FeralBeast>(0.2f, 60f);
             // Elite / heavy knight
-            Add<Bosses.Ornsmough.Ornstein>(0.15f, 120f); // phase two swaps to (0.08, 180) in BecomeEmpowered
-            Add<Bosses.Ornsmough.Smough>(0.05f, 200f);   // phase two swaps to (0.03, 260)
+            Add<Bosses.Pallbearers.Alaudeen>(0.15f, 120f); // phase two swaps to (0.08, 180) in BecomeEmpowered
+            Add<Bosses.Pallbearers.Tariq>(0.05f, 200f);   // phase two swaps to (0.03, 260)
             Add<Enemies.SuperHardMode.RoyalKnight>(0.15f, 120f); // puppet halberd elite: boss-tier poise; tells are the stagger windows, heavies, leaps and dashes are hyper-armored
-            Add<Invaders.Caliche>(0.25f, 80f, HighPoiseDecayTicks); // Artorias model: flinch only in neutral, full poise on tells, a quarter on swings/rush/breath (NoFlinchDuringAttacks + CommittedPoiseFactor, Caliche.SetDefaults); slow high-poise drain
+            Add<Invaders.Caliche>(0.25f, 80f, HighPoiseDecayTicks); // Khalid model: flinch only in neutral, full poise on tells, a quarter on swings/rush/breath (NoFlinchDuringAttacks + CommittedPoiseFactor, Caliche.SetDefaults); slow high-poise drain
             Add<Enemies.SuperHardMode.CrystalKnight>(0.25f, 45f);
             Add<Invaders.GreatBlackKnight>(0.2f, 80f); // puppet flail mini-boss: the Death Seal channel and the hurl's orbit are the stagger windows
             // Standard fighters
@@ -4108,17 +4108,17 @@ namespace tsorcRevamp.NPCs
             return poiseKnockback;
         }
 
-        // Smough's Crushing Blow: every Nth hit on this enemy deals extra poise damage. These hooks run on the attacker's
+        // Tariq's Crushing Blow: every Nth hit on this enemy deals extra poise damage. These hooks run on the attacker's
         // client, so the counter only sees that client's hits. ModifyHit peeks at it and the landed hit advances it,
         // which keeps both passes on the same poise value.
         private float ApplyCrushingBlowPoise(float poiseKnockback, NPC npc, int playerIndex, bool hitLanded)
         {
-            if (playerIndex < 0 || playerIndex >= Main.maxPlayers || !Main.player[playerIndex].GetModPlayer<tsorcRevampPlayer>().SmoughAttackSpeedReduction)
+            if (playerIndex < 0 || playerIndex >= Main.maxPlayers || !Main.player[playerIndex].GetModPlayer<tsorcRevampPlayer>().GravebearerAttackSpeedReduction)
             {
                 return poiseKnockback;
             }
 
-            bool isCrushingBlow = crushingBlowHits + 1 >= Content.Items.Armor.SmoughArmor.CrushingBlowHitCount;
+            bool isCrushingBlow = crushingBlowHits + 1 >= Content.Items.Armor.GravebearerArmor.CrushingBlowHitCount;
 
             if (hitLanded)
             {
@@ -4138,7 +4138,7 @@ namespace tsorcRevamp.NPCs
 
             if (isCrushingBlow)
             {
-                poiseKnockback *= 1f + Content.Items.Armor.SmoughArmor.CrushingBlowPoiseBonus / 100f;
+                poiseKnockback *= 1f + Content.Items.Armor.GravebearerArmor.CrushingBlowPoiseBonus / 100f;
             }
 
             return poiseKnockback;
@@ -6333,7 +6333,7 @@ namespace tsorcRevamp.NPCs
         public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
         {
             // WardenBossBar renders two stacked bars itself and invokes DrawForNPC before each bar.
-            if (npc.BossBar is Bosses.Ornsmough.WardenBossBar)
+            if (npc.BossBar is Bosses.Pallbearers.WardenBossBar)
             {
                 return true;
             }

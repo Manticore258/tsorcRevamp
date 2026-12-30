@@ -44,7 +44,7 @@ namespace tsorcRevamp.NPCs.Bosses.Primordial
             FirstDawn,
         }
 
-        protected override string InvaderTitle => "Prime Gwyn, the First Lord";
+        protected override string InvaderTitle => "Prime Zahir, the First Lord";
 
         // ── Core stats ───────────────────────────────────────────────────────────
         const int PrimeLifeMax = 1500000;
@@ -146,6 +146,7 @@ namespace tsorcRevamp.NPCs.Bosses.Primordial
         public override void SetDefaults()
         {
             base.SetDefaults();
+            despawnHandler = new NPCDespawnHandler(LangUtils.GetTextValue("NPCs.PrimeGwyn.DespawnHandler"), Color.OrangeRed, DustID.Torch);
             NPC.lifeMax = PrimeLifeMax;
             NPC.value = PrimeSoulValue;
 
@@ -1119,14 +1120,14 @@ namespace tsorcRevamp.NPCs.Bosses.Primordial
 
         public override CommandType Type => CommandType.World;
         public override string Command => "primegwyn";
-        public override string Description => "Debug: spawn Prime Gwyn near you, for testing before his arena exists.";
+        public override string Description => "Debug: spawn Prime Zahir near you, for testing before his arena exists.";
 
         public override void Action(CommandCaller caller, string input, string[] args)
         {
             int primeType = ModContent.NPCType<PrimeGwyn>();
             if (NPC.AnyNPCs(primeType))
             {
-                caller.Reply("Prime Gwyn is already here.", Color.OrangeRed);
+                caller.Reply("Prime Zahir is already here.", Color.OrangeRed);
                 return;
             }
 
@@ -1134,7 +1135,7 @@ namespace tsorcRevamp.NPCs.Bosses.Primordial
             int spawnX = (int)(player.Center.X + player.direction * SpawnDistance);
             int spawnY = (int)player.Bottom.Y;
             NPC.NewNPC(new EntitySource_BossSpawn(player), spawnX, spawnY, primeType, 0, 0f, 0f, 0f, 0f, player.whoAmI);
-            caller.Reply("Prime Gwyn has been summoned.", Color.Orange);
+            caller.Reply("Prime Zahir has been summoned.", Color.Orange);
         }
     }
 }

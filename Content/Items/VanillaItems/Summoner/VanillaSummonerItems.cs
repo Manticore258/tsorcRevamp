@@ -345,7 +345,7 @@ namespace tsorcRevamp.Content.Items.VanillaItems.Summoner
                     tooltips.RemoveAt(ttindex1);
                 }
             }
-            if (item.type == ItemID.EmpressBlade && !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>())))
+            if (item.type == ItemID.EmpressBlade && !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>())))
             {
                 int ttindex = tooltips.FindLastIndex(t => t.Name == "Tooltip0");
                 if (ttindex != -1)
@@ -472,7 +472,7 @@ namespace tsorcRevamp.Content.Items.VanillaItems.Summoner
         {
             if (tsorcRevampWorld.NewSlain != null)
             {
-                if (item.type == ItemID.EmpressBlade & !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>())))
+                if (item.type == ItemID.EmpressBlade & !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>())))
                 {
                     damage *= 0.68f;
                 }

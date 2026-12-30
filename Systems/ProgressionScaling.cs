@@ -190,7 +190,7 @@ namespace tsorcRevamp.Systems
                 ModContent.NPCType<HellkiteDrake>(),
                 ModContent.NPCType<SeathTheScalelessHead>(),
                 ModContent.NPCType<GrandOccultist>(),
-                ModContent.NPCType<Artorias>(),
+                ModContent.NPCType<Khalid>(),
                 ModContent.NPCType<Blight>(),
                 ModContent.NPCType<Chaos>(),
                 ModContent.NPCType<DarkCloud>(),

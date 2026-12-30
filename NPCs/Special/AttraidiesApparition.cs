@@ -27,9 +27,9 @@ namespace tsorcRevamp.NPCs.Special
         private const int LineCount = 16;
         private const int LineAutoTicks = 12 * 60;
 
-        // Line indexes with staging attached: Red's silent glare follows line 3, the zoom leads into line 14.
+        // Line indexes with staging attached: Red's silent glare follows line 3, the zoom leads into line 13.
         private const int SilentGlareBeforeLine = 4;
-        private const int ZoomBeforeLine = 14;
+        private const int ZoomBeforeLine = 13;
 
         private const int AppearPauseTicks = 45;
         private const int GlarePauseTicks = 45;

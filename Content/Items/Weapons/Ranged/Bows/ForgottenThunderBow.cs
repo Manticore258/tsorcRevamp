@@ -52,7 +52,7 @@ namespace tsorcRevamp.Content.Items.Weapons.Ranged.Bows
         {
             Recipe recipe = CreateRecipe();
             recipe.AddIngredient(ModContent.ItemType<ForgottenThunderBowScroll>(), 1);
-            recipe.AddIngredient(ModContent.ItemType<SoulOfArtorias>(), 1);
+            recipe.AddIngredient(ModContent.ItemType<SoulOfKhalid>(), 1);
             recipe.AddIngredient(ModContent.ItemType<Humanity>(), 9);
             recipe.AddIngredient(ModContent.ItemType<DarkSoulItem>(), 160000);
             recipe.AddTile(TileID.DemonAltar);

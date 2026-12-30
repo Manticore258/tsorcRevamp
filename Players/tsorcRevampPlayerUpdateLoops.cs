@@ -90,7 +90,7 @@ namespace tsorcRevamp
         public int PullStrength = 0;
         public int PullFrame = 0;
 
-        // Set (and continually refreshed) by whatever is impaling the player - e.g. Artorias's
+        // Set (and continually refreshed) by whatever is impaling the player - e.g. Khalid's
         // StabbingPiercingDash - to freeze movement/attacks and anchor the player to the impaling
         // weapon's tip. Decremented in PreUpdateMovement, so it self-releases a few ticks after
         // the attacker stops refreshing it (safety net if the attack ends abnormally).
@@ -141,9 +141,9 @@ namespace tsorcRevamp
         public bool BoneRing;
 
         public bool CanUseItemsWhileDodging;
-        public bool ArtoriasAbysswalker;
-        public float ArtoriasAbysswalkerDodgeStaminaCostReduction;
-        public int ArtoriasAbysswalkerCounterType;
+        public bool KhalidAbysswalker;
+        public float KhalidAbysswalkerDodgeStaminaCostReduction;
+        public int KhalidAbysswalkerCounterType;
 
         public bool NecromanticSerpent = false;
 
@@ -218,9 +218,9 @@ namespace tsorcRevamp
 
         public bool WaspPower = false;
         public bool HollowSoldierAgility = false;
-        public bool SmoughShieldSkills = false;
-        public bool BurdenOfSmough = false;
-        public bool SmoughAttackSpeedReduction = false;
+        public bool GravebearerShieldSkills = false;
+        public bool BurdenOfGravebearer = false;
+        public bool GravebearerAttackSpeedReduction = false;
 
         public bool Miakoda = false;
         public bool RTQ2 = false;
@@ -593,8 +593,8 @@ namespace tsorcRevamp
             MaxManaAmplifier = 0f;
 
             CanUseItemsWhileDodging = false;
-            ArtoriasAbysswalker = false;
-            ArtoriasAbysswalkerDodgeStaminaCostReduction = 0f;
+            KhalidAbysswalker = false;
+            KhalidAbysswalkerDodgeStaminaCostReduction = 0f;
 
             DragoonBoots = false;
             OldWeapon = false;
@@ -603,9 +603,9 @@ namespace tsorcRevamp
             WaspPower = false;
 
             HollowSoldierAgility = false;
-            SmoughShieldSkills = false;
-            BurdenOfSmough = false;
-            SmoughAttackSpeedReduction = false;
+            GravebearerShieldSkills = false;
+            BurdenOfGravebearer = false;
+            GravebearerAttackSpeedReduction = false;
 
             RTQ2 = false;
             DarkInferno = false;
@@ -2530,7 +2530,7 @@ namespace tsorcRevamp
                 }
             }
 
-            if (Player.GetModPlayer<tsorcRevampPlayer>().BurdenOfSmough)
+            if (Player.GetModPlayer<tsorcRevampPlayer>().BurdenOfGravebearer)
             {
                 if (Main.rand.NextBool(10))
                 {
@@ -3053,13 +3053,13 @@ namespace tsorcRevamp
 
             // ZoneLihzhardTemple is true only while the player occupies the unsafe Lihzahrd
             // Brick wall used by the Forbidden dungeon, so nearby Jungle terrain is unaffected.
-            // This is shared by the original and Remix Adventure maps. The Ornstein and Smough arena uses the same
+            // This is shared by the original and Remix Adventure maps. The Alaudeen and Tariq arena uses the same
             // wall: Suppressed lifts during that encounter, while Torn Wings stays on as part of its anti-air rules.
             if (Player.ZoneLihzhardTemple && ModContent.GetInstance<tsorcRevampConfig>().AdventureMode && !RestingAtBonfire)
             {
                 Player.AddBuff(ModContent.BuffType<TornWings>(), 1 * 60, false);
 
-                if (!NPCs.Bosses.Ornsmough.OrnsmoughDirector.EncounterActive)
+                if (!NPCs.Bosses.Pallbearers.PallbearersDirector.EncounterActive)
                 {
                     Player.AddBuff(ModContent.BuffType<Suppressed>(), 1 * 60, false);
                 }
@@ -3320,7 +3320,7 @@ namespace tsorcRevamp
         // way Rain (Terraria/Rain.cs) doesn't re-derive anything about the world each frame, it just spawns a
         // particle with its own position/velocity and lets it live its own life.
         //
-        // Style (dust type 77/Ebonwood, alpha 180, scale 1.25) matches ArtoriasArmor.cs's own UpdateArmorSet
+        // Style (dust type 77/Ebonwood, alpha 180, scale 1.25) matches KhalidArmor.cs's own UpdateArmorSet
         // aura dust exactly - that one reads as subtle, ours (Cloud/alpha 80/bigger scale) was too heavy.
         //
         // Spawn positions come from an actual surface scan (first tile with open air above a solid tile) within
@@ -3825,7 +3825,7 @@ namespace tsorcRevamp
             while (pickedPositiveStats < PositiveStatsAmount)
             {
                 // Life regen and defense are no longer boons (2026-10-18: regen sat outside the Estus healing economy, and
-                // a defense roll reached +81 with Ring of Artorias). Both can still roll as penalties above.
+                // a defense roll reached +81 with Ring of Khalid). Both can still roll as penalties above.
                 /*
                 if (Main.rand.NextBool(7) && !pickedLifeRegeneration)
                 {

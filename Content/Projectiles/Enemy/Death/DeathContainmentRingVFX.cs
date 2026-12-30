@@ -10,7 +10,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Death
 {
     internal static class DeathContainmentRingVFX
     {
-        const string BoundaryEffectPath = "tsorcRevamp/Effects/ArtoriasAbyssBoundary";
+        const string BoundaryEffectPath = "tsorcRevamp/Effects/KhalidAbyssBoundary";
         const string DominionEffectPath = "tsorcRevamp/Effects/GreatRedKnightDominion";
         const string TurbulentNoisePath = "tsorcRevamp/Textures/Noise/TurbulentNoise";
         const string MarbleNoisePath = "tsorcRevamp/Textures/Noise/T_MarbleNoise_tiled";
@@ -137,7 +137,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Death
 
             Draw(
                 boundaryEffect,
-                "ArtoriasAbyssBoundaryEdge",
+                "KhalidAbyssBoundaryEdge",
                 turbulentNoise,
                 turbulentNoise,
                 center,

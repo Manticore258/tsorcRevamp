@@ -152,6 +152,7 @@ namespace tsorcRevamp
             public static IItemDropRuleCondition SuperHardmodeRule;
             public static IItemDropRuleCondition FirstBagRule;
             public static IItemDropRuleCondition CursedRule;
+            public static IItemDropRuleCondition UndyingSunBurningRule;
             public static IItemDropRuleCondition FirstBagCursedRule;
             public static IItemDropRuleCondition AdventureModeRule;
             public static IItemDropRuleCondition NonAdventureModeRule;
@@ -308,7 +309,7 @@ namespace tsorcRevamp
         public static Effect RetShockwaveEffect;
         public static Effect SpazShockwaveEffect;
         public static Effect CatShockwaveEffect;
-        public static Effect ArtoriasNovaDistortionEffect;
+        public static Effect KhalidNovaDistortionEffect;
         //public static Effect AttraidiesEffect;
 
         public static string newMapUpdateString = "";
@@ -486,8 +487,8 @@ namespace tsorcRevamp
             Filters.Scene["tsorcRevamp:SpazShockwave"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(SpazShockwaveEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
             CatShockwaveEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ScreenFilters/TriadShockwave", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Filters.Scene["tsorcRevamp:CatShockwave"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(CatShockwaveEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
-            ArtoriasNovaDistortionEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ScreenFilters/TriadShockwave", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Filters.Scene["tsorcRevamp:ArtoriasNovaDistortion"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(ArtoriasNovaDistortionEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
+            KhalidNovaDistortionEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ScreenFilters/TriadShockwave", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Filters.Scene["tsorcRevamp:KhalidNovaDistortion"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(KhalidNovaDistortionEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
 
             NoiseTurbulent = (Texture2D)ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/TurbulentNoise", ReLogic.Content.AssetRequestMode.ImmediateLoad);
             NoiseSplotchy = (Texture2D)ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/SplotchyNoise", ReLogic.Content.AssetRequestMode.ImmediateLoad);
@@ -533,6 +534,7 @@ namespace tsorcRevamp
             tsorcItemDropRuleConditions.SuperHardmodeRule = new SuperHardmodeRule();
             tsorcItemDropRuleConditions.FirstBagRule = new FirstBagRule();
             tsorcItemDropRuleConditions.CursedRule = new CursedRule();
+            tsorcItemDropRuleConditions.UndyingSunBurningRule = new UndyingSunBurningRule();
             tsorcItemDropRuleConditions.FirstBagCursedRule = new FirstBagCursedRule();
             tsorcItemDropRuleConditions.AdventureModeRule = new AdventureModeRule();
             tsorcItemDropRuleConditions.NonAdventureModeRule = new NonAdventureModeRule();
@@ -602,7 +604,7 @@ namespace tsorcRevamp
                 ModContent.NPCType<NPCs.Invaders.GreatRedKnight>(),
                 ModContent.NPCType<NPCs.Bosses.SuperHardMode.Gwyn>(),
                 ModContent.NPCType<NPCs.Bosses.Primordial.PrimeGwyn>(),
-                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>(),
+                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>(),
                 ModContent.NPCType<NPCs.Invaders.HeroofLumelia>(),
                 ModContent.NPCType<NPCs.FriendlyPuppets.MirrorInvader>(),
             };
@@ -1169,7 +1171,7 @@ namespace tsorcRevamp
                 {   ItemID.SkeletronPrimeBossBag    , BossExtras.SublimeBoneDust    },
                 {   ItemID.PlanteraBossBag          , BossExtras.StaminaVessel      },
                 {   ItemID.GolemBossBag             , BossExtras.DarkSoulsOnly      },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(), BossExtras.DarkSoulsOnly      },
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(), BossExtras.DarkSoulsOnly      },
                 {   ItemID.FishronBossBag           , BossExtras.StaminaVessel      },
                 {   ItemID.CultistBossBag           , BossExtras.DarkSoulsOnly      },
                 {   ItemID.MoonLordBossBag          , BossExtras.DarkSoulsOnly      },
@@ -1216,7 +1218,7 @@ namespace tsorcRevamp
                 {   ModContent.ItemType<WyvernMageShadowBag>()      , BossExtras.SoulVessel
                                                                     | BossExtras.SublimeBoneDust    }, 
                 {   ModContent.ItemType<OolacileSorcererBag>()      , BossExtras.GuardianSoul       },
-                {   ModContent.ItemType<ArtoriasBag>()              , BossExtras.GuardianSoul
+                {   ModContent.ItemType<KhalidBag>()              , BossExtras.GuardianSoul
                                                                     | BossExtras.StaminaVessel      },
                 {   ModContent.ItemType<HellkiteBag>()              , BossExtras.GuardianSoul       },
                 {   ModContent.ItemType<SeathBag>()                 , BossExtras.SublimeBoneDust    },
@@ -1239,7 +1241,7 @@ namespace tsorcRevamp
                 ItemID.SkeletronPrimeBossBag,
                 ItemID.PlanteraBossBag,
                 ItemID.GolemBossBag,
-                ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(),
+                ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(),
                 ItemID.FishronBossBag,
                 ItemID.CultistBossBag,
                 ItemID.MoonLordBossBag,
@@ -1271,7 +1273,7 @@ namespace tsorcRevamp
                 ModContent.ItemType<ChaosBag>(),
                 ModContent.ItemType<WyvernMageShadowBag>(),
                 ModContent.ItemType<OolacileSorcererBag>(),
-                ModContent.ItemType<ArtoriasBag>(),
+                ModContent.ItemType<KhalidBag>(),
                 ModContent.ItemType<HellkiteBag>(),
                 ModContent.ItemType<SeathBag>(),
                 ModContent.ItemType<WitchkingBag>(),
@@ -1311,7 +1313,7 @@ namespace tsorcRevamp
                 {   ItemID.SkeletronPrimeBossBag    , NPCID.SkeletronPrime      },      // but it doesn't really matter
                 {   ItemID.PlanteraBossBag          , NPCID.Plantera            },      // while their values are the same
                 {   ItemID.GolemBossBag             , NPCID.Golem               },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(), ModContent.NPCType<NPCs.Bosses.Ornsmough.Smough>() },
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(), ModContent.NPCType<NPCs.Bosses.Pallbearers.Tariq>() },
                 {   ItemID.FishronBossBag           , NPCID.DukeFishron         },
                 {   ItemID.CultistBossBag           , NPCID.CultistBoss         },
                 {   ItemID.MoonLordBossBag          , NPCID.MoonLordCore        },
@@ -1349,7 +1351,7 @@ namespace tsorcRevamp
                 {   ModContent.ItemType<ChaosBag>()                 , ModContent.NPCType<Chaos>()                                                       },
                 {   ModContent.ItemType<WyvernMageShadowBag>()      , ModContent.NPCType<WyvernMageShadow>()                                            },
                 {   ModContent.ItemType<OolacileSorcererBag>()      , ModContent.NPCType<GrandOccultist>()                                     },
-                {   ModContent.ItemType<ArtoriasBag>()              , ModContent.NPCType<Artorias>()                                                    },
+                {   ModContent.ItemType<KhalidBag>()              , ModContent.NPCType<Khalid>()                                                    },
                 {   ModContent.ItemType<HellkiteBag>()              , ModContent.NPCType<HellkiteDrake>()                                               },
                 {   ModContent.ItemType<SeathBag>()                 , ModContent.NPCType<SeathTheScalelessHead>()                                       },
                 {   ModContent.ItemType<WitchkingBag>()             , ModContent.NPCType<Witchking>()                                                   },
@@ -1388,7 +1390,7 @@ namespace tsorcRevamp
                                                         {
                                                             ItemID.Picksaw
                                                         }                                   },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(),   new List<int>()
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(),   new List<int>()
                                                         {
                                                             ItemID.Picksaw
                                                         }                                   },
@@ -1445,7 +1447,7 @@ namespace tsorcRevamp
                                                             // CrestOfLife removed — Plantera is optional now, see MindCube.cs
                                                             ItemDropRule.Common(ModContent.ItemType<SoulOfLife>(), 1, 30, 30)
                                                         }                                                                                },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(),   new List<IItemDropRule>()
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(),   new List<IItemDropRule>()
                                                         {
                                                             ItemDropRule.ByCondition(tsorcItemDropRuleConditions.NonAdventureModeRule,
                                                                                      ItemID.Picksaw, 3)
@@ -1874,6 +1876,7 @@ namespace tsorcRevamp
             ModContent.NPCType<StoryPropActor>(),
             ModContent.NPCType<StoryElijahActor>(),
             ModContent.NPCType<StoryMiakodaActor>(),
+            ModContent.NPCType<UndyingSun>(),
             ModContent.NPCType<GwynBossVision>()
             };
             #endregion
@@ -1899,7 +1902,8 @@ namespace tsorcRevamp
                 ModContent.NPCType<StoryWispActor>(),
                 ModContent.NPCType<StoryPropActor>(),
                 ModContent.NPCType<StoryElijahActor>(),
-                ModContent.NPCType<StoryMiakodaActor>()
+                ModContent.NPCType<StoryMiakodaActor>(),
+                ModContent.NPCType<UndyingSun>() // Removed behind the black once Red has caught it
             };
             #endregion
 
@@ -2204,7 +2208,7 @@ namespace tsorcRevamp
                 {ModContent.ItemType<Content.Items.Armor.Enemy.QuaraHydromancerSet.QuaraHydromancerHeadpiece>(), Content.Items.Armor.Enemy.QuaraHydromancerSet.QuaraHydromancerHeadpiece.MaxMana},
                 {ModContent.ItemType<GenjiGreaves>(), GenjiGreaves.MaxMana},
                 {ModContent.ItemType<MimeticHat>(), MimeticHat.MaxMana},
-                {ModContent.ItemType<ArtoriasOfTheAbyssHelm>(), ArtoriasOfTheAbyssHelm.MaxMana},
+                {ModContent.ItemType<KhalidOfTheAbyssHelm>(), KhalidOfTheAbyssHelm.MaxMana},
                 {ModContent.ItemType<RedHerosHat>(), RedHerosHat.MaxMana},
                 {ModContent.ItemType<LudensTempestItem>(), LudensTempestItem.Mana},
                 {ModContent.ItemType<RedClothTunic>(), RedClothTunic.MaxMana},
@@ -2250,6 +2254,7 @@ namespace tsorcRevamp
             tsorcItemDropRuleConditions.SuperHardmodeRule = null;
             tsorcItemDropRuleConditions.FirstBagRule = null;
             tsorcItemDropRuleConditions.CursedRule = null;
+            tsorcItemDropRuleConditions.UndyingSunBurningRule = null;
             tsorcItemDropRuleConditions.FirstBagCursedRule = null;
             tsorcItemDropRuleConditions.AdventureModeRule = null;
             tsorcItemDropRuleConditions.NonAdventureModeRule = null;
@@ -3293,24 +3298,21 @@ namespace tsorcRevamp
                     break;
                 }
 
-                case tsorcPacketID.ArtoriasSewerDrainSync:
+                case tsorcPacketID.KhalidSewerDrainSync:
                 {
-                    Systems.ArtoriasSewerDrain.ReceivePacket(reader);
+                    Systems.KhalidSewerDrain.ReceivePacket(reader);
                     break;
                 }
 
                 case tsorcPacketID.UseEmberOfTheFirstDawn:
                 {
-                    if (Main.netMode == NetmodeID.Server)
-                    {
-                        Content.Items.BossItems.EmberOfTheFirstDawn.ResolveUse(Main.player[whoAmI]);
-                    }
+                    UndyingSunChoice.ReceivePacket(reader, whoAmI);
                     break;
                 }
 
-                case tsorcPacketID.SyncOrnsteinStatic:
+                case tsorcPacketID.SyncLastRiteStatic:
                 {
-                    Content.Items.Armor.Enemy.OrnsteinSpellbladePlayer.ReceiveStaticPacket(reader, whoAmI);
+                    Content.Items.Armor.Enemy.LastRiteSpellbladePlayer.ReceiveStaticPacket(reader, whoAmI);
                     break;
                 }
 
@@ -4048,14 +4050,14 @@ namespace tsorcRevamp
                 bossChecklist.Call(
                     "LogBoss", // Name of the call
                     this,
-                    nameof(Artorias),
+                    nameof(Khalid),
                     20.5f, // Tier (look above)
-                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Artorias>())), // Downed variable (the one keeping track the boss has been defeated once)
-                    ModContent.NPCType<Artorias>(),
+                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Khalid>())), // Downed variable (the one keeping track the boss has been defeated once)
+                    ModContent.NPCType<Khalid>(),
                     new Dictionary<string, object>()
                     {
-                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<Artorias>(), Language.GetText("Mods.tsorcRevamp.NPCs.Artorias.DisplayName")),
-                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.ArtoriasDesc"),
+                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<Khalid>(), Language.GetText("Mods.tsorcRevamp.NPCs.Khalid.DisplayName")),
+                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.KhalidDesc"),
                         ["spawnItems"] = ModContent.ItemType<DarkMagicRing>()
                     }
                     );
@@ -5406,9 +5408,10 @@ namespace tsorcRevamp
         public const byte ReportDrakeGrabBite = 50;
         /// <summary>Server to clients: a cutscene started or stopped (Systems/CutsceneSystem.cs).</summary>
         public const byte CutsceneSync = 51;
-        /// <summary>A player's Ornstein Static count changed, so others can draw its sparks.</summary>
-        public const byte SyncOrnsteinStatic = 52;
-        /// <summary>Client to server: this player used the Ember of the First Dawn.</summary>
+        /// <summary>A player's Alaudeen Static count changed, so others can draw its sparks.</summary>
+        public const byte SyncLastRiteStatic = 52;
+        /// <summary>Client to server: this player's answer to the Undying Sun choice. Server to clients: the accepted answer and
+        /// its player (UI/UndyingSunChoice.cs).</summary>
         public const byte UseEmberOfTheFirstDawn = 53;
         /// <summary>Client to server: summoner class eligibility for hostile Soul Mimic rituals.</summary>
         public const byte SyncMirrorSummonerClass = 54;
@@ -5418,9 +5421,9 @@ namespace tsorcRevamp
         public const byte EventMaterializationBurst = 56;
 
         public const byte SyncElectrocuteVars = 57;
-        /// <summary>Server to clients: Ruins of Artorias sewer drain progress (Systems/ArtoriasSewerDrain.cs). Payload: action byte,
+        /// <summary>Server to clients: Ruins of Khalid sewer drain progress (Systems/KhalidSewerDrain.cs). Payload: action byte,
         /// row short, amount-or-finished byte.</summary>
-        public const byte ArtoriasSewerDrainSync = 58;
+        public const byte KhalidSewerDrainSync = 58;
         /// <summary>Client asks the server to open a 2x2 EmberVessel pickup and spawn its Pale or Radiant Ember.</summary>
         public const byte OpenEmberVessel = 59;
         /// <summary>Victim client reports an Ichor Vessel contact; the server validates and consumes it.</summary>

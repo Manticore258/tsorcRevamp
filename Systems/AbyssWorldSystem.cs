@@ -101,7 +101,7 @@ namespace tsorcRevamp.Systems
             {
                 ModContent.NPCType<Kraken>(), ModContent.NPCType<FireFiendMarilith>(),
                 ModContent.NPCType<Nahdir>(), ModContent.NPCType<WyvernMageShadow>(),
-                ModContent.NPCType<Artorias>(), ModContent.NPCType<SeathTheScalelessHead>()
+                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Blight>(), ModContent.NPCType<SeathTheScalelessHead>()
             };
             ResetState();
             worldLoaded = true;

@@ -1102,7 +1102,7 @@ namespace tsorcRevamp.NPCs.Bosses.Demons
 
                 if (lit && glowing)
                 {
-                    // Reuse Artorias's red/white sprite-mask tell at this piece's real pivot, frame and depth.
+                    // Reuse Khalid's red/white sprite-mask tell at this piece's real pivot, frame and depth.
                     AttackTelegraphDraw.DrawUnblockableWeaponAura(spriteBatch, asset.Value, world - screenPosition, source,
                         angle + npc.rotation, origin, npc.scale, effects);
                 }

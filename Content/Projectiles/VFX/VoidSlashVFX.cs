@@ -15,7 +15,7 @@ namespace tsorcRevamp.Content.Projectiles.VFX
     /// detail), but the construction itself is boss-agnostic: every caller supplies its own size
     /// (scale it to the wielder's actual blade reach), palette, and swing progress, so a puppet with
     /// a bigger or smaller sword never has to fight another boss's tuning. Nito's own NitoVFX.DrawSlash
-    /// and Artorias (NPCs/Bosses/SuperHardMode/Artorias.cs) are the two current callers - copy either
+    /// and Khalid (NPCs/Bosses/SuperHardMode/Khalid.cs) are the two current callers - copy either
     /// call shape for a third.
     /// </summary>
     internal static class VoidSlashVFX

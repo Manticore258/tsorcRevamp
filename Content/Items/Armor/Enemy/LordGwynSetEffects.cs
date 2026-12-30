@@ -158,7 +158,7 @@ namespace tsorcRevamp.Content.Items.Armor
             // {0}/{1} = CinderStacksMax/CinderManaRestore - see LordGwynHelm's .hjson entry, not typed as
             // literals here so the tooltip can never drift out of sync with a future rebalance of either
             // constant. Filed under the helm's own key, matching the other set-bonus items in this mod
-            // (ArtoriasOfTheAbyssHelm, FirelinkHelm) rather than this GlobalItem's own name.
+            // (KhalidOfTheAbyssHelm, FirelinkHelm) rather than this GlobalItem's own name.
             Player.setBonus = Language.GetTextValue(
                 "Mods.tsorcRevamp.Items.LordGwynHelm.SetBonus", CinderStacksMax, CinderManaRestore);
             Player.manaCost -= LordGwynSetEffects.SetManaCost / 100f;

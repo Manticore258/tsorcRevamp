@@ -65,7 +65,8 @@ namespace tsorcRevamp.NPCs.Special
                 bossVisions[0] = new BossVision(700, 1115 + dY, ModContent.NPCType<Kraken>(), "tsorcRevamp/NPCs/Special/Visions/Kraken", 1, Color.Blue);
                 bossVisions[1] = new BossVision(658, 1129 + dY, ModContent.NPCType<FireFiendMarilith>(), "tsorcRevamp/NPCs/Special/Visions/FireFiendMarilith", 1.2f, Color.OrangeRed);
                 bossVisions[2] = new BossVision(622, 1140 + dY, ModContent.NPCType<Nahdir>(), "tsorcRevamp/NPCs/Special/Visions/Nahdir", 1f, Color.Green);
-                bossVisions[3] = new BossVision(622, 1190 + dY, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>(), "tsorcRevamp/NPCs/Special/Visions/Artorias", 1.5f, Color.DarkBlue * 4);
+                // PLACEHOLDER sprite (one frame of Blight, tinted blue) - replace with bespoke art
+                bossVisions[3] = new BossVision(622, 1190 + dY, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Blight>(), "tsorcRevamp/NPCs/Special/Visions/Blight", 1.5f, Color.DarkBlue * 4);
                 bossVisions[4] = new BossVision(656, 1201 + dY, ModContent.NPCType<NPCs.Bosses.SuperHardMode.GhostWyvernMage.WyvernMageShadow>(), "tsorcRevamp/NPCs/Special/Visions/WyvernMageShadow", 1.5f, Color.Purple * 4);
                 bossVisions[5] = new BossVision(700, 1218 + dY, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Seath.SeathTheScalelessHead>(), "tsorcRevamp/NPCs/Special/Visions/SeathTheScalelessHead", 1, Color.White);
             }

@@ -4,25 +4,20 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using tsorcRevamp.NPCs.Bosses.SuperHardMode;
 using tsorcRevamp.Systems;
+using tsorcRevamp.UI;
 using tsorcRevamp.Utilities;
 
 namespace tsorcRevamp.Content.Items.BossItems
 {
     /// <summary>
-    /// Dropped by Gwyn. A confirmed first use permanently transforms the world into the Primordial world and plays its
-    /// cutscene (Systems/PrimordialWorldSystem.cs). Afterwards it returns its user to Prime Gwyn's landing point.
-    /// Multiplayer: the using client asks the server, which validates the use and makes every change. The return
-    /// teleport is the user's own movement, so the owning client performs it.
+    /// The Undying Sun as an item, dropped by Gwyn. Using it opens the choice between the two endings (UI/UndyingSunChoice.cs).
+    /// The Last Pallbearer uses it up. After The First Dawn it returns its user to Prime Gwyn's landing point. That teleport
+    /// is the user's own movement, so the owning client performs it.
     /// </summary>
     class EmberOfTheFirstDawn : ModItem
     {
         const int UseDustCount = 36;
-
-        // A second use within this window confirms the transformation. Local to the using client; nothing to sync.
-        const int ConfirmWindowTicks = 300;
-        static uint confirmExpiresAt;
 
         public override void SetDefaults()
         {
@@ -43,6 +38,11 @@ namespace tsorcRevamp.Content.Items.BossItems
                 key = "Items.EmberOfTheFirstDawn.AlreadyReturned";
             }
 
+            if (tsorcRevampWorld.UndyingSunGone)
+            {
+                key = "Items.EmberOfTheFirstDawn.GoneOut";
+            }
+
             TooltipLine stateLine = new TooltipLine(Mod, "PrimordialAgeState", LangUtils.GetTextValue(key));
             stateLine.OverrideColor = new Color(255, 144, 64);
             tooltips.Add(stateLine);
@@ -50,8 +50,13 @@ namespace tsorcRevamp.Content.Items.BossItems
 
         public override bool CanUseItem(Player player)
         {
-            bool gwynSlain = tsorcRevampWorld.BossDefeated(ModContent.NPCType<Gwyn>());
-            return gwynSlain && !tsorcRevampWorld.BossAlive && !PrimordialWorldSystem.SceneRunning && !CutsceneSystem.IsActive;
+            bool returning = PrimordialWorldSystem.Conversion != PrimordialWorldSystem.ConversionState.None;
+            if (returning)
+            {
+                return !tsorcRevampWorld.BossAlive && !PrimordialWorldSystem.SceneRunning && !CutsceneSystem.IsActive;
+            }
+
+            return UndyingSunChoice.CanChoose(player) && !UndyingSunChoice.Visible && !CreditsRoll.IsQueuedOrShowing;
         }
 
         public override bool? UseItem(Player player)
@@ -77,33 +82,8 @@ namespace tsorcRevamp.Content.Items.BossItems
                 return true;
             }
 
-            // First use only warns. The warning must not say what changes, so the transformation stays a surprise.
-            bool confirmed = Main.GameUpdateCount < confirmExpiresAt;
-            if (!confirmed)
-            {
-                confirmExpiresAt = Main.GameUpdateCount + ConfirmWindowTicks;
-                Main.NewText(LangUtils.GetTextValue("Items.EmberOfTheFirstDawn.Confirm"), textColor);
-                return true;
-            }
-
-            confirmExpiresAt = 0;
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                ModPacket packet = Mod.GetPacket();
-                packet.Write(tsorcPacketID.UseEmberOfTheFirstDawn);
-                packet.Send();
-            }
-            else
-            {
-                ResolveUse(player);
-            }
+            UndyingSunChoice.Open();
             return true;
-        }
-
-        /// <summary>Server or single player: a confirmed use from this player.</summary>
-        internal static void ResolveUse(Player player)
-        {
-            PrimordialWorldSystem.RequestTransformation(player);
         }
 
         // After the transformation the Ember carries its user back to the landing point east of Prime's ring.

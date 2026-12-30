@@ -139,7 +139,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.GrandOccultist
 
             if (tsorcRevampWorld.SuperHardMode && Main.bloodMoon && tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Witchking>())) && !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<AbysmalOolacileSorcererOriginal>())) && AboveEarth && Main.rand.NextBool(50)) return 1;
 
-            if (tsorcRevampWorld.SuperHardMode && Main.bloodMoon && tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Witchking>())) && tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<AbysmalOolacileSorcererOriginal>())) && !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Artorias>())) && AboveEarth && Main.rand.NextBool(2850)) return 1;
+            if (tsorcRevampWorld.SuperHardMode && Main.bloodMoon && tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Witchking>())) && tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<AbysmalOolacileSorcererOriginal>())) && !tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Khalid>())) && AboveEarth && Main.rand.NextBool(2850)) return 1;
 
             return 0;
         }

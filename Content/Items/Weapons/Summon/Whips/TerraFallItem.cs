@@ -76,7 +76,7 @@ namespace tsorcRevamp.Content.Items.Weapons.Summon.Whips
             recipe.AddIngredient(ModContent.ItemType<NightsCrackerItem>());
             recipe.AddIngredient(ItemID.SwordWhip);
             recipe.AddIngredient(ItemID.RainbowWhip);
-            recipe.AddIngredient(ModContent.ItemType<SoulOfArtorias>());
+            recipe.AddIngredient(ModContent.ItemType<SoulOfKhalid>());
             recipe.AddIngredient(ModContent.ItemType<DarkSoulItem>(), 115000);
 
             recipe.AddTile(TileID.DemonAltar);

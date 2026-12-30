@@ -39,7 +39,7 @@ namespace tsorcRevamp.Content.Items.Accessories.Defensive
             recipe.AddIngredient(ModContent.ItemType<ManaShield>(), 1);
             recipe.AddIngredient(ModContent.ItemType<EssenceOfMana>(), 1);
             recipe.AddIngredient(ModContent.ItemType<CursedSoul>(), 30);
-            recipe.AddIngredient(ModContent.ItemType<SoulOfArtorias>(), 1);
+            recipe.AddIngredient(ModContent.ItemType<SoulOfKhalid>(), 1);
             recipe.AddIngredient(ModContent.ItemType<DarkSoulItem>(), 200000);
             recipe.AddTile(TileID.DemonAltar);
 

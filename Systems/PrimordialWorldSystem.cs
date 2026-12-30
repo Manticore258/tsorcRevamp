@@ -1080,7 +1080,7 @@ namespace tsorcRevamp.Systems
                 int start = ShotStarts[shot];
                 if (tick == Math.Max(0, start - SectionLeadTicks))
                 {
-                    SendShotSections(shot);
+                    SendSections(heldRects[shot]);
                 }
 
                 if (tick == Math.Max(0, start - FocusLeadTicks))
@@ -1108,14 +1108,13 @@ namespace tsorcRevamp.Systems
         }
 
         // Server sends each client the map sections a shot needs, then frames them, so a distant shot is never empty.
-        private static void SendShotSections(int shot)
+        internal static void SendSections(Rectangle rect)
         {
             if (Main.netMode != NetmodeID.Server)
             {
                 return;
             }
 
-            Rectangle rect = heldRects[shot];
             int firstSectionX = Netplay.GetSectionX(Math.Max(rect.Left - 70, 0));
             int lastSectionX = Netplay.GetSectionX(Math.Min(rect.Right + 70, Main.maxTilesX - 1));
             int firstSectionY = Netplay.GetSectionY(Math.Max(rect.Top - 40, 0));

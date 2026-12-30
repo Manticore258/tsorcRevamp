@@ -64,6 +64,7 @@ namespace tsorcRevamp.UI
         private static GamepadMenu slotsMenu;
         private static GamepadMenu storageMenu;
         private static GamepadMenu offerMenu;
+        private static GamepadMenu sunChoiceMenu;
 
         // Vanilla links pointed at our menus this tick, with what they were before.
         private static readonly List<(UILinkPoint Point, bool IsRight, int Original)> changedLinks = new();
@@ -169,7 +170,14 @@ namespace tsorcRevamp.UI
                 AddButtons = ControllerLayoutOffer.AddGamepadButtons
             };
 
-            GamepadMenu[] newMenus = { bonfireMenu, slotsMenu, heraldMenu, potionBagMenu, storageMenu, reinforcementMenu, offerMenu };
+            sunChoiceMenu = new GamepadMenu
+            {
+                MaxButtons = 3,
+                IsOpen = () => CanNavigate() && UndyingSunChoice.Visible && !Main.playerInventory,
+                AddButtons = UndyingSunChoice.AddGamepadButtons
+            };
+
+            GamepadMenu[] newMenus = { bonfireMenu, slotsMenu, heraldMenu, potionBagMenu, storageMenu, reinforcementMenu, offerMenu, sunChoiceMenu };
 
             for (int i = 0; i < newMenus.Length; i++)
             {
@@ -197,7 +205,7 @@ namespace tsorcRevamp.UI
                     page.PageOnRight = VanillaEquipmentPage;
                 }
 
-                if (menu == offerMenu)
+                if (menu == offerMenu || menu == sunChoiceMenu)
                 {
                     // It has to be answered, so L2 / R2 lead nowhere.
                     page.PageOnLeft = -1;
@@ -270,6 +278,7 @@ namespace tsorcRevamp.UI
             slotsMenu = null;
             storageMenu = null;
             offerMenu = null;
+            sunChoiceMenu = null;
         }
 
         // False while a full-screen vanilla window covers our menus.
@@ -279,7 +288,7 @@ namespace tsorcRevamp.UI
                 && !Main.hairWindow && !Main.clothesWindow && !Main.LocalPlayer.dead;
         }
 
-        // The bonfire menu and the controller layout offer open without the inventory, which vanilla doesn't count as a
+        // The bonfire menu, the controller layout offer and the Undying Sun choice open without the inventory, which vanilla doesn't count as a
         // menu. Without this the controller stays in play mode there.
         private static bool AvailableWithoutInventory(Func<bool> orig)
         {
@@ -288,7 +297,7 @@ namespace tsorcRevamp.UI
                 return true;
             }
 
-            return menus != null && (bonfireMenu.IsOpen() || offerMenu.IsOpen());
+            return menus != null && (bonfireMenu.IsOpen() || offerMenu.IsOpen() || sunChoiceMenu.IsOpen());
         }
 
         // Vanilla picks the page to start on. Where it would pick the inventory or the NPC chat, start on our top menu.
@@ -324,7 +333,12 @@ namespace tsorcRevamp.UI
                 return;
             }
 
-            if (offerMenu.IsOpen())
+            if (sunChoiceMenu.IsOpen())
+            {
+                UndyingSunChoice.Close();
+                PlayerInput.LockGamepadButtons("Inventory");
+            }
+            else if (offerMenu.IsOpen())
             {
                 ControllerLayoutOffer.Answer(useLayout: false);
                 PlayerInput.LockGamepadButtons("Inventory");
@@ -459,7 +473,7 @@ namespace tsorcRevamp.UI
                 }
             }
 
-            bool openWithoutInventory = bonfireMenu.Buttons.Count > 0 || offerMenu.Buttons.Count > 0;
+            bool openWithoutInventory = bonfireMenu.Buttons.Count > 0 || offerMenu.Buttons.Count > 0 || sunChoiceMenu.Buttons.Count > 0;
             if (openWithoutInventory && !Main.playerInventory)
             {
                 // Vanilla only lets the D-pad navigate with the inventory open.

@@ -448,11 +448,28 @@ Mods: {
 				Miakoda: Миакода
 				// Dryad: Dryad
 				// Solaire: Solaire
+				// Alaudeen: Alaudeen
+				// Tariq: Tariq
+				Zahir: Захир
 			}
 
 			UI: {
 				Next: Далее
 				Skip: Пропустить
+			}
+
+			Zahir: {
+				Dying: Everyone alive today will die, whether I kill them or time does. Finish the Undying Sun, and those who come after them never will.
+			}
+
+			Pallbearers: {
+				// Line01: The gods lie dead, and not one was laid to rest.
+				// Line02: You carry their remains like coin.
+				// Line03: When Attraidies falls, the Abyss will open. We have seen what lies beyond his death.
+				// Line04: You would damn this world for vengeance.
+				// Line05: And so our watch must end with you.
+				// TariqFell: You have carried the weight of gods, brother. Let me carry yours.
+				// AlaudeenFell: I have buried a thousand gods. I never thought I would bury you.
 			}
 
 			Curse.Taunt: Рэд, ты самонадеянный глупец. Было забавно играть с тобой, но тебе следовало послушать Араза.
@@ -468,13 +485,13 @@ Mods: {
 				Line07: ...и я сказал ему именно то, что ему нужно было услышать, чтобы он думал, что защищает себя, отдавая его тебе.
 				Line08: Но он был заколдован не дважды, а трижды.
 				Line09: Один раз, чтобы создать Защитный камень, который я обменял на сведения о местонахождении твоего отца. Второй раз, чтобы связать его жизнь с камнем.
-				Line10: И третий раз, чтобы высвободить самую мощную силу разрушения, которую когда-либо видел этот мир.
-				Line11: Но ты был нужен мне, Рэд. Видишь ли, тьма питается тьмой.
-				Line12: Заклинание, удерживавшее эту армию, оставалось запертым чистым духом твоего отца.
-				Line13: Чтобы сломать печать, воин с чистым духом и невинностью должен был быть развращён жаждой мести.
-				Line14: И ты подыграл мне. Ты подыграл мне.
-				Line15: Всё, что тебе было нужно... Рэд... это небольшой толчок.
-				Line16: Но я дам тебе шанс, Рэд. Посмотрим, справишься ли ты с этим.
+				Line10: And a third time, to raise the dead who were buried beneath the Forgotten City. You knew them as the Wall of Flesh.
+				Line11: They gave their lives to stop three machines that nearly destroyed this world. When you broke the Wall, the machines woke.
+				Line12: I needed someone strong enough to break it, and angry enough not to ask what it was.
+				Line13: И ты подыграл мне. Ты подыграл мне.
+				Line14: Всё, что тебе было нужно... Рэд... это небольшой толчок.
+				Line15: This cave belongs to the Sorrow. She has felt my magic here, and she is coming to kill me.
+				Line16: But I won't be here, Red. You will.
 			}
 
 			ThroughGate: {
@@ -515,10 +532,10 @@ Mods: {
 				Line01: Араз, ты можешь мне помочь? С тех пор как тебя схватили, всё стало намного хуже.
 				Line02: С тех пор как я убил предателя, выдавшего нас Аттрайдису, мир наводнили ещё более могучие звери и демоны.
 				Line03: Порча распространяется всё дальше и быстрее. Я не знаю, как её остановить.
-				Line04: Это действительно серьёзно, Рэд. Я почувствовал неладное. Открылся портал из другого, куда более адского мира.
-				Line05: Я видел это место во снах. Легенда гласит, что демоны того мира когда-то владели этими землями, пока их не изгнали в великой войне Катаклизма.
-				Line06: Думаю, они вернулись на земли, которыми когда-то правили. Одного из них, Ярость, ты уже победил. Но впереди ещё шестеро.
-				Line06NoRage: Думаю, они вернулись на земли, которыми когда-то правили. Их семеро.
+				Line04: This is grave indeed, Red. When the Wall fell, I felt great powers wake across the whole world.
+				Line05: Some are the war machines that nearly destroyed us in the Cataclysm. Others are the Dawnborn, who are older than any tribe. I do not know why they have woken.
+				Line06: You have already defeated one, the Rage. But six more await.
+				Line06NoRage: Seven of them await.
 				Line07: Скорбь, Охотник, Разрушитель, Механизм, Триада и забытый Голем. Тебе придётся сразиться с каждым, чтобы ослабить Аттрайдиса настолько, чтобы убить его.
 				Line08: С осколком от каждого из этих семи богов ты сможешь создать катализатор, достаточно сильный, чтобы защитить тебя от его мощи.
 				Line09: Не ходи к нему без него, Рэд.
@@ -530,9 +547,25 @@ Mods: {
 				Line13NoRage: Иди на восток, к Замёрзшему океану. Скорбь ждёт... Удачи!
 			}
 
+			Endings: {
+				TheEnd: Конец
+				LastPallbearer:
+					'''
+					You let the souls go: the gods, the Dawnborn, Aaron, and everyone else you have killed. All the strength they gave you goes with them.
+					The Undying Sun goes out.
+					The first tribes knew that the whole world is alive, and that each living thing is only given its life for a time. When it dies, it gives that life back.
+					The gods broke that agreement. While the Undying Sun burned, bodies died but souls could not. The flesh returned to the soil, but the life that had moved it stayed locked inside the soul.
+					With every death, the world had less life to give, and it grew sick. The souls were left behind, where anyone strong enough could take them. The gods took them, then Attraidies, and then you.
+					Now a soul can die with its body again. All that it was goes back to the earth and the stars, and new life is made from it.
+					The grass will grow from the dead, the deer will eat the grass, and the wolf will eat the deer. This is how the world lived before the gods changed it. Every river, every forest and every animal was once something else that lived and died.
+					You go home to Asha. You will grow old together, and one day you will die. The earth will take you both back, and other lives will begin from yours.
+					'''
+			}
+
 			Credits: {
 				Title: История Красного Облака
 				Thanks: Спасибо за игру.
+				StillHolding: You are still holding the Undying Sun.
 				ReplayHint: Используйте, чтобы вновь пережить финал
 			}
 
@@ -713,7 +746,7 @@ Mods: {
 			FrozenCathedralEvent: Ты хочешь замёрзнуть, как те дураки до тебя, Рэд?
 			ShadowTempleEvent: Странное видение явилось из-за ваших страхов...
 			ShadowTempleEvent2: Паладин появляется, чтобы сразить вас!
-			WingTrio: Крылатое трио снова объединились, чтобы сразиться с вами!
+			WingTrio: Рождённые Рассветом возродились, и они помнят вас!
 			SandstormElementalEvent: Призван могущественный элементаль!
 			Dutchman: Летучий голландец вторгается в тропики!
 			AttraidiesIllusionRemixEvent: Вам противостоит могущественный маг из армии Аттрайдиса
@@ -725,23 +758,23 @@ Mods: {
 			RedKnight1: Красный Рыцарь вторгся в ваш мир!
 			RedKnight2: Красный Рыцарь вторгся в ваш мир!
 			JungleWyvern: Вы потревожили Древнюю Виверну Забытого Города!
-			SeathTheScaleless: Нагой сит восстаёт!
+			// SeathTheScaleless: Varaq: You carry more souls than anyone I have met, Red. I will have them, and yours.
 			WyvernMage: Ты меня впечатлил, Рэд! Но на этом твое путешествие заканчивается...
 			SlograAndGaibon: Слогра и Гайбон восстали из глубин!
 			Serris: Тройняшки Серриса в ярости!
-			Marilith: TheMachine:
+			// Marilith: Layla: I have watched every universe end, Red. The next one will not.
 			// TheMachine: default
 			Kraken: Кракен восстаёт!
 			GwynTombVisions: AbyssPortal:
 			// AbyssPortal: default
-			Gwyn: Гвин пробудился, чтобы закончить ваше путешествие...
+			Gwyn: Захир пробудился, чтобы закончить ваше путешествие...
 			GrandOccultist: Колдун Бездны Олачиля сейчас выпотрошит тебя...
 			Witchking: Король-Чародей ждал тебя...
-			Blight: Мор вырывается из океана на поверхность!
+			// Blight: The Godswarm surfaces from the ocean!
 			Chaos: Хаос вторгся в ваше измерение!
 			WyvernMageShadow: Маг виверн был освобождён из своей клетки!
 			DarkCloud: Твоё теневое "я" проявилось из твоих самых темных страхов...
-			Artorias: Арториас, Странник Бездны, прибыл, чтобы вырвать тебя из этого мира...
+			// Khalid: Khalid: I sealed myself in the Abyss to stop the gods from taking souls. Now I find you, carrying more than any of them.
 			BlackKnight: Из тени появляется Чёрный Рыцарь...
 			SorrowAttraidies: '''[c/D3D3D3:Аттрайдис:] "Посмотрим, сможешь ли ты с этим справиться."'''
 			TwinEaters: Близнецы-пожиратели всплывают из глубин!
@@ -759,7 +792,7 @@ Mods: {
 			// EnragedQB: An angry Queen Bee appears!
 			HellkiteDragon: На деревню совершено нападение! Адский дракон прибыл чтобы покормиться...
 			RemixHellkiteDragon: Адский дракон прибыл чтобы покормиться...
-			PrimeGwyn: Изначальный Гвин, Первый Повелитель, нисходит навстречу первому рассвету!
+			PrimeGwyn: Изначальный Захир, Первый Повелитель, нисходит навстречу первому рассвету!
 			ThunderBird: Великая Громовая Птица пробуждается!
 			QueenJellyfish: Королева Медуз заметила вас в озере...
 			Viscount: Виконт жаждет крови!
@@ -787,7 +820,7 @@ Mods: {
 				// MapStyle: Minimap Style
 				// WolfRing: Wolf Ring
 				// DragoonBoots: Dragoon Boots
-				// WingsOfSeath: Wings of Seath Speed
+				// WingsOfSeath: Wings of Varaq Speed
 				// ReflectionShift: Reflection Shift
 			}
 
@@ -796,6 +829,16 @@ Mods: {
 				// ChangeTab: Change Tab
 				// SearchStorage: Search Storage
 				// PickMarker: Pick Marker
+			}
+
+			UndyingSunChoice: {
+				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a world without death.
+				Question: You can finish his work, or you can end it.
+				Finish: Finish the Undying Sun
+				LetGo: Let it go out
+				NotYet: Not yet
+				FinishWarning: This world and everyone in it will be gone for good, and so will every Dark Soul you are carrying. This can't be undone.
+				LetGoWarning: The Undying Sun will be gone for good, and so will every Dark Soul you are carrying. This can't be undone.
 			}
 
 			ControllerOffer: {
@@ -1075,11 +1118,11 @@ Mods: {
 			KrakenDesc: Ищите врата яхщеров в Великой пропасти.
 			NahdirDesc: Ищите древний храм к западу от Пепельной пещеры.
 			WitchkingDesc: Ищите древний корабль, спрятанный в храме огня
-			ArtoriasDesc: Бездна пронизывает туннели к востоку от Забытого города.
+			KhalidDesc: Бездна пронизывает Затерянные руины Халида глубоко под Забытым городом.
 			SeathTheScalelessDesc: Ищите врата яхщеров под Восточным океаном.
 			AbysmalOolacileSorcererDesc: Ищите врата яхщеров под храмом яхщеров.
 			FireFiendMarilithDesc: Ищите врата яхщеров в Западной пустыне.
-			BlightName: Мор
+			// BlightName: The Godswarm
 			BlightDesc: Трещина в Замёрзшем океане бурлит энергией бездны.
 			WyvernMageShadowDesc: Ищите стеклянную тюрьму, расположенную высоко над крепостью на горе.
 			ChaosDesc: Ищите ворота Лунного храма, к востоку от Великой пирамиды.
@@ -1087,7 +1130,7 @@ Mods: {
 			DarkCloudDesc: Древняя пирамида снова погружается во тьму.
 			// MarikName: Marik of the Smoldering Bog
 			// MarikDesc: A fading champion awaits. In sandbox worlds, use the Soul of Marik spawner.
-			GwynName: Гвин, Повелитель Пепла
+			GwynName: Захир, Повелитель Первого Рассвета
 			GwynDesc: Ищите его гробницу под Западным океаном.
 		}
 
@@ -1540,7 +1583,7 @@ Mods: {
 			}
 
 			MarilithSpiritTwinBanner: {
-				DisplayName: Знамя духовного близнеца Марилит
+				DisplayName: "{$NPCs.MarilithSpiritTwin.DisplayName}{$CommonItemTooltip.Banner}"
 				Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.MarilithSpiritTwin.DisplayName}"
 			}
 
@@ -1724,8 +1767,8 @@ Mods: {
 				Tooltip:
 					'''
 					Чтобы закрыть печать Бездны, вам необходимо победить 6 повелителей Бездны:
-					Арториас, Мор, Маг теневой виверны, нагой Сит и Хаос.
-					Имея душу лорда от каждого из этих существ, вы сможете призвать последнего лорда: Гвина, Повелителя Пепла.
+					Кракен, Нахдир, Лейла, Godswarm, Тень мага виверн и Варак.
+					Имея душу лорда от каждого из этих существ, вы сможете призвать последнего лорда: Захира, Повелителя Первого Рассвета.
 					Чтобы создать призывной предмет для каждого лорда, вам нужно будет вернуться в восемь знакомых мест
 					и собрать уникальный предмет, выпавший из врага, которого вы там встретите: Западный океан, Подземелье,
 					Порча, Джунгли, Подземелье, Преисподняя и Восточный океан.
@@ -1878,8 +1921,8 @@ Mods: {
 					'''
 			}
 
-			CovenantOfArtoriasItem: {
-				// DisplayName: Covenant of Artorias
+			CovenantOfKhalidItem: {
+				// DisplayName: Covenant of Khalid
 				// Tooltip: '''[c/ffbf00:Grants protection from the harmful effects of The Abyss when equipped.]					'''
 			}
 
@@ -1993,7 +2036,7 @@ Mods: {
 				// DisplayName: Wolf Ring
 				/* Tooltip:
 					'''
-					One of the special rings granted to the four knights of Gwyn.
+					One of the special rings granted to the four knights of Zahir.
 					Press Wolf Ring to massively increase life regen and damage taken temporarily
 					Removes the life regen if hit during the effect and puts it on a long cooldown
 					Immunity to Blackout, Obstructed, Freezing and Acid Venom
@@ -2246,11 +2289,11 @@ Mods: {
 					'''
 			}
 
-			RingofArtorias: {
-				DisplayName: Кольцо Арториаса
+			RingofKhalid: {
+				DisplayName: Кольцо Халида
 				Tooltip:
 					'''
-					Великое Кольцо Арториаса.
+					Великое Кольцо Халида.
 					Когда-то он обладал силой, слишком большой, чтобы этот мир мог ее вынести.
 					{$CommonItemTooltip.PercentIncreasedDamage} и {$CommonItemTooltip.ArmorPen@1}
 					[c/ffbf00:Увеличивает положительные характеристики, полученные после проклятия на {2}%]
@@ -2279,10 +2322,10 @@ Mods: {
 			}
 
 			WingsOfSeath: {
-				DisplayName: Крылья Сита
+				DisplayName: Крылья Варака
 				Tooltip:
 					'''
-					Крылья Нагого Сита
+					Крылья Варака
 					Обеспечивают превосходный контроль над передвижением в воздухе, включая ходьбу по воздуху
 					Хождение по воздуху следует за парящими элементами управления
 					{$Items.WingsOfSeath.Keybind1}{$Keybinds.Wings of Seath speed toggle.DisplayName}{$Items.WingsOfSeath.Keybind2}
@@ -2711,11 +2754,11 @@ Mods: {
 					'''
 			}
 
-			ArtoriasHelmet: {
-				DisplayName: Шлем Арториаса
+			KhalidHelmet: {
+				DisplayName: Шлем Халида
 				Tooltip:
 					'''
-					Зачарованный шлем Арториаса.
+					Зачарованный шлем Халида.
 					{$CommonItemTooltip.PercentIncreasedMeleeCritChance}
 					'''
 				TooltipSetBonus:
@@ -2727,20 +2770,20 @@ Mods: {
 					'''
 			}
 
-			ArtoriasArmor: {
-				DisplayName: Доспехи Арториаса
+			KhalidArmor: {
+				DisplayName: Доспехи Халида
 				Tooltip:
 					'''
-					Зачарованные доспехи Арториаса из Бездны.
+					Зачарованные доспехи Халида.
 					{$CommonItemTooltip.PercentIncreasedMeleeDamage}
 					'''
 			}
 
-			ArtoriasGreaves: {
-				DisplayName: Поножи Арториаса
+			KhalidGreaves: {
+				DisplayName: Поножи Халида
 				Tooltip:
 					'''
-					Зачарованные доспехи Арториаса.
+					Зачарованные доспехи Халида.
 					{$CommonItemTooltip.PercentIncreasedMeleeSpeed}
 					{$CommonItemTooltip.PercentIncreasedMovementSpeed@1}
 					'''
@@ -3346,8 +3389,8 @@ Mods: {
 					''' */
 			}
 
-			ArtoriasOfTheAbyssArmor: {
-				// DisplayName: Abysswalker Armor
+			KhalidOfTheAbyssArmor: {
+				// DisplayName: Nightbearer Armor
 				/* Tooltip:
 					'''
 					Increases melee critical strike chance chance by {0}%
@@ -3357,8 +3400,8 @@ Mods: {
 					''' */
 			}
 
-			ArtoriasOfTheAbyssGreaves: {
-				// DisplayName: Abysswalker Greaves
+			KhalidOfTheAbyssGreaves: {
+				// DisplayName: Nightbearer Greaves
 				/* Tooltip:
 					'''
 					Increases movement speed by {0}%
@@ -3368,8 +3411,8 @@ Mods: {
 					''' */
 			}
 
-			ArtoriasOfTheAbyssHelm: {
-				// DisplayName: Abysswalker Helm
+			KhalidOfTheAbyssHelm: {
+				// DisplayName: Nightbearer Helm
 				/* Tooltip:
 					'''
 					Increases melee damage by {0}%
@@ -3749,8 +3792,8 @@ Mods: {
 					'''
 			}
 
-			SmoughArmor: {
-				DisplayName: Доспехи Смоуга
+			GravebearerArmor: {
+				// DisplayName: Gravebearer Plate
 				Tooltip:
 					'''
 					Увеличивает максимальное здоровье на {2}
@@ -3760,11 +3803,12 @@ Mods: {
 					Урон от критических ударов снижен на {1}%
 					Также увеличивает затраты маны на {0}%
 					Каждый {4}-й удар по одному врагу становится сокрушительным и наносит на {5}% больше урона по стойкости
+					Built for a weight no one should carry alone.
 					'''
 			}
 
-			SmoughGreaves: {
-				DisplayName: Поножи Смоуга
+			GravebearerGreaves: {
+				// DisplayName: Gravebearer Greaves
 				Tooltip:
 					'''
 					{$CommonItemTooltip.NoKnockback}
@@ -3772,8 +3816,8 @@ Mods: {
 					'''
 			}
 
-			SmoughHelmet: {
-				DisplayName: Шлем Смоуга
+			GravebearerHelmet: {
+				// DisplayName: Gravebearer Helm
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedDamage}
@@ -4060,14 +4104,14 @@ Mods: {
 			}
 
 			BequeathedSoul: {
-				DisplayName: Завещанный осколок души лорда
-				Tooltip:
+				// DisplayName: Sunlit Crystal Shard
+				/* Tooltip:
 					'''
-					Душа альбиноса — Нагого Сита.
-					Фрагмент Души Лорда, обнаруженный на заре Эпохи Огня.
-					Сит объединился с Лордом Гвином и выступил против драконов, за что был
-					награждён герцогством, принят королевской властью и получил фрагмент великой души.
-					'''
+					A piece of the great crystal that Varaq, the Sleepless Scholar, used to study the sun.
+					Light carries the pattern of whatever made it. Zahir's light passed through this crystal
+					for ages, and it slowly grew to match his soul.
+					Every shard still holds that pattern.
+					''' */
 			}
 
 			BloodredMossClump: {
@@ -4097,8 +4141,8 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			ArtoriasBag: {
-				DisplayName: Мешок с сокровищами (Арториас)
+			KhalidBag: {
+				DisplayName: Мешок с сокровищами (Халид)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4113,7 +4157,7 @@ Mods: {
 			}
 
 			BlightBag: {
-				DisplayName: Мешок с сокровищами (Мор)
+				// DisplayName: Treasure Bag (The Godswarm)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4138,12 +4182,12 @@ Mods: {
 			}
 
 			GwynBag: {
-				DisplayName: Мешок с сокровищами (Гвин, Повелитель Пепла)
+				DisplayName: Мешок с сокровищами (Захир, Повелитель Первого Рассвета)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			OrnsmoughBag: {
-				DisplayName: Мешок с сокровищами (Орнштейн и Смоуг)
+			PallbearersBag: {
+				// DisplayName: Treasure Bag (The Pallbearers)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4188,7 +4232,7 @@ Mods: {
 			}
 
 			MarilithBag: {
-				DisplayName: Мешок с сокровищами (Исчадие огня — Марилит)
+				// DisplayName: Treasure Bag (Layla)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4208,7 +4252,7 @@ Mods: {
 			}
 
 			SeathBag: {
-				DisplayName: Мешок с сокровищами (Нагой Сит)
+				// DisplayName: Treasure Bag (Varaq, the Sleepless Scholar)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4279,12 +4323,12 @@ Mods: {
 			}
 
 			BlightStone: {
-				DisplayName: Камень Мора
+				// DisplayName: Godswarm Stone
 				Tooltip:
 					'''
-					Призывает Мора, одного из шести стражей Бездны.
+					Призывает Godswarm, одного из шести стражей Бездны.
 					Эту битву вам предстоит вести на поверхности.
-					С Мором нельзя сражаться, экипировав кольцо Ковенанта Арториаса.
+					С Godswarm нельзя сражаться, экипировав кольцо Ковенанта Халида.
 					'''
 				Angery: '''"Ты будешь уничтожен"'''
 			}
@@ -4369,10 +4413,10 @@ Mods: {
 				Tooltip:
 					'''
 					Угасающий кристалл огня. 
-					Призывает Марилит.
+					Summons Layla, Mother of the Undying Sun.
 					Не расходуется
 					'''
-				Summon: Исчадие огня — Марилит вырывается из столба тёмного пламени
+				// Summon: Layla: I have watched every universe end, Red. The next one will not.
 			}
 
 			DyingWaterCrystal: {
@@ -4535,29 +4579,29 @@ Mods: {
 				DisplayName: Уголь Первого Рассвета
 				Tooltip:
 					'''
-					Камень старше самого Пламени, ещё тёплый от утра, которого не видело ни одно живое существо.
-					Используйте, чтобы вернуть миру изначальный облик и вновь призвать первый рассвет.
+					The heart of the Undying Sun, still burning.
+					Use it to choose what becomes of it.
 					'''
 				Warning: Это нельзя отменить.
 				AlreadyReturned: Эпоха первого рассвета уже вернулась.
 				AgeBegins: Мир возвращается в изначальную эпоху.
-				Summon: Изначальный Гвин восстаёт навстречу первому рассвету!
-				TooFar: Уголь призовёт своего повелителя только там, где вы сражались с Гвином.
-				Confirm: Уголь разгорается в вашей руке. Используйте его снова, чтобы отпустить.
+				Summon: Изначальный Захир восстаёт навстречу первому рассвету!
+				TooFar: Уголь призовёт своего повелителя только там, где вы сражались с Захиром.
+				GoneOut: The Undying Sun has gone out.
 				Return: Уголь возвращает вас к первому рассвету.
 				NoReturnPoint: Здесь Уголь не находит рассвета, к которому мог бы вас вернуть.
 			}
 
 			LostScrollOfGwyn: {
-				DisplayName: Потерянный свиток Гвина
+				DisplayName: Потерянный свиток Захира
 				Tooltip:
 					'''
-					Используется для вызова Гвина, повелителя Пепла. 
-					Победить Гвина может оказаться невозможным, если вы не победите 7 стражей Бездны:
-					Арториаса, Сита, Нахдира, Кракена, Марилит, Мора и Тень Мага виверн.
+					Используется для вызова Захира, Повелителя Первого Рассвета. 
+					Победить Захира может оказаться невозможным, если вы не победите 6 стражей Бездны:
+					Варака, Нахдира, Кракена, Лейлу, Godswarm и Тень Мага виверн.
 					Только истинный воин эпохи выживет в этой битве. 
 					'''
-				Summon: "Победи меня, и ты унаследуешь огонь этого мира... "
+				Summon: "I gave life to this world, Red. With the souls you carry, I will give life to the next."
 			}
 
 			MindCube: {
@@ -4604,16 +4648,14 @@ Mods: {
 			}
 
 			StoneOfSeath: {
-				DisplayName: Камень Сита
-				Tooltip:
+				DisplayName: Камень Варака
+				/* Tooltip:
 					'''
-					Призывает Нагого сита, великого дракона, которому лорд Гвин даровал титул герцога за 
-					помощь в победе над драконами Вечности и даровал частицу Души Лорда. Сит 
-					сошел с ума во время своих исследований Чешуи Бессмертия, которую он так и не смог 
-					получить. По иронии судьбы, теперь он сам стал бессмертным, настоящей Нежитью благодаря своим исследованиям 
-					Изначального кристалла, который он украл у драконов, когда дезертировал.
-					'''
-				Summon: "Твоя смерть только подпитает мое бессмертие, Рэд... "
+					Summons Varaq, the Sleepless Scholar, god of crystal.
+					When a person dies, everything they knew is lost. Varaq could not accept this,
+					so he stored the souls of the dead in the Reliquary Crystals.
+					''' */
+				// Summon: Varaq: You carry more souls than anyone I have met, Red. I will have them, and yours.
 			}
 
 			MasterRing: {
@@ -4729,7 +4771,7 @@ Mods: {
 				//   24  [HM]  The Machine (PrimeV2)  (Bosses/PrimeV2/TheMachine)          — modded
 				//   25  [HM]  Cataluminance / Triad  (Bosses/Triad/Cataluminance)         — modded
 				//   26  [HM]  Plantera               (VanillaChanges.cs)                  — vanilla
-				//   27  [HM]  Ornstein & Smough      (Bosses/Ornsmough; GolemHeadFree in VanillaChanges.cs)
+				//   27  [HM]  Alaudeen & Tariq      (Bosses/Pallbearers; GolemHeadFree in VanillaChanges.cs)
 				//   28  [HM]  Empress of Light       (VanillaChanges.cs, HallowBoss)      — vanilla
 				//   29  [HM]  Attraidies hidden phases (not shown as their own Tome entry)
 				//   30  [HM]  Attraidies (Real)      (Bosses/Okiku/FinalForm/Attraidies)  — modded
@@ -4738,10 +4780,10 @@ Mods: {
 				//   33  [SHM] Moon Lord              (VanillaChanges.cs, MoonLordFreeEye) — vanilla
 				//   34  [SHM] Kraken     (Bosses/SuperHardMode/Kraken/Kraken)   — modded
 				//   35  [SHM] Nahdir       (Bosses/SuperHardMode/Nahdir/Nahdir)     — modded
-				//   36  [SHM] Fire Fiend Marilith    (Bosses/SuperHardMode/Fiends/FireFiendMarilith)  — modded
-				//   37  [SHM] Blight                 (Bosses/SuperHardMode/Blight)        — modded
+				//   36  [SHM] Layla (Marilith)    (Bosses/SuperHardMode/Fiends/FireFiendMarilith)  — modded
+				//   37  [SHM] Godswarm (Blight)      (Bosses/SuperHardMode/Blight)        — modded
 				//   38  [SHM] Abysmal Oolacile Sorc. (Bosses/SuperHardMode/AbysmalOolacileSorcerer)   — modded
-				//   39  [SHM] Artorias               (Bosses/SuperHardMode/Artorias)      — modded
+				//   39  [SHM] Khalid               (Bosses/SuperHardMode/Khalid)      — modded
 				//   40  [SHM] Seath the Scaleless    (Bosses/SuperHardMode/Seath/SeathTheScalelessHead) — modded
 				//   41  [SHM] Wyvern Mage Shadow     (Bosses/SuperHardMode/GhostWyvernMage/WyvernMageShadow) — modded
 				//   42  [SHM] Chaos                  (Bosses/SuperHardMode/Chaos)         — modded (currently has no rarity set; defaults to 0 — fix in its SetDefaults)
@@ -4794,7 +4836,7 @@ Mods: {
 				36: "{$BossChecklist.FireFiendMarilithDesc}"
 				37: "{$BossChecklist.BlightDesc}"
 				38: "{$BossChecklist.AbysmalOolacileSorcererDesc}"
-				39: "{$BossChecklist.ArtoriasDesc}"
+				39: "{$BossChecklist.KhalidDesc}"
 				40: "{$BossChecklist.SeathTheScalelessDesc}"
 				41: "{$BossChecklist.WyvernMageShadowDesc}"
 				42: "{$BossChecklist.ChaosDesc}"
@@ -5284,13 +5326,13 @@ Mods: {
 				Tooltip: Этот предмет из будущего, и его текст скрыт. Вам нужно будет продвинуться дальше в своем приключении, чтобы найти его...
 				Obscured:
 					'''
-					[c/ffbf00:Поздравляем! Вы открыли истинную концовку игры!]
-					После победы над Гвином, портал, который Аттрайдис открыл в момент своей смерти, закрылся.
-					Наконец-то вы можете почувствовать, как энергии порчи теряют свою власть над миром,
-					как тьма отступает обратно в землю, вновь обретая гармонию со светом.
-					Ты думаешь об Аше, которая ждет тебя, и радуешься мысли о своем возвращении домой.
-					Задумайтесь на минутку обо всём, через что вам пришлось пройти... Вы навсегда останетесь 
-					героем своего времени. Спустя столетия старейшины будут рассказывать вашу историю. Историю Красного Облака.
+					[c/ffbf00:Congratulations! You have defeated Zahir!]
+					Zahir is dead. The darkness recedes back into the Abyss, and the portal that Attraidies opened
+					at the moment of his death closes behind it.
+					The sun rises for the first time since Attraidies fell, and you can feel the corruption losing its hold on the world.
+					You think of Asha and Bodhi, waiting for you in the village, and rejoice at the thought of going home.
+					You take a moment to think about all that you have been through...
+					Centuries from now, elders will still be telling your story. The story of Red Cloud.
 					'''
 			}
 
@@ -6284,19 +6326,39 @@ Mods: {
 					'''
 			}
 
-			SoulOfArtorias: {
-				DisplayName: Душа Арториаса
-				Tooltip: Сущность Арториаса из Бездны.
+			SoulOfKhalid: {
+				DisplayName: Душа Халида
+				/* Tooltip:
+					'''
+					I sealed the door behind me. There was no other way to close it.
+					Nothing dies here. The void has taken my arm, and it is still spreading.
+					Brothers, if the door ever opens, do not welcome me home. Bring the spear.
+					''' */
 			}
 
-			SoulOfOrnstein: {
-				DisplayName: Душа Орнштейна
-				Tooltip: Сущность Драконоборца Орнштейна.
+			SoulOfAlaudeen: {
+				DisplayName: Душа Алаудина
+				/* Tooltip:
+					'''
+					[c/ffbf00:The Pallbearers' Oath]
+					All that lives has a spirit, and every spirit must one day be let go.
+					We sat with the river when it ran dry. We buried the mountain when it forgot its name.
+					Then the Abyss came. It did not kill the gods. It would not let them die.
+					So we swore: no god shall be denied its grave, and that door shall never open again.
+					It takes six to carry a god. Two of us still do.
+					''' */
 			}
 
-			SoulOfSmough: {
-				DisplayName: Душа Смоуга
-				Tooltip: Сущность палача Смоуга.
+			SoulOfTariq: {
+				DisplayName: Душа Тарика
+				/* Tooltip:
+					'''
+					[c/ffbf00:The Third Bearer]
+					There were three of us at the end. Khalid was the best of us.
+					When the door would not hold, he went through, to close it from the other side.
+					It closed. We all knew it could not be opened for him.
+					I dug his grave myself. I have never had the heart to fill it.
+					''' */
 			}
 
 			SoulOfCinder: {
@@ -6314,7 +6376,7 @@ Mods: {
 			}
 
 			SoulOfBlight: {
-				DisplayName: Душа Мора
+				// DisplayName: Soul of the Godswarm
 				Tooltip: Душа разрушения.
 			}
 
@@ -6324,8 +6386,8 @@ Mods: {
 			}
 
 			MarilithSoul: {
-				// DisplayName: Marilith Soul
-				// Tooltip: "'The essence of Fire Fiend Marilith'"
+				// DisplayName: Soul of Layla
+				// Tooltip: "'The soul of the void. She saw countless universes burn out, and wanted to make one that would last.'"
 			}
 
 			SoulOfLife: {
@@ -6931,12 +6993,12 @@ Mods: {
 			}
 
 			LordGwynHelm: {
-				// DisplayName: Crown of the Lord of Cinder
-				// Tooltip: Worn by he who linked the First Flame
+				// DisplayName: Crown of the First Dawn
+				// Tooltip: Worn by Zahir when he made the first living things.
 				/* SetBonus:
 					'''
-					Lord of Cinder: melee hits kindle Cinder; at {0} stacks restore {1} mana.
-					Above 50% mana, gain flame power and empower the Sword of Lord Gwyn.
+					Lord of the First Dawn: melee hits kindle Cinder; at {0} stacks restore {1} mana.
+					Above 50% mana, gain flame power and empower the Sword of Lord Zahir.
 					Dodge through attacks to arm a sunlight strike.
 					Burning kills restore mana and stamina.
 					Above 50% mana, lethal damage triggers Last Cinder.
@@ -6944,13 +7006,13 @@ Mods: {
 			}
 
 			LordGwynArmor: {
-				// DisplayName: Cuirass of the Lord of Cinder
-				// Tooltip: Worn by he who linked the First Flame
+				// DisplayName: Cuirass of the First Dawn
+				// Tooltip: Worn by Zahir when he made the first living things.
 			}
 
 			LordGwynLeggings: {
-				// DisplayName: Greaves of the Lord of Cinder
-				// Tooltip: Worn by he who linked the First Flame
+				// DisplayName: Greaves of the First Dawn
+				// Tooltip: Worn by Zahir when he made the first living things.
 			}
 
 			EnemySwordOfGwyn: {
@@ -8477,7 +8539,7 @@ Mods: {
 					Текущее [c/708090:время восстановления выпада]: {0} секунд
 					[c/708090:Выпады] и [c/708090:торнадо] наносят двойной урон
 					'''
-				SmoughBalance: Шанс критического удара, получаемый от брони Смоуга, не удваивается
+				GravebearerBalance: Шанс критического удара, получаемый от брони Gravebearer, не удваивается
 			}
 
 			PlasmaWhirlwind: {
@@ -9033,7 +9095,11 @@ Mods: {
 
 			DarkMagicRing: {
 				DisplayName: Кольцо тёмной магии
-				Tooltip: Тёмная реликвия, которая может призвать забытого искателя.
+				/* Tooltip:
+					'''
+					A dark magic ring that Miakoda tells you will summon Khalid, the Nightbearer.
+					The third Pallbearer, Khalid was a holy warrior with an unbendable will of steel. He sealed the Abyss from the inside, and gave up the world to do it.
+					''' */
 			}
 
 			TheMachineTrophy: {
@@ -9393,8 +9459,8 @@ Mods: {
 			}
 
 			FieryScale: {
-				DisplayName: Огненная чешуя
-				Tooltip: ""
+				// DisplayName: Fragment of the Undying Sun
+				// Tooltip: "'It burns without anything to feed it.'"
 			}
 
 			LightningBolt: {
@@ -10003,8 +10069,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			OrnsteinHead: {
-				DisplayName: Львиный шлем Орнштейна
+			LastRiteHead: {
+				// DisplayName: Last Rite Lion Helm
 				Tooltip:
 					'''
 					Увеличивает шанс критического удара в ближнем бою и магией на {0}%
@@ -10012,8 +10078,8 @@ Mods: {
 					'''
 			}
 
-			OrnsteinBody: {
-				DisplayName: Доспехи Орнштейна
+			LastRiteBody: {
+				// DisplayName: Last Rite Mantle
 				Tooltip:
 					'''
 					Увеличивает урон в ближнем бою и магией на {0}%
@@ -10025,11 +10091,12 @@ Mods: {
 					Попадания магией дают заряженный клинок на {7} сек.: следующий удар в ближнем бою выпускает молнию с {8}% его урона
 					Получение урона сбрасывает статику и заряженный клинок
 					Перекат становится рывком. За {9} маны это рывок-молния, наносящий {10} урона и накапливающий статику
+					Worn at the bedside of dying gods.
 					'''
 			}
 
-			OrnsteinLegs: {
-				DisplayName: Поножи Орнштейна
+			LastRiteLegs: {
+				// DisplayName: Last Rite Greaves
 				Tooltip:
 					'''
 					Увеличивает скорость передвижения на {0}%
@@ -10214,8 +10281,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			EnemyArtoriasGreatsword: {
-				// DisplayName: Enemy Artorias Greatsword
+			EnemyVigil: {
+				// DisplayName: Enemy Khalid Greatsword
 				// Tooltip: ""
 			}
 
@@ -10224,8 +10291,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			ArtoriasGreatsword: {
-				// DisplayName: Artorias Greatsword
+			Vigil: {
+				// DisplayName: Vigil, Greatsword of Khalid
 				/* Tooltip:
 					'''
 					Tap: alternating overhead and rising cuts, opening opposite your last swing; each cut throws an abyss crescent for {0} mana
@@ -10233,6 +10300,7 @@ Mods: {
 					The combo ends in a slam for {3}x damage
 					Hold: forward-flip leap toward the cursor (up to {4} tiles) that slams for {6}x damage
 					and sends a wall of abyss smoke {5} tiles along the ground each way
+					Khalid fought the gods with this sword for thousands of years in the Abyss. The edge is worn almost smooth.
 					''' */
 			}
 
@@ -10242,10 +10310,10 @@ Mods: {
 			}
 
 			SwordOfLordGwyn: {
-				// DisplayName: Sword Of Lord Gwyn
+				// DisplayName: Sword Of Lord Zahir
 				/* Tooltip:
 					'''
-					Tap left click: a First Flame combo of alternating cuts whose final slam calls down lightning
+					Tap left click: a First Dawn combo of alternating cuts whose final slam calls down lightning
 					Hold left click: spend {0} mana on a Sunlight Spear
 					Tap right click: spend {1} mana on a rising flame dash
 					Hold right click: spend {2} mana on Cinder Nova
@@ -10254,7 +10322,7 @@ Mods: {
 				/* AdvancedTooltip:
 					'''
 					Aim at or above a point 3 tiles below your feet:
-					Tap left click: a First Flame combo of alternating cuts whose final slam calls down lightning
+					Tap left click: a First Dawn combo of alternating cuts whose final slam calls down lightning
 					Hold left click: spend {0} mana on a Sunlight Spear
 					Aim more than 3 tiles below your feet:
 					Tap left click: spend {1} mana on a rising flame dash
@@ -10307,14 +10375,18 @@ Mods: {
 				// DisplayName: Great Royal Halberd
 			}
 
-			OrnsteinSpearItem: {
-				// DisplayName: Ornstein's Spear
+			Valediction: {
+				// DisplayName: Valediction, Divine Spear of Alaudeen
 				// Tooltip: Hold right-click to charge Dragonslayer's Lunge and release to thrust toward the cursor. At full charge, the first enemy hit conducts a bolt down the thrust line.
 			}
 
-			SmoughGreatHammer: {
-				DisplayName: Большой молот Смоуга
-				Tooltip: Нажмите правую кнопку мыши, чтобы подпрыгнуть и ударить молотом о землю. В воздухе атака переходит в падение. От удара по земле расходятся волны.
+			Vesselbreaker: {
+				// DisplayName: Vesselbreaker, Burial Hammer of Tariq
+				Tooltip:
+					'''
+					Нажмите правую кнопку мыши, чтобы подпрыгнуть и ударить молотом о землю. В воздухе атака переходит в падение. От удара по земле расходятся волны.
+					What the spear sets free, the hammer lays to rest.
+					'''
 			}
 
 			EnemyBeastClaw: {
@@ -10609,7 +10681,7 @@ Mods: {
 
 			CowardsAffliction: {
 				DisplayName: Бедствие труса
-				Description: Не убегай от Повелителя Пепла.
+				Description: Не убегай от Повелителя Первого Рассвета.
 			}
 
 			Crippled: {
@@ -11453,22 +11525,22 @@ Mods: {
 				Description: Вы не сможете переместиться снова, пока она не закончится
 			}
 
-			ArtoriasAbysswalkerPoise: {
+			KhalidAbysswalkerPoise: {
 				// DisplayName: Abyssal Poise
 				// Description: Your next melee or magic hit releases an abyss counterattack
 			}
 
-			OrnsteinStatic: {
+			LastRiteStatic: {
 				DisplayName: Статика
 				Description: Зарядов: {0}. Следующее заклинание наносит на {1}% больше урона и выпускает молнии
 			}
 
-			OrnsteinChargedEdge: {
+			LastRiteChargedEdge: {
 				DisplayName: Заряженный клинок
 				Description: Следующий удар в ближнем бою выпускает молнию
 			}
 
-			ArtoriasAbysswalkerPoiseCooldown: {
+			KhalidAbysswalkerPoiseCooldown: {
 				// DisplayName: Abyssal Poise Cooldown
 				// Description: Dodge through danger again after this runs out
 			}
@@ -11916,7 +11988,7 @@ Mods: {
 		}
 
 		Projectiles: {
-			OrnsteinLightning.DisplayName: Молния Орнштейна
+			// LastRiteLightning.DisplayName: Last Rite Lightning
 			// DworcFlask.DisplayName: Dworc Flask
 			// DworcFireFlame.DisplayName: Lingering Fire
 			// DworcStormRing.DisplayName: Abyss Storm
@@ -12000,8 +12072,8 @@ Mods: {
 			EnchantedThrowingSpear.DisplayName: Заколдованное метательное копье
 			AntiGravityBlast.DisplayName: Антигравитационный взрыв
 			ArcherBolt.DisplayName: Болт лучника
-			ArtoriasDarkBead.DisplayName: Темная бусина Арториаса
-			ArtoriasGreatsword.DisplayName: Огромный меч Арториаса
+			KhalidDarkBead.DisplayName: Темная бусина Халида
+			KhalidGreatsword.DisplayName: Огромный меч Халида
 			BlackBreath.DisplayName: Черное дыхание
 			BlackKnightGhostSpear.DisplayName: Призрачное копье Черного рыцаря
 			BlackKnightSpear.DisplayName: Копье Черного рыцаря
@@ -12143,9 +12215,9 @@ Mods: {
 			FarronHailSpawner.DisplayName: Порождатель града Фаррона
 			GreatFarronDart.DisplayName: Великий дротик Фаррона
 			GreatFarronDartSpawner.DisplayName: Великий создатель дротиков Фаррона
-			SwordOfLordGwyn.DisplayName: Меч лорда Гвина
+			SwordOfLordGwyn.DisplayName: Меч лорда Захира
 			// SwordOfCinder.DisplayName: Severing Dusk
-			TackleProjectile.DisplayName: Гвин
+			TackleProjectile.DisplayName: Захир
 			Hellwing.DisplayName: Адское крыло
 			HerosArrow.DisplayName: Стрела героя
 			// HeroPotionBomb.DisplayName: Potion Bomb
@@ -12161,8 +12233,8 @@ Mods: {
 			MarilithCataclysm.DisplayName: Катастрофический детонатор
 			MarilithFireball.DisplayName: Пирокластический детонатор
 			MarilithFirestorm.DisplayName: Пирокластический детонатор
-			MarilithFirewall.DisplayName: Огненная стена Марилит
-			MarilithHoldBall.DisplayName: Марилит Держит мяч
+			// MarilithFirewall.DisplayName: Undying Firewall
+			// MarilithHoldBall.DisplayName: Undying Orb
 			MarilithLightning.DisplayName: Лазер
 			MediumWeaponSlash.DisplayName: Удар средним оружием
 			MediumWeaponSlashCrimson.DisplayName: Багровый удар средним оружием
@@ -12449,9 +12521,9 @@ Mods: {
 			FetidExhaust.DisplayName: Ядовитая струя
 			ForgottenPearlSpearProj.DisplayName: Забытое жемчужное копье
 			PilgrimSpontoonProj.DisplayName: Забытое древковое оружие
-			OrnsteinSpearProj.DisplayName: Копьё Орнштейна
-			OrnsteinSpearLunge.DisplayName: Выпад драконоборца
-			SmoughHammerSlam.DisplayName: Землетрясение палача
+			// ValedictionProj.DisplayName: Valediction
+			// ValedictionLunge.DisplayName: Severing Rite
+			// VesselbreakerSlam.DisplayName: Burial Rite
 			ForgottenRadiantLanceProj.DisplayName: Забытое Лучезарное копье
 			GaeBolgProj.DisplayName: Гаэ Болг
 			HiRyuuSpearProj.DisplayName: Привет, Рюу, Копье
@@ -12670,7 +12742,7 @@ Mods: {
 			AbyssBulletProjectile.DisplayName: Пуля-снаряд из бездны
 			RealityBomb.DisplayName: Бомба реальности
 			RealityFracture.DisplayName: Перелом реальности
-			BlightCataclysm.DisplayName: Губительный катаклизм
+			// BlightCataclysm.DisplayName: Godswarm Cataclysm
 			FreezeBolt3.DisplayName: Стопорный болт 3
 			StarstormProjectile.DisplayName: Снаряд "Звездного шторма"
 			DominatrixThorn.DisplayName: Госпожа Торн
@@ -12712,7 +12784,7 @@ Mods: {
 			NecromanticSerpentBody.DisplayName: Тело некромантской змеи
 			NecromanticSerpentHead.DisplayName: Голова некромантской змеи
 			NecromanticSerpentTail.DisplayName: Хвост некромантской змеи
-			GwynAura.DisplayName: Аура Гвина
+			GwynAura.DisplayName: Аура Захира
 			BlackArrow.DisplayName: Чёрная стрела
 			WingedSpearProj.DisplayName: Крылатое копьё
 			WingedSpearAirwave.DisplayName: Воздушная волна крылатого копья
@@ -12837,22 +12909,22 @@ Mods: {
 			// AbyssTeleportBlast.DisplayName: Abyss Teleport Blast
 			// AbyssTeleportMistLinger.DisplayName: Abyss Teleport Mist Linger
 			// AbyssSlash.DisplayName: Abyss Slash
-			// ArtoriasAbyssBlast.DisplayName: Artorias Abyss Blast
-			// ArtoriasAbyssBlaze.DisplayName: Artorias Abyss Blaze
-			// ArtoriasAbyssPillar.DisplayName: Artorias Abyss Pillar
-			// ArtoriasFlameOrb.DisplayName: Artorias Flame Orb
-			// ArtoriasImpalingSword.DisplayName: Artorias Impaling Sword
+			// KhalidAbyssBlast.DisplayName: Khalid Abyss Blast
+			// KhalidAbyssBlaze.DisplayName: Khalid Abyss Blaze
+			// KhalidAbyssPillar.DisplayName: Khalid Abyss Pillar
+			// KhalidFlameOrb.DisplayName: Khalid Flame Orb
+			// KhalidImpalingSword.DisplayName: Khalid Impaling Sword
 			// GhostBubbleBolt.DisplayName: Ghost Bubble Bolt
-			// ArtoriasAbyssShockwave.DisplayName: Artorias Abyss Shockwave
-			// ArtoriasAbyssSlash.DisplayName: Artorias Abyss Slash
+			// KhalidAbyssShockwave.DisplayName: Khalid Abyss Shockwave
+			// KhalidAbyssSlash.DisplayName: Khalid Abyss Slash
 			// GreatBlackKnightFlail.DisplayName: Great Black Knight Flail
 			// GreatBlackKnightFlailEmber.DisplayName: Great Black Knight Flail Ember
 			// GreatBlackKnightFlailEmberLingering.DisplayName: Great Black Knight Flail Ember Lingering
 			// GreatBlackKnightFlailPulse.DisplayName: Great Black Knight Flail Pulse
 			// GreatBlackKnightSkyfallBurst.DisplayName: Great Black Knight Skyfall Burst
-			// ArtoriasAbyssTendril.DisplayName: Artorias Abyss Tendril
+			// KhalidAbyssTendril.DisplayName: Khalid Abyss Tendril
 			// HomingAbyssOrb.DisplayName: Homing Abyss Orb
-			// ArtoriasChargeNova.DisplayName: Artorias Charge Nova
+			// KhalidChargeNova.DisplayName: Khalid Charge Nova
 			// AbyssShard.DisplayName: Abyss Shard
 			// EnemyGreatFireAxeFireball.DisplayName: Enemy Great Fire Axe Fireball
 			// ConsecratedLightning.DisplayName: Consecrated Lightning
@@ -12866,13 +12938,13 @@ Mods: {
 			// StickySpitCloud.DisplayName: Sticky Spit Cloud
 			// ToxicGasNovaFog.DisplayName: Toxic Gas Nova Fog
 			// ToxicGasNovaGlow.DisplayName: Toxic Gas Nova Glow
-			// SwordOfLordGwynSunlightSpear.DisplayName: Sword Of Lord Gwyn Sunlight Spear
-			// SwordOfLordGwynSlash.DisplayName: Sword Of Lord Gwyn Slash
-			// SwordOfLordGwynController.DisplayName: Sword Of Lord Gwyn Controller
-			// SwordOfLordGwynCinderTrail.DisplayName: Sword Of Lord Gwyn Cinder Trail
-			// SwordOfLordGwynCinderNova.DisplayName: Sword Of Lord Gwyn Cinder Nova
-			// LordGwynSunlightStrike.DisplayName: Lord Gwyn Sunlight Strike
-			// LordGwynShortFlame.DisplayName: Lord Gwyn Short Flame
+			// SwordOfLordGwynSunlightSpear.DisplayName: Sword Of Lord Zahir Sunlight Spear
+			// SwordOfLordGwynSlash.DisplayName: Sword Of Lord Zahir Slash
+			// SwordOfLordGwynController.DisplayName: Sword Of Lord Zahir Controller
+			// SwordOfLordGwynCinderTrail.DisplayName: Sword Of Lord Zahir Cinder Trail
+			// SwordOfLordGwynCinderNova.DisplayName: Sword Of Lord Zahir Cinder Nova
+			// LordGwynSunlightStrike.DisplayName: Lord Zahir Sunlight Strike
+			// LordGwynShortFlame.DisplayName: Lord Zahir Short Flame
 			// GravemawController.DisplayName: Gravemaw Controller
 			// GravemawMaw.DisplayName: Gravemaw Maw
 			// GravemawNova.DisplayName: Gravemaw Nova
@@ -12881,7 +12953,7 @@ Mods: {
 			// LesserVessel.DisplayName: Lesser Vessel
 			// LesserVesselSkull.DisplayName: Lesser Vessel Skull
 			// TeleportIllusionDissolve.DisplayName: Teleport Illusion Dissolve
-			// ArtoriasSurgeAura.DisplayName: Artorias Surge Aura
+			// KhalidSurgeAura.DisplayName: Khalid Surge Aura
 			// PuppetGroundDustWave.DisplayName: Puppet Ground Dust Wave
 			// PuppetSnareBolt.DisplayName: Puppet Snare Bolt
 			// PuppetSnareNet.DisplayName: Puppet Snare Net
@@ -12898,14 +12970,14 @@ Mods: {
 			// KhaiosSeraphEcho.DisplayName: Seraphic Echo
 			// KhaiosShieldLightBeam.DisplayName: Consecrated Light
 			// PuppetFirefallPillar.DisplayName: Puppet Firefall Pillar
-			// GwynDescentColumn.DisplayName: Gwyn Descent Column
+			// GwynDescentColumn.DisplayName: Zahir Descent Column
 			// HumanoidMeleeHitbox.DisplayName: Humanoid Melee Hitbox
-			// GwynCinderNovaTelegraph.DisplayName: Gwyn Cinder Nova Telegraph
-			// GwynGroundFireWave.DisplayName: Gwyn Ground Fire Wave
-			// ArtoriasBoundaryVFX.DisplayName: Artorias Boundary V F X
-			// ArtoriasLandingImpactVFX.DisplayName: Artorias Landing Impact V F X
+			// GwynCinderNovaTelegraph.DisplayName: Zahir Cinder Nova Telegraph
+			// GwynGroundFireWave.DisplayName: Zahir Ground Fire Wave
+			// KhalidBoundaryVFX.DisplayName: Khalid Boundary V F X
+			// KhalidLandingImpactVFX.DisplayName: Khalid Landing Impact V F X
 			// VesselSoulRuptureVFX.DisplayName: Vessel Soul Rupture V F X
-			// SwordOfLordGwynImpactLightning.DisplayName: Sword Of Lord Gwyn Impact Lightning
+			// SwordOfLordGwynImpactLightning.DisplayName: Sword Of Lord Zahir Impact Lightning
 			// BlackKnightGravefallTelegraph.DisplayName: Black Knight Gravefall Telegraph
 			// EnemyShaderBurst.DisplayName: Enemy Shader Burst
 			// CrimsonDominionController.DisplayName: Crimson Dominion Controller
@@ -12915,8 +12987,8 @@ Mods: {
 			// RedKnightLungeHitbox.DisplayName: Red Knight Lunge Hitbox
 			// RedKnightStandard.DisplayName: Red Knight Standard
 			// RedKnightVFXBurst.DisplayName: Red Knight V F X Burst
-			// ArtoriasSwordSlashTrail.DisplayName: Artorias Sword Slash Trail
-			// ArtoriasFanSourceVFX.DisplayName: Artorias Fan Source V F X
+			// KhalidSwordSlashTrail.DisplayName: Khalid Sword Slash Trail
+			// KhalidFanSourceVFX.DisplayName: Khalid Fan Source V F X
 			// CrimsonDominionExecutionLane.DisplayName: Crimson Dominion Execution Lane
 			// EvilEyeTeleportBlast.DisplayName: Evil Eye Teleport Blast
 			// ElandVenomSplash.DisplayName: Eland Venom Splash
@@ -12970,7 +13042,7 @@ Mods: {
 			// CinderDarkBeadPreview.DisplayName: Cinder Dark Bead Preview
 			// CinderBlueWisp.DisplayName: Cinder Blue Wisp
 			// CinderRemoteFlame.DisplayName: Cinder Remote Flame
-			// GwynEmbraceOrb.DisplayName: Gwyn Embrace Orb
+			// GwynEmbraceOrb.DisplayName: Zahir Embrace Orb
 			// CinderWispTelegraph.DisplayName: Cinder Wisp Telegraph
 			// InvisibleNothingProj.DisplayName: Invisible Nothing Proj
 			// OccultistAxeImpactField.DisplayName: Occultist Axe Impact Field
@@ -13040,7 +13112,7 @@ Mods: {
 			// ShadowSmokeCaltrop.DisplayName: Smoke Caltrop
 			// ShadowSmokeCloud.DisplayName: Smoke Cloud
 			// ShadowNinjaStarProj.DisplayName: Shadow Ninja Star Proj
-			// ArtoriasCurseCloud.DisplayName: Artorias Curse Cloud
+			// KhalidCurseCloud.DisplayName: Khalid Curse Cloud
 			// MiasmaBreathPuff.DisplayName: Miasma Breath Puff
 			// EaterToxicOoze.DisplayName: Eater Toxic Ooze
 			// MinotaurFloorFlame.DisplayName: Minotaur Floor Flame
@@ -13068,12 +13140,12 @@ Mods: {
 			// AbyssalNinjaStar.DisplayName: Abyssal Ninja Star
 			// DarkrootHalberdHeld.DisplayName: Darkroot Halberd Held
 			// GreatswordSwing.DisplayName: Greatsword Swing
-			// ArtoriasGreatswordLeap.DisplayName: Artorias Greatsword Leap
-			// ArtoriasGreatswordSlash.DisplayName: Artorias Greatsword Slash
-			// ArtoriasGreatswordSmokeWave.DisplayName: Artorias Greatsword Smoke Wave
-			// SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Gwyn Slam Lightning
+			// VigilLeap.DisplayName: Khalid Greatsword Leap
+			// VigilSlash.DisplayName: Khalid Greatsword Slash
+			// VigilSmokeWave.DisplayName: Khalid Greatsword Smoke Wave
+			// SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Zahir Slam Lightning
 			// DarkrootHalberdRoot.DisplayName: Darkroot Halberd Root
-			// ArtoriasBladeSlash.DisplayName: Artorias Blade Slash
+			// KhalidBladeSlash.DisplayName: Khalid Blade Slash
 			// DarkmoonDeathCloud.DisplayName: Darkmoon Death Cloud
 			// IceGigasHalberdHitbox.DisplayName: Ice Gigas Halberd Hitbox
 			// HellkiteDrakeAttack.DisplayName: Hellkite Drake Attack
@@ -13112,7 +13184,7 @@ Mods: {
 			// WarlockWallPrism.DisplayName: Warlock Wall Prism
 			// WarlockWardRing.DisplayName: Warlock Ward Ring
 			// ManHunterLobArrow.DisplayName: Man Hunter Lob Arrow
-			// GwynLordsVerdictBlade.DisplayName: Gwyn Lords Verdict Blade
+			// GwynLordsVerdictBlade.DisplayName: Zahir Lords Verdict Blade
 			// GrandOolacileAxeController.DisplayName: Grand Oolacile Axe Controller
 			// GrandOolacileDarkBolt.DisplayName: Grand Oolacile Dark Bolt
 			// GrandOolacileDestinedBurst.DisplayName: Grand Oolacile Destined Burst
@@ -13284,12 +13356,13 @@ Mods: {
 			}
 
 			FireFiendMarilith: {
-				DisplayName: Исчадие огня — Марилит
-				DespawnHandler: Исчадие огня — Марилит спускается в подземный мир...
+				// DisplayName: Layla, Mother of the Undying Sun
+				// DespawnHandler: Layla takes your soul into the Undying Sun...
 				Abyss: На арене царит бездна, без защиты вы не выживете...
+				// Defeated: Layla: Then this universe will end like all the others, and nothing will be left of it.
 			}
 
-			MarilithDeath.DisplayName: Исчадие огня — Марилит
+			// MarilithDeath.DisplayName: Layla, Mother of the Undying Sun
 			MarilithIntro.DisplayName: ?????
 			NahdirOld.DisplayName: Нахдир (старая версия)
 			// AncientCentipede.DisplayName: Ancient Centipede
@@ -13428,20 +13501,21 @@ Mods: {
 				Defeated: Тьма была рассеяна над миром...
 			}
 
-			Artorias: {
-				DisplayName: Арториас
-				DespawnHandler: Арториас, Странник Бездны одержал победу...
-				Open: Арториас открывает бездну!
+			Khalid: {
+				// DisplayName: Khalid, the Nightbearer
+				// DespawnHandler: Khalid lays you to rest...
+				// Open: Khalid calls upon the darkness of the Abyss!
 				Immune: Неуязвим!
+				// Defeated: The third Pallbearer may rest. His grave has waited long enough.
 			}
 
-			ArtoriasPhantom.DisplayName: Призрачный Арториас
+			KhalidPhantom.DisplayName: Призрачный Халид
 
 			Blight: {
-				DisplayName: Мор
+				// DisplayName: The Godswarm
 				DespawnHandler: Неизбежно
-				OutOfRange: Мор окутывает себя непроницаемым светом - ты слишком далеко!
-				CataclysmWarning: Нестабильность Мора начинает разрушать барьер между миром и Бездной
+				// OutOfRange: The Godswarm encloses itself in impenetrable light -- you're too far away!
+				// CataclysmWarning: The Godswarm's instability begins tearing the barrier between the world and the Abyss
 				Cataclysm: Барьер разрушен!! Остаётся только тьма...
 			}
 
@@ -13496,22 +13570,23 @@ Mods: {
 			}
 
 			PrimeGwyn: {
-				DisplayName: Изначальный Гвин, Первый Повелитель
-				SecondPhase: Первое Пламя отвечает своему повелителю!
+				DisplayName: Изначальный Захир, Первый Повелитель
+				DespawnHandler: Ты пал перед Повелителем Первого Рассвета...
+				SecondPhase: Первый Рассвет отвечает своему повелителю!
 				FirstDawn: Первый рассвет встаёт над безжизненным миром!
 			}
 
 			Gwyn: {
-				DisplayName: Гвин, повелитель Пепла
-				DespawnHandler: Ты пал перед Повелителем Пепла...
-				SwordShattered: Меч Гвина разбился вдребезги! Защита Гвина ослабла!
-				RainOfDeath: Смертельный дождь Гвина усилился!
-				Fury: Ярость Гвина возрастает!
-				Protected: Гвин защищён Душой пепла: Ты слишком далеко!
-				RainsDeath: Гвин проливает смертельный дождь!
-				TidalWave: Гвин вызывает смертельную волну!
-				Challenge: Посмотри мне в лицо!
-				GiveUp: Просто отпусти, Рэд. Покорись своей судьбе!
+				DisplayName: Захир, Повелитель Первого Рассвета
+				DespawnHandler: Zahir takes the souls you carried, and the Undying Sun grows brighter...
+				SwordShattered: Меч Захира разбился вдребезги! Защита Захира ослабла!
+				RainOfDeath: Смертельный дождь Захира усилился!
+				Fury: Ярость Захира возрастает!
+				Protected: Захир защищён Душой пепла: Ты слишком далеко!
+				RainsDeath: Захир проливает смертельный дождь!
+				TidalWave: Захир вызывает смертельную волну!
+				DawnbornSlain: Zahir: The Dawnborn were the first lives I made. You killed all three.
+				NothingWillDie: Zahir: Everything I made here dies. In the next world, nothing will.
 				Coward: Душа из пепла сжигает плоть труса: Ты слишком далеко!
 			}
 
@@ -13520,7 +13595,7 @@ Mods: {
 				BulletHell: приготовься умереть
 			}
 
-			SwordOfLordGwyn.DisplayName: Меч лорда Гвина
+			SwordOfLordGwyn.DisplayName: Меч лорда Захира
 			HellkiteDragonBody.DisplayName: Адский дракон
 			HellkiteDragonBody2.DisplayName: Адский дракон
 			HellkiteDragonBody3.DisplayName: Адский дракон
@@ -13543,25 +13618,25 @@ Mods: {
 				// DespawnHandler: The Great Serpent slithers away into the dark...
 			}
 
-			PrimordialCrystal.DisplayName: Изначальный кристалл
-			SeathTheScalelessBody.DisplayName: Нагой Сит
-			SeathTheScalelessBody2.DisplayName: Нагой Сит
-			SeathTheScalelessBody3.DisplayName: Нагой Сит
+			// PrimordialCrystal.DisplayName: Reliquary Crystal
+			// SeathTheScalelessBody.DisplayName: Varaq, the Sleepless Scholar
+			// SeathTheScalelessBody2.DisplayName: Varaq, the Sleepless Scholar
+			// SeathTheScalelessBody3.DisplayName: Varaq, the Sleepless Scholar
 
 			SeathTheScalelessHead: {
-				DisplayName: Нагой сит
-				DespawnHandler: Cит поглощает твою душу...
+				// DisplayName: Varaq, the Sleepless Scholar
+				// DespawnHandler: Varaq seals your soul in crystal...
 				Spawn:
 					'''
 					На деревню совершено нападение!
-					Нагой Сит пришёл, чтобы уничтожить всех...
+					Варак пришёл, чтобы уничтожить всех...
 					'''
-				Crystal: Сит взывает к Изначальному Кристаллу...
-				FinalCrystal: Сит призывает свои последние Изначальные кристаллы...
+				// Crystal: Varaq calls upon a Reliquary Crystal. Nothing can harm him while it stands...
+				// FinalCrystal: Varaq calls upon the last of the Reliquary Crystals...
 			}
 
-			SeathTheScalelessLegs.DisplayName: Нагой Сит
-			SeathTheScalelessTail.DisplayName: Нагой Сит
+			// SeathTheScalelessLegs.DisplayName: Varaq, the Sleepless Scholar
+			// SeathTheScalelessTail.DisplayName: Varaq, the Sleepless Scholar
 
 			Witchking: {
 				DisplayName: Король-чародей
@@ -13633,7 +13708,7 @@ Mods: {
 			StoryElijahActor.DisplayName: Элайджа
 			StoryMiakodaActor.DisplayName: Миакода
 			Faraam.DisplayName: Фараам
-			GwynBossVision.DisplayName: Видение босса Гвина
+			GwynBossVision.DisplayName: Видение босса Захира
 			LeonhardPhase1.DisplayName: ???
 			IchorGlob.DisplayName: Ихорный шарик
 			IchorMissile.DisplayName: Ихорная ракета
@@ -13728,8 +13803,8 @@ Mods: {
 				BestiaryDescription: Храмовые стражи в доспехах из вулканического стекла. Их терпеливые тетивы умолкают, лишь когда нарушитель оказывается в пределах досягаемости копья.
 			}
 
-			MarilithSeeker.DisplayName: Искатель Марилит
-			MarilithSpiritTwin.DisplayName: Духовный близнец Марилит
+			// MarilithSeeker.DisplayName: Void Seeker
+			// MarilithSpiritTwin.DisplayName: Void Twin
 			MutantToad.DisplayName: Жаба-мутант
 			Necromancer.DisplayName: Некромант
 			BoneChaplain.DisplayName: Падший некромант
@@ -13787,14 +13862,15 @@ Mods: {
 				DespawnHandler: Королевский рыцарь одерживает победу...
 			}
 
-			Ornstein: {
-				DisplayName: Драконоборец Орнштейн
-				DespawnHandler: Орнштейн возвращается на свой пост...
+			Alaudeen: {
+				// DisplayName: Alaudeen, the Divine Spear
+				// DespawnHandler: "Alaudeen: Rest."
 			}
 
-			Smough: {
-				DisplayName: Палач Смоуг
-				DespawnHandler: Смоуг утаскивает свой молот обратно во тьму...
+			Tariq: {
+				// DisplayName: Tariq, the Gravemaker
+				// DespawnHandler: "Tariq: We will carry you from here."
+				// Defeated: The last of the Pallbearers has fallen. There are none left to bury the gods.
 			}
 
 			ManOfWar.DisplayName: Человек войны
@@ -14109,8 +14185,8 @@ Mods: {
 					'''
 				WallofFleshBiomeHintPart1:
 					'''
-					Глубоко под Забытым городом находится земля, разрушенная пламенем бездны, преисподняя.
-					Говорят, что именно здесь вВедьма Изалита по ошибке создала зло, которое стремится поглотить всех.
+					Deep under the Forgotten City lies a land of fire, the Underworld.
+					The city's last people went down there willingly, but the spirits will not tell me why.
 					'''
 				WallofFleshBiomeHintPart2:
 					'''
@@ -14120,7 +14196,7 @@ Mods: {
 				WallofFleshJungleLeverHint: Должен быть другой путь в Забытый город, который открывает последние врата из преисподней.
 				WallofFleshHellLeversHint:
 					'''
-					Говорят, что преисподняя была заперта рыцарями Гвина после того, как они одолели Бездну.
+					The Pallbearers locked the Underworld after they buried the last people of the Forgotten City there. They did not want the grave disturbed.
 					Чтобы пройти через неё, ты должен найти ключи, разбросанные по всей преисподней. Они откроют путь ещё глубже.
 					'''
 				SolidWallsHiddenPathsHint:
@@ -14132,7 +14208,7 @@ Mods: {
 				ProjectileHiddenPathsHintPart1:
 					'''
 					Если ты увидишь ворота, которые не заперты на рычаги, переключатели или ключ, не волнуйся! Возможно, есть другой способ!
-					Самые древние из скрытых путей были построены жителями Изалита.
+					Самые древние из скрытых путей были построены жителями Забытого города.
 					Они жили под землёй и были известны своим причудливым мастерством в магии.
 					'''
 				ProjectileHiddenPathsHintPart2:
@@ -14154,54 +14230,62 @@ Mods: {
 					'''
 				HardmodeLorePart1:
 					'''
-					После того, как вы проломили стену, отделявшую мир смертных от потустороннего, 7 существ, обладающих огромной силой, пробудились ото сна.
-					Они связали себя со стихиями, питаясь от мира, чтобы стать еще сильнее.
+					That Wall was raised from a grave, {0}. It was made from the people who gave their lives to end the Cataclysm.
+					Its fall has woken beings of great power. Three of them are the Dawnborn, and I can feel them drawing strength from the world.
 					'''
 				HardmodeLorePart2:
 					'''
-					Их объединённая сила сдерживает первое пламя, и если они не уснут, то эта эпоха вскоре погрузится в вечную тьму.
-					Вы должны найти пробуждённых, победить их и собрать гербы стихий. Их останки содержат ключ к исцелению этой разрушенной реальности.
+					I fear there will be nothing left if they go on. Defeat them, and take their crests.
+					We need seven crests to stand against the Mindflayer King.
 					'''
 				3WingsLorePart1:
 					'''
-					Хочешь узнать больше о пробуждённых? Я начну с первого из них, с Трёх крыльев.
-					Ярость — это легендарный Феникс, воплощение гнева, страсти и огня. Он обладает легендарной силой возрождения. Даже будучи убитым, он немедленно начинает цикл жизни, перерождаясь в виде яйца.
-					Скорбь — это воплощение печали, отчаяния и воды. Об этом крыле известно немного, за исключением того, что оно украшено золотой заколкой, которую оно защищает ценой своей жизни.
+					The Dawnborn were the first living things in this world. All three hatched from one egg, on the first morning. No one has seen them since the Cataclysm.
+					The Rage is a phoenix of fire. When he is slain, he is reborn from an egg.
+					The Sorrow is an eagle of cold water. She wears a golden hairpin and guards it with her life. No one knows who it belonged to.
 					'''
 				3WingsLorePart2:
 					'''
-					Охотник — сильнейший из Трёх Крыльев, воплощение гордости и закона джунглей. Его презрение распространено по всему миру, не давая сбежать всем, кого он считает добычей.
-					Если кто-то из них получит достаточный урон, активируется их естественная защита, что разозлит их и увеличит урон от всех атак!
-					Будь осторожен, каждый из них — грозный противник.
+					The Hunter is a great vulture, and the strongest of the three. While she is near, nothing she hunts can fly for long.
+					If you hurt any of them too quickly, they will become enraged, and all their attacks will grow stronger. Be careful, {0}.
+					'''
+				DawnbornTruth:
+					'''
+					I was wrong about the Dawnborn, {0}. They fought the war machines during the Cataclysm, and they were gathering their strength to fight them again.
+					They attacked you because you broke the Wall and woke the machines. I told you they were draining the world, and you killed them because of it.
+					We will have to finish this war without them.
 					'''
 				3MachinesLorePart1:
 					'''
-					Хочешь узнать больше о пробуждённых? Сейчас я расскажу тебе о ещё трех пробуждённых, о трёх Бедствиях.
-					Созданные из осквернённых останков древнего потустороннего существа, Бедствия давным-давно вторглись в мир и почти уничтожили всё сущее.
-					Горе тому, кто жил в это апокалиптическое время.
+					Do you wish to know more about the three war machines? They brought about the Cataclysm, the war that nearly destroyed this world.
+					They were built by the Makers, who ruled a great city on the surface, during a war their people were losing. At first the Makers kept them under strict control, but with each defeat they granted the machines more freedom to act on their own.
+					By the time the Makers wished for peace, they no longer had any means of stopping them.
 					'''
 				3MachinesLorePart2:
 					'''
-					Уничтожитель — первый из трёх, пожиратель планет. Он проник сквозь плоть матери-природы, уничтожив всё кроме порчи, которую оставил после себя.
-					Таково происхождение подземных туннелей современного мира: шрамы, оставленные этим могущественным существом. Драконы заперли Разрушителя в Лабиринте Теней и использовали его в своих испытаниях грядущих лет.
-					Испытания огня, воды, полёта и огущества. Может быть, в этом и заключался секрет легендарного могущества драконов?
+					The people who survived the Makers fled underground and founded the Forgotten City. They became known as the Keepers.
+					The machines never stopped fighting in their name. The Keepers asked the Pallbearers to end their lives, so that the machines would have no one left to fight for.
+					On the day they were buried, all three machines stopped.
 					'''
 				3MachinesLorePart3:
 					'''
-					Механизм является вторым из трёх видов оружия массового уничтожения. На землю обрушились огонь и сера, уничтожая всех, кто осмеливался ступить на её поверхность.
-					Многие цивилизации пали от рук этого ужасающего существа, олицетворяющего великое зло. В отчаянный момент люди лунного племени воззвали, и луна ответила на их мольбы.
-					Машина была заманена в их храм поклонения и запечатана небесным дождём, который затопил храм и навсегда предотвратил бедствие.
+					The Destroyer is the first of the three. It dug beneath its enemies and brought their cities down from below. Many of the tunnels under this world were left by it.
+					When it went still, the Orid Tribe built the Shadow Labyrinth around it. They were the greatest builders left alive.
 					'''
 				3MachinesLorePart4:
 					'''
-					Триада — последние из трёх, глаза смерти. Они разыскивали и уничтожали героев древности, не оставляя надежд. Нигде не было безопасно, даже в подземелье.
-					Даже простой взгляд мог означать верную смерть. Триада были единственными из трёх бедствий, которые были умиротворены, а не побеждены.
-					Человечество построило для них святыню из стекла, чтобы они могли свободно наблюдать за происходящим со своего хрустального трона. Говорят, что они продолжают наблюдать за всеми нами и по сей день.
+					The Machine is the second of the three. It rained fire on the land, and killed anyone who set foot on the surface.
+					When it went still, the Moon Tribe dragged it into their own temple and called on the Moon. The rain that came flooded the temple, and they never lived there again.
+					'''
+				3MachinesLorePart5:
+					'''
+					The Triad is the last of the three. They hunted down the leaders of every army sent against the machines, and killed them one by one.
+					When they went still, the survivors built a temple of glass around them, so that the guards would see at once if they moved. The guards kept watch for generations, until no one remembered why.
 					'''
 				RageBiomeHint:
 					'''
 					Отыщи священные пещеры. Используй литую кирку, выпавшую из Стены, чтобы сломать кобальтовые врата на востоке.
-					Духи сказали мне, что первый из пробуждённых, Ярость, сделал это место своим логовом.
+					Духи сказали мне, что первый из Рождённых Рассветом, Ярость, сделал это место своим логовом.
 					'''
 				RageEscapeHell:
 					'''
@@ -14216,7 +14300,7 @@ Mods: {
 					'''
 				SorrowBiomeHintPart1:
 					'''
-					Наше путешествие уводит нас дальше на восток. Следующая из пробуждённых, Скорбь, укрылась глубоко под замёрзшим океаном.
+					Наше путешествие уводит нас дальше на восток. Следующая из Рождённых Рассветом, Скорбь, укрылась глубоко под замёрзшим океаном.
 					К сожалению, наш дальнейший путь сейчас перекрыт.
 					'''
 				SorrowBiomeHintPart2:
@@ -14231,7 +14315,7 @@ Mods: {
 					'''
 				RemixSorrowBiomeHintPart1:
 					'''
-					Наше путешествие уводит нас на восток. Следующая из пробуждённых, Скорбь, укрылась глубоко под замёрзшим океаном.
+					Наше путешествие уводит нас на восток. Следующая из Рождённых Рассветом, Скорбь, укрылась глубоко под замёрзшим океаном.
 					Путь лежит через врата после логова духа предков.
 					'''
 				RemixSorrowBiomeHintPart2:
@@ -14253,7 +14337,7 @@ Mods: {
 					'''
 				HunterElengadRuinReady:
 					'''
-					Теперь, когда ты можете спокойной пройти по лаве, ты готов отправиться в руины Эленгада и поохотиться на последнее крыло Пробуждённых, Охотника.
+					Теперь, когда ты можете спокойной пройти по лаве, ты готов отправиться в руины Эленгада и сразиться с Охотником, последним из Рождённых Рассветом.
 					Это будет опасно, {0}, будь осторожен.
 					'''
 				FireWalkHint:
@@ -14269,7 +14353,7 @@ Mods: {
 					'''
 				HunterClose:
 					'''
-					Продолжай идти, {0}, я чувствую это, мы близко! Однако будь осторожен, Охотник — самый сильный из трёх крыльев.
+					Продолжай идти, {0}, я чувствую это, мы близко! Однако будь осторожен, Охотник — самый сильный из Рождённых Рассветом.
 					Также я чувствую присутствие другого зверя. Он будет не один.
 					'''
 				TempleOfSerris:
@@ -14301,9 +14385,8 @@ Mods: {
 					''' */
 				DestroyerLabrynthGates:
 					'''
-					В Теневом лабиринте полно врат, для прохода через которые требуется использовать переключатель, рычаг или настенную панель.
-					Говорят, что тот, кто сможет освоиться в лабиринте, получит право пробудить Разрушителя миров.
-					К сожалению, сейчас это один из пробуждённых. Ты должен уничтожить их до того, как истечёт наше время.
+					The Orid Tribe built the Shadow Labyrinth around the Destroyer, so that no one could ever reach it. It is full of gates that need a switch, lever, or wall-mounted plate to open.
+					But the Destroyer is already awake. It woke when the Wall of Flesh fell, and it has been digging its way out ever since.
 					'''
 				DestroyerLabrynthSecretPaths:
 					'''
@@ -14356,7 +14439,7 @@ Mods: {
 					'''
 				PlanteraLorePart1:
 					'''
-					Хочешь узнать больше о Пробуждённых? Сейчас я расскажу о Плантере, заразе, которая поражает джунгли.
+					Хочешь узнать больше о Плантере, заразе, которая поражает джунгли?
 					Джунгли — это сердце Матери-природы. Когда Разрушитель проложил в них туннель, оставленное им разложение не смогло уничтожить Джунгли. Однако его присутствие имело и другие последствия внутри.
 					'''
 				PlanteraLorePart2:
@@ -14376,12 +14459,17 @@ Mods: {
 					Говорят, что ритуал запечатывания состоял из двух частей. Замок был доверен племени Луны, которое проживало в современном затопленном Храме Машин.
 					Ключ был связан с той самой инфекцией, которая свела их с ума: с самой Плантерой. Если бы источник безумия можно было уничтожить, ключ к их свободе открылся бы сам собой.
 					'''
+				/* PallbearersLore:
+					'''
+					In the Old World, every river, stone and star had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
+					No one has seen them in centuries.
+					''' */
 				GolemEnter:
 					'''
 					Храм Голема магически связан с Джунглями, Солнцем и Луной. Входи в храм через пирамиду джунглей и действуй осторожно.
 					Безумие и злоба, исходящие от этого храма, не похожи ни на что, что мы когда-либо видели раньше, {0}.
 					'''
-				TriadLocationHint: Теперь наш путь ведёт нас к легендарным стражам древности, Триаде. Они должны находиться в своём святилище на вершинах-близнецах Аразиума.
+				TriadLocationHint: Our path leads us now to the Triad. Their glass temple stands upon the Twin Peaks of Arazium.
 				TriadCaution: Будь осторожен, {0}. Никто из тех, кто осмеливался встретиться с Триадой лицом к лицу, не пережил их взгляда. Было бы разумно стать как можно сильнее, прежде чем искать их.
 				AttraidiesEmpressOfLight:
 					'''
@@ -14391,7 +14479,7 @@ Mods: {
 					'''
 				AttraidesLocation:
 					'''
-					Хорошая работа, {0}! Ты победил всех пробуждённых и собрал их знамёна стихий. Первое пламя будет ярко гореть еще долгие века.
+					Дело сделано, {0}. Все семеро пали, и их знамёна у тебя.
 					Не ищи Аттрайдиса в западной пустыне. Он стремится пробудить древнее зло с помощью собранной вами Сущности Мира — не совершай ошибку, предлагая ему это для мести.
 					'''
 				ToShaman:
@@ -14403,24 +14491,26 @@ Mods: {
 					'''
 					Сначала мы должны нырнуть в Великую пропасть и найти врата яхщеров, которые преграждают путь к Древу Старейшины.
 					По словам старшего шамана, именно здесь обосновался Кракен.
-					Это первое из существ, которых нам нужно убить, прежде чем мы сможем сразиться с Гвином, хранителем пламени.
+					Это первое из существ, которых нам нужно убить, прежде чем мы сможем сразиться с Захиром, Повелителем Первого Рассвета.
 					'''
 				/* RemixKrakenHint:
 					'''
 					West of the Mycelium Forest near the Shadow Temple lies a path to the Dreamlike Caverns. 
 					According to the Shaman Elder, this is where Kraken has made its dwelling.
-					It is the first of the beings we need to slay before we can fight Gwyn, Keeper of the Flame.
+					It is the first of the beings we need to slay before we can fight Zahir, Lord of the First Dawn.
 					''' */
 				FireFiendMarilithHint:
 					'''
 					К востоку от руин Эленгада и теневого храма лежит путь в катакомбы. 
-					Там находится Вестница Хаоса, исчадие огня — Марилит. 
+					There you will find Layla. She is the goddess of the void, which existed before our universe did.
+					She created the Undying Sun with Zahir to begin a new universe that would never die out. If they finish it, ours will be destroyed.
 					Это второе из существ, которых мы должны убить.
 					'''
 				/* RemixFireFiendMarilithHint:
 					'''
 					The burning path starts from inside hell below the Forgotten City. The spirits tell me of a forgotten passage entombed in molten rock.
-					There lies the Herald of Chaos, Fire Fiend Marilith. 
+					There you will find Layla. She is the goddess of the void, which existed before our universe did.
+					She created the Undying Sun with Zahir to begin a new universe that would never die out. If they finish it, ours will be destroyed.
 					It is the second of the beings we must slay.
 					''' */
 				NahdirHint1:
@@ -14443,54 +14533,56 @@ Mods: {
 					''' */
 				SeathTheScalelessHint:
 					'''
-					Ты помнишь, где в последний раз сражался со скорбью? Глубоко в ледяном океане лежит Предатель Драконов, нагой Сит.
-					Теперь, когда оковы мира разрушены, Сит снова воспарит в восточных небесах.
-					Если ты победишь Сита и завладеешь его крыльями, то станешь неприкасаемым под небесами.
+					Do you remember where you last fought The Sorrow? Deep within the frozen ocean lies Varaq, the Sleepless Scholar.
+					He stores souls in crystal and reads everything their owners ever knew. Once he took only the dead. Now he takes the living too.
+					Теперь, когда оковы мира разрушены, Варак снова воспарит в восточных небесах.
+					Если ты победишь Варака и завладеешь его крыльями, то станешь неприкасаемым под небесами.
 					'''
 				WitchkingHint:
 					'''
 					Духи рассказали мне о другом существе, которое вместо того, чтобы сбежать из Бездны, сделало её своим обиталищем: Короле-чародее.
-					Он не связан с Гвином, но у него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
+					Он не связан с Захиром, но у него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
 					Ты найдёшь его к востоку от скрытой завесы прошлого человечества, в пепельных пещерах Бездны.
 					'''
 				RemixWitchkingHint:
 					'''
 					Духи рассказали мне о другом существе, которое вместо того, чтобы сбежать из Бездны, сделало её своим обиталищем: Короле-чародее.
-					Он не связан с Гвином, но у него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
+					Он не связан с Захиром, но у него есть ключ к нашему старому врагу. Принеси клинок, способный разрушить магические чары.
 					К востоку от скрытой завесы прошлого человечества, в Моргул-Фелеге, в глубинах теней, ты найдёшь его.
 					'''
 				WyvernMageShadowHint:
 					'''
 					{0}, Я почувствовал пульсацию запретной магии в сапфире, который ты получил от Короля-чародея. Маг виверн... жив
-					Сходи в его крепость ещё раз и посмотри, что ты сможешь найти. Он должен быть убит навсегда, если мы хотим когда-нибудь встретиться с Гвином в бою.
+					Сходи в его крепость ещё раз и посмотри, что ты сможешь найти. Он должен быть убит навсегда, если мы хотим когда-нибудь встретиться с Захиром в бою.
 					'''
 				WyvernMageNotKilledHint:
 					'''
 					Маг виверн, бывший союзник Короля-истязателя разума, занимает горную крепость, окутанную невидимой смертью.
 					Существует магия, связывающая этот Сапфир с чем-то внутри его крепости. Наш путь ведёт нас туда.
 					'''
-				ArtoriasHint:
+				KhalidHint:
 					'''
-					The Knight of Izalith, now turned puppet of the abyss: Artorias, is the being we need to fight next.
-					Head over to the Forgotten City and seek out the Junction between it and the Jungle Pyramid.
-					There lies his resting place.
+					Khalid was one of the Pallbearers. He sealed the Abyss from the inside, knowing that he could never leave.
+					Now that it is open he has come back, and he believes that you are becoming what he gave up his life to stop.
+					The Lost Ruins of Khalid lie deep below the Forgotten City. He is waiting for you there.
 					'''
-				/* RemixArtoriasHint:
+				/* RemixKhalidHint:
 					'''
-					The Knight of Izalith, now turned puppet of the abyss: Artorias, is the being we need to fight next.
+					Khalid was one of the Pallbearers. He sealed the Abyss from the inside, knowing that he could never leave.
+					Now that it is open he has come back, and he believes that you are becoming what he gave up his life to stop.
 					He rests to the Forgotten City at the Junction between it and the Undergrowth.
 					But the Path through the ruins seems to be blocked, we need to find another way.
 					The spirits tell me that the Great Foundry is the only way in: the entrance is located under a bridge on the surface of the jungle.
 					''' */
 				ChaosHint:
 					'''
-					That Amethyst that we got from Artorias; it is a seal that locks away the throne of the King of Hell, Chaos. 
+					That Amethyst that we got from Khalid; it is a seal that locks away the throne of the King of Hell, Chaos. 
 					Like the Calamities that came before it, this being's power and magic were too great for the world.
 					He was sealed by the power of the moon. If you wish to face it in combat, head East from the Jungle Pyramid.
 					'''
 				/* RemixChaosHint:
 					'''
-					That Amethyst that we got from Artorias; it is a seal that locks away the throne of the King of Hell, Chaos. 
+					That Amethyst that we got from Khalid; it is a seal that locks away the throne of the King of Hell, Chaos. 
 					Like the Calamities that came before it, this being's power and magic were too great for the world.
 					He was sealed by the luminous power of the Hallow. If you wish to face it in combat, return at the entrance of the Hallowed Caves, now invaded by shadows.
 					''' */
@@ -14498,7 +14590,7 @@ Mods: {
 					'''
 					We should journey East again {0}, to the surface of the frozen ocean. 
 					There is a manifestation there, an infinitesimally small part of a higher being that seeks to widen the crack and fully enter our world..
-					It is a Blight on the world. If it one day makes it through I fe our realm will be shattered.
+					The spirits call it the Godswarm, and we must defeat it before we can face Zahir. If all of it makes it through one day, I fear our realm will be shattered.
 					'''
 				GrandOccultist:
 					'''
@@ -14525,9 +14617,9 @@ Mods: {
 					''' */
 				GwynHint:
 					'''
-					You are ready to face Gwyn, keeper of the Flame and King of the Abyss. The beings that once supplied him with power are no more, vanquished by your hand.  
-					He is the last of the Abyss. His death will allow you to become the next keeper of the flame and close the portal of the Abyss.
-					Seek out his Tomb hidden somewhere within the Western Ocean. I believe in you, {0}.
+					You are ready to face Zahir, {0}. The other gods are dead, and you carry their souls.
+					He needs those souls to finish the Undying Sun. If he takes them from you, this world will end.
+					He is the last one holding the Abyss open. Seek out his Tomb, hidden somewhere within the Western Ocean. I believe in you.
 					'''
 				CannotHelp: You have done well, {0}, I have no more advice to offer you.
 				ExhaustedDialogue: I believe we've talked enough {0}, I can't think of anything more to say for now.
@@ -14557,6 +14649,7 @@ Mods: {
 				Quote6: Цивилизованный человек страдает серьёзным умственным заболеванием - думает, что он превосходит все творения. Думает, что мир был создан для него!
 				Quote7: Апачи говорили, что лучше иметь меньше грома во рту и больше молний в руке.
 				Quote8: Тускарора однажды сказал, что не умирают те, кто живёт в сердцах, которые они оставляют после себя.
+				// PallbearersFallen: You met the Pallbearers. They kept the old ways before my people had a name for them. Do not hate them, Red. They were not wrong to fear what comes next.
 				PreAttraidies1: "[c/ffbf00:Если ты сможешь победить Аттрайдиса, приходи и найди меня в моём доме за Западным морем.] У меня будет кое-что для тебя..."
 				PreAttraidies2: "[c/ffbf00:Через некоторое время я покину Пепельные Пики в и вернусь в свой дом за Западным морем.] Приди и найди меня там..."
 				button2v1: Спросить о Бездне
@@ -14566,25 +14659,28 @@ Mods: {
 					Рэд, как я и опасался. Убив Аттрайдиса, мы открыли портал из
 					бездны, выпустив на волю ещё больше угнетающих сил.
 					Предки сказали мне, что портал можно закрыть,
-					но сначала ты должен победить трёх Демонов Стихий: одного из
-					[c/2f8ee0:Воды], одного из [c/fcff00:земли], и одного из [c/f53d0a:огня].
-					Ты также должен победить четырёх повелителей Бездны:
-					[c/ffbf00:Арториас], [c/00ffd4:Мор], [c/aa00ff:Тень мага виверн], и [c/18ffe2:Нагой Сит].
+					you must first defeat three of the old gods: the god of the [c/2f8ee0:Sea],
+					the god of the [c/fcff00:Earth], and [c/f53d0a:Layla], the goddess of the void.
+					Ты также должен победить трёх повелителей Бездны:
+					[c/00ffd4:Godswarm], [c/aa00ff:Тень мага виверн], и [c/18ffe2:Варак].
+					This is the door the Pallbearers died to keep shut. One of them is still behind it.
 					'''
 				AdvModeSHMQuote2:
 					'''
-					Моё сердце тоскует по тебе, Рэд. Это будет нелегко. Но если ты добьёшься успеха, у тебя хватит сил 
-					встретиться лицом к лицу с последним повелителем, который поддерживал пламя Бездны с сотворения мира.
-					Предкам он был известен как [c/ff6618:Гвин, Повелитель пепла].
-					Старая гробница Гвина находится где-то под западным морем, но он наверняка убьёт вас, 
+					My heart despairs for you, Red. It will not be easy. But if you succeed, you will have the strength
+					to face the last of the gods. The ancestors called him [c/ff6618:Zahir, Lord of the First Dawn].
+					He made the sun, and then he made all life on Earth.
+					He gave the fire for the Undying Sun, and he will destroy this world to finish it.
+					Старая гробница Захира находится где-то под западным морем, но он наверняка убьёт вас, 
 					если вы ещё не набрались сил, полученных от других повелителей Бездны.
 					'''
 				RemixAdvModeSHMQuote2:
 					'''
-					Моё сердце тоскует по тебе, Рэд. Это будет нелегко. Но если ты добьёшься успеха, у тебя хватит сил
-					встретиться лицом к лицу с последним повелителем, который поддерживал пламя бездны с сотворения мира.
-					Предкам он был известен как [c/ff6618: Гвин, повелитель пепла].
-					Старая гробница Гвина находится где-то в Вечном Рифе, но он наверняка убьёт тебя
+					My heart despairs for you, Red. It will not be easy. But if you succeed, you will have the strength
+					to face the last of the gods. The ancestors called him [c/ff6618:Zahir, Lord of the First Dawn].
+					He made the sun, and then he made all life on Earth.
+					He gave the fire for the Undying Sun, and he will destroy this world to finish it.
+					Старая гробница Захира находится где-то в Вечном Рифе, но он наверняка убьёт тебя
 					Если ты ещё не набрался сил, сражаясь с другими повелителями бездны
 					'''
 				AdvModeSHMQuote3:
@@ -14604,7 +14700,7 @@ Mods: {
 					Есть кое-что, что вам следует знать о тёмном существе, которое сейчас бродит по этим землям,
 					известном как [c/383838:Король-чародей].
 					Король-чародей защищён тёмными заклинаниями, что делает его практически неуязвимым, но я слышал, что
-					[c/f53d0a:исчадие огня — Марилит] и некоторые [c/cffffa:Призраки], которые бродят по небесам, по слухам, обладают клинками, наполненными свирепой магией.
+					[c/f53d0a:Лейла] и некоторые [c/cffffa:Призраки], которые бродят по небесам, по слухам, обладают клинками, наполненными свирепой магией.
 					[c/fcff00:Клинок кургана] может оказаться достаточно сильным, чтобы разрушить его защиту...
 					'''
 				/* RemixAdvModeSHMQuoteCHAOS:
@@ -14616,11 +14712,11 @@ Mods: {
 				AdvModeSHMQuote5: Удачи, Рэд.
 				SandboxSHMQuote1:
 					'''
-					Чтобы снять печать с Бездны, вы должны победить 5 владык Бездны:
-					[c/ffbf00:Арториас], [c/00ffd4:Мор], [c/aa00ff:Тень мага виверн],
-					[c/fcff00:Хаос], и [c/18ffe2:Нагой Сит].
+					Чтобы снять печать с Бездны, вы должны победить 6 владык Бездны:
+					[c/2f8ee0:Кракен], [c/fcff00:Нахдир], [c/f53d0a:Лейла],
+					[c/00ffd4:Godswarm], [c/aa00ff:Тень мага виверн], и [c/18ffe2:Варак].
 					Получив душу лорда от каждого из этих существ, вы сможете призвать последнего лорда - 
-					[c/ff6618:Гвина, Повелителя пепла].
+					[c/ff6618:Захира, Повелителя Первого Рассвета].
 					'''
 				SandboxSHMQuote2:
 					'''
@@ -14632,16 +14728,16 @@ Mods: {
 					'''
 				SandboxSHMQuote3:
 					'''
-					Однако победить [c/ffbf00:Арториаса] будет невозможно без некоторых знаний.
+					Однако победить [c/ffbf00:Халида] будет невозможно без некоторых знаний.
 					Чтобы найти его, ты должен разыскать [c/383838:Короля-чародея] и вернуть ему тёмное кольцо,
 					SandboxSHMQuote3: которое он обронил.
 					Иногда он будет появляться по ночам, а чаще - глубже под землей, особенно в темницах.
-					Однако самый надежный способ найти его - это самому спуститься в Бездну, используя кольцо Ковенанта Арториаса.
+					Однако самый надежный способ найти его - это самому спуститься в Бездну, используя кольцо Ковенанта Халида.
 					'''
 				SandboxSHMQuote4:
 					'''
 					[c/383838:Король-чародей] защищён тёмными заклинаниями, но я слышал, что
-					[c/cffffa:исчадие огня — Марилит] и некоторые [c/cffffa:призраки], которые бродят по небесам, по слухам, владеют клинками, обладающими сильной магией.
+					[c/cffffa:Лейла] и некоторые [c/cffffa:призраки], которые бродят по небесам, по слухам, владеют клинками, обладающими сильной магией.
 					Такой клинок может оказаться достаточно сильным, чтобы разрушить его защиту...
 					'''
 
@@ -15093,7 +15189,7 @@ Mods: {
 			"Dodge Roll.DisplayName": Перекат
 			"Special Ability.DisplayName": Специальная способность
 			"Wolf Ring.DisplayName": Кольцо волка
-			"Wings of Seath speed toggle.DisplayName": Переключение скорости крыльев Сита
+			"Wings of Seath speed toggle.DisplayName": Переключение скорости крыльев Варака
 			Shunpo.DisplayName: Поступь
 			"Krakens Cast.DisplayName": Применение кракена
 			"Witchking Scream.DisplayName": Вопль Короля-чародея
@@ -15661,6 +15757,16 @@ Mods: {
 		}
 
 		Achievements: {
+			EndingFirstDawn: {
+				FriendlyName: The First Dawn
+				Description: Finish the Undying Sun and defeat Zahir in the new world.
+			}
+
+			EndingLastPallbearer: {
+				FriendlyName: The Last Pallbearer
+				Description: Let the Undying Sun go out and lay every soul to rest.
+			}
+
 			ChallengerEternalCrystalAchievement: {
 				// FriendlyName: Give Me Crystal!
 				// Description: Find cosmic crystal lizard.
@@ -15774,7 +15880,7 @@ Mods: {
 
 			SlayerHunter: {
 				// FriendlyName: Hunting Time
-				// Description: Defeat the Hunter, the ferocious great vulture of the desert, the strongest of the Three Wings.
+				// Description: Defeat the Hunter, the ferocious great vulture of the desert, the strongest of the Dawnborn.
 			}
 
 			ExploreWifeRescured: {
@@ -15784,12 +15890,12 @@ Mods: {
 
 			SlayerMachine: {
 				// FriendlyName: Flooded Gears
-				// Description: Defeat the Machine, the ancient keeper of the forgotten Machine Temple.
+				// Description: Defeat the Machine, locked away in the temple of the Moon Tribe.
 			}
 
 			SlayerTriad: {
 				// FriendlyName: Triple Attack
-				// Description: Defeat the Triad, the eyes of death constantly observing the world from their giant shrine of glass.
+				// Description: Defeat the Triad in the glass temple that was built to hold them.
 			}
 
 			SlayerAttraidies: {
@@ -15818,8 +15924,8 @@ Mods: {
 			}
 
 			SlayerMarilith: {
-				// FriendlyName: Fire Master
-				// Description: Defeat Fire Fiend Marilith, the demonic fire goddess from the abyss.
+				// FriendlyName: The Undying Sun
+				// Description: Defeat Layla, Mother of the Undying Sun, goddess of the void.
 			}
 
 			SlayerWitchking: {
@@ -15832,19 +15938,19 @@ Mods: {
 				// Description: Defeat the Grand Occultist of Oolacile, a powerful sorcerer from the distant, ruined land of Oolacile.
 			}
 
-			SlayerArtorias: {
-				// FriendlyName: A Mighty Knight
-				// Description: Defeat Artorias, the great knight of Izalith, waiting in the ruins of the city.
+			SlayerKhalid: {
+				// FriendlyName: The Third Pallbearer
+				// Description: Defeat Khalid, waiting in the Lost Ruins.
 			}
 
 			SlayerBlight: {
 				// FriendlyName: ???
-				// Description: Defeat Blight, a strange entity from the abyss on the surface of the Frozen Ocean.
+				// Description: Defeat the Godswarm, a strange entity from the abyss on the surface of the Frozen Ocean.
 			}
 
 			SlayerSeath: {
-				// FriendlyName: End of Immortality
-				// Description: Defeath Seath the Scaleless, the great undead dragon in search of immortality.
+				// FriendlyName: Shattered Crystal
+				// Description: Defeat Varaq, the Sleepless Scholar, and break the Reliquary Crystals.
 			}
 
 			SlayerWyvernShadow: {
@@ -15863,8 +15969,8 @@ Mods: {
 			}
 
 			SlayerGwyn: {
-				// FriendlyName: The First Flame
-				// Description: Defeat Gwyn.
+				// FriendlyName: Lord of the First Dawn
+				// Description: Defeat Zahir, Lord of the First Dawn.
 			}
 		}
 

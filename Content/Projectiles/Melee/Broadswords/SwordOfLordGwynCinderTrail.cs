@@ -24,7 +24,7 @@ namespace tsorcRevamp.Content.Projectiles.Melee.Broadswords
 
         // Wake geyser: for its first GeyserTicks each patch throws Fireball flames up off the floor beneath it.
         // The dash lays patches down one after another as it travels, so the geysers ripple along its path as a
-        // wave, the way the Artorias smoke wave erupts along the floor behind its leading edge.
+        // wave, the way the Khalid smoke wave erupts along the floor behind its leading edge.
         const int GeyserTicks = 14;
         const int FloorSearchPixels = 96;
         float geyserFloorY = float.NaN;

@@ -26,7 +26,7 @@ namespace tsorcRevamp.Content.Projectiles.VFX
         public const float BladeHeadFadeStart = 0.985f;
         public const float PlayerBladeHeadFadeStart = 0.9999f;
         public const float PlayerBladeOpacity = 0.5f;
-        // NPC blade slashes (Artorias): a longer fade so the arc dissolves instead of popping off, a softer
+        // NPC blade slashes (Khalid): a longer fade so the arc dissolves instead of popping off, a softer
         // taper on the leading edge at the blade, dimmer overall, and a core tinted toward the slash colour
         // rather than pure white.
         public const int NPCBladeFadeTicks = 16;

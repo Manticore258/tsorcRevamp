@@ -114,7 +114,7 @@
       "newX": 4490,
       "newY": 2186,
       "type": "move",
-      "note": "\"- You have found the Lost Ruins of Artorias -\" location soapstone. Relocated on the expanded map only."
+      "note": "\"- You have found the Lost Ruins of Khalid -\" location soapstone. Relocated on the expanded map only."
     },
     {
       "legacyX": 2374,
@@ -139,6 +139,14 @@
       "newY": 1178,
       "type": "move",
       "note": "\"- You've found the Temple of The Destroyer -\" / Miakoda soapstone. Formula alone puts it at 2108,1168; relocated on the expanded map only."
+    },
+    {
+      "legacyX": 5342,
+      "legacyY": 1694,
+      "newX": 6054,
+      "newY": 2105,
+      "type": "move",
+      "note": "Khalid rematch teleport (SHMBossIDs in tsorcRevampWorld.cs). His arena moved to the Lost Ruins on the expanded map only; its event is authored in DynamicEvents.json with native coordinates."
     }
   ]
 }

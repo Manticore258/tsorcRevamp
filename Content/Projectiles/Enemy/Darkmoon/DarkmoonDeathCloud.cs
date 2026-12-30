@@ -80,11 +80,11 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Darkmoon
                 if (Main.netMode == NetmodeID.Server)
                 {
                     NetMessage.SendData(MessageID.AddPlayerBuff, target.whoAmI, number: target.whoAmI, number2: buffType,
-                        number3: ArtoriasCurseCloud.WeightOfShadowTicks);
+                        number3: KhalidCurseCloud.WeightOfShadowTicks);
                 }
                 else
                 {
-                    target.AddBuff(buffType, ArtoriasCurseCloud.WeightOfShadowTicks);
+                    target.AddBuff(buffType, KhalidCurseCloud.WeightOfShadowTicks);
                 }
             }
         }
@@ -94,7 +94,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Darkmoon
             float radius = Radius;
             Vector2 size = new Vector2(radius * 2.65f, radius * 2.4f);
             float opacity = MathHelper.Lerp(0.28f, 1.65f, Formation) * Dissipation;
-            ArtoriasVFX.DrawMantle(Projectile.Center, size, opacity, 1.45f, -1f, Shadow, Body, Edge, Highlight,
+            KhalidVFX.DrawMantle(Projectile.Center, size, opacity, 1.45f, -1f, Shadow, Body, Edge, Highlight,
                 fullTexture: true, padding: SmokePadding);
             return false;
         }

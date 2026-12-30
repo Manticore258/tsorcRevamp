@@ -8,7 +8,7 @@
   "locationName": "LAIR OF NAHDIR, THE LICH KING"
 }
 {
-  "text": "A voice whispers to you: \u0022A floating mass of coral reef in the Western sea points to the secret Tomb of Gwyn, Lord of Cinder...\u0022",
+  "text": "A voice whispers to you: \u0022A floating mass of coral reef in the Western sea points to the secret Tomb of Zahir, Lord of the First Dawn...\u0022",
   "tileX": 67,
   "tileY": 1399,
   "textWidth": 320,
@@ -225,16 +225,16 @@
   "retired": true
 }
 {
-  "text": "- You have found the Tomb of Gwyn, Lord of the First Dawn -",
+  "text": "- You have found the Tomb of Zahir, Lord of the First Dawn -",
   "tileX": 810,
   "tileY": 1245,
   "textWidth": 320,
   "style": 1,
   "category": "location",
-  "locationName": "Tomb of Gwyn, Lord of the First Dawn"
+  "locationName": "Tomb of Zahir, Lord of the First Dawn"
 }
 {
-  "text": "To defeat Gwyn, you\u0027ll need the power obtained from defeating 7 ancient beings. They are known as Artorias, the Kraken, Fire Fiend Marilith, Lich King Nahdir, the Blight, the Ghost Wyvern Mage, and Seath the Scaleless. To fight Gwyn before this will surely result in death...",
+  "text": "To defeat Zahir, you\u0027ll need the power obtained from defeating 6 ancient beings. They are known as the Kraken, Layla, Lich King Nahdir, the Godswarm, the Ghost Wyvern Mage, and Varaq, the Sleepless Scholar. To fight Zahir before this will surely result in death...",
   "tileX": 770,
   "tileY": 1245,
   "textWidth": 320,
@@ -242,7 +242,7 @@
   "category": "hint"
 }
 {
-  "text": "Miakoda: \u0022Red, mark this spot on your map.  --NEWLINE  --NEWLINE I believe this cave under the ocean leads to the Tomb of Gwyn.  --NEWLINE  --NEWLINE Should we ever find a way to open this, we should return here.\u0022 --NEWLINE  --NEWLINE You get out your journal and draw a rough sketch of where you are. ",
+  "text": "Miakoda: \u0022Red, mark this spot on your map.  --NEWLINE  --NEWLINE I believe this cave under the ocean leads to the Tomb of Zahir.  --NEWLINE  --NEWLINE Should we ever find a way to open this, we should return here.\u0022 --NEWLINE  --NEWLINE You get out your journal and draw a rough sketch of where you are. ",
   "tileX": 812,
   "tileY": 985,
   "textWidth": 320,
@@ -517,7 +517,7 @@
   "locationName": "TEMPLE OF THE DESTROYER"
 }
 {
-  "text": "- This gate guards the Path to the Catacombs, home of the Fire Fiend Spirit - --NEWLINE  --NEWLINE You get out your map and write a note: \u0022Gate just East of an unknown temple in the desert.\u0022",
+  "text": "- This gate guards the Path to the Catacombs, home of Layla - --NEWLINE  --NEWLINE You get out your map and write a note: \u0022Gate just East of an unknown temple in the desert.\u0022",
   "tileX": 2238,
   "tileY": 857,
   "skipOnExpanded": true,
@@ -527,7 +527,7 @@
   "locationName": "PATH TO THE CATACOMBS"
 }
 {
-  "text": "- This gate guards the Path to the Catacombs, home of the Fire Fiend Spirit - --NEWLINE  --NEWLINE You mark the spot on your map.",
+  "text": "- This gate guards the Path to the Catacombs, home of Layla - --NEWLINE  --NEWLINE You mark the spot on your map.",
   "tileX": 2238,
   "tileY": 946,
   "textWidth": 320,
@@ -568,7 +568,7 @@
   "style": 1
 }
 {
-  "text": "A voice whispers to you... \u0022Seek the Lost Ruins of Artorias, to the East of the Forgotten City, beyond the sun worshiper\u0027s house.  --NEWLINE  --NEWLINE He is waiting...\u0022",
+  "text": "A voice whispers to you... \u0022Seek the Lost Ruins of Khalid, to the East of the Forgotten City, beyond the sun worshiper\u0027s house.  --NEWLINE  --NEWLINE He is waiting...\u0022",
   "tileX": 2445,
   "tileY": 1794,
   "textWidth": 320,
@@ -662,7 +662,7 @@
   "style": 1
 }
 {
-  "text": "- You have found the Origin of the Abyss - --NEWLINE  --NEWLINE It is the source from which the Abyss permeates the entire world.",
+  "text": "- You have found the Origin of the Abyss - --NEWLINE  --NEWLINE This is where Layla first opened the Abyss.",
   "tileX": 3147,
   "tileY": 1782,
   "textWidth": 320,
@@ -730,13 +730,13 @@
   "skipOnExpanded": true
 }
 {
-  "text": "- You\u0027ve found the Shrine of The Triad - --NEWLINE  --NEWLINE \u0022I need something that can break Adamantite...\u0022",
+  "text": "- You\u0027ve found the Glass Temple of the Triad - --NEWLINE  --NEWLINE \u0022I need something that can break Adamantite...\u0022",
   "tileX": 3316,
   "tileY": 238,
   "textWidth": 320,
   "style": 1,
   "category": "hint,location",
-  "locationName": "SHRINE OF THE TRIAD"
+  "locationName": "GLASS TEMPLE OF THE TRIAD"
 }
 {
   "text": "A voice whispers from the void: --NEWLINE \u0022The Witchking is protected by a powerful magical shield. Seek the Barrow Blade...\u0022",
@@ -1651,7 +1651,7 @@
   "style": 1
 }
 {
-  "text": "- You\u0027ve found the Flooded Machine Temple - --NEWLINE  --NEWLINE  Your father told you stories about this place as a child - that the machine that was built here actually guards the path to a great pyramid, long ago forgotten... --NEWLINE  --NEWLINE It is unknown how the temple became flooded. Perhaps it was an attempt to destroy The Machine...  ",
+  "text": "- You\u0027ve found the Flooded Machine Temple - --NEWLINE  --NEWLINE  Your father told you stories about this place as a child - that the machine that was locked away here actually guards the path to a great pyramid, long ago forgotten... --NEWLINE  --NEWLINE It is unknown how the temple became flooded. Perhaps it was an attempt to stop the Machine from ever waking...  ",
   "tileX": 4615,
   "tileY": 1026,
   "textWidth": 320,
@@ -1899,7 +1899,7 @@
   "category": "story"
 }
 {
-  "text": "- You\u0027ve found the Forgotten City\u0027s Cavern of Graves - --NEWLINE  --NEWLINE \u0022The door is sealed shut but has no key hole...\u0022",
+  "text": "- You\u0027ve found the Forgotten City\u0027s Cavern of Graves - --NEWLINE  --NEWLINE \u0022The door is sealed shut but has no key hole...\u0022  --NEWLINE  --NEWLINE Rows of graves lie here, too large for any man, each marked with a spear laid across a hammer. One lies open. The name is already carved: KHALID.",
   "tileX": 5117,
   "tileY": 1743,
   "textWidth": 320,
@@ -1948,13 +1948,13 @@
   "retired": true
 }
 {
-  "text": "- You have found the Lost Ruins of Artorias -",
+  "text": "- You have found the Lost Ruins of Khalid -",
   "tileX": 5176,
   "tileY": 1755,
   "textWidth": 320,
   "style": 1,
   "category": "location",
-  "locationName": "LOST RUINS OF ARTORIAS"
+  "locationName": "LOST RUINS OF KHALID"
 }
 {
   "text": "Home of the Dryad. \u0022Ensure that all who enter my home have a pure spirit of good intentions; you will be greeted with gifts and kindness. Come with bad intentions, and you will not leave this place the same. Welcome traveler! Step lightly, and give thanks to this wonderous Earth, vibrant with the life of all our relatives!\u0022",
@@ -1989,7 +1989,7 @@
   "style": 1
 }
 {
-  "text": "Miakoda: Long ago, The Forgotten City was guarded by a knight known as Artorias, the Abyss Walker.  --NEWLINE  --NEWLINE This room still hums with the energy of the Abyss...",
+  "text": "Miakoda: The people of the Forgotten City came here to hide from the war machines. They found a door that had been closed for thousands of years. Khalid sealed it from the other side.  --NEWLINE  --NEWLINE This room still hums with the energy of the Abyss...",
   "tileX": 5308,
   "tileY": 1694,
   "textWidth": 320,
@@ -2022,7 +2022,7 @@
   "style": 1
 }
 {
-  "text": "A voice whispers to you... \u0022Seek the lord known as Chaos. Its temple has long remained a secret, as it is protected by a Gem Lock once sealed by Artorias.\u0022 --NEWLINE  --NEWLINE \u0022Seek the Moon Temple Gate...to the East of the Great Pryamid...\u0022",
+  "text": "A voice whispers to you... \u0022Seek the lord known as Chaos. Its temple has long remained a secret, as it is protected by a Gem Lock once sealed by Khalid.\u0022 --NEWLINE  --NEWLINE \u0022Seek the Moon Temple Gate...to the East of the Great Pryamid...\u0022",
   "tileX": 5402,
   "tileY": 1689,
   "textWidth": 320,
@@ -2366,7 +2366,7 @@
   "category": "lore"
 }
 {
-  "text": "A voice whispers to you... \u0022Seek the Blight at the end of the world, where ice cuts forever into the horizon...\u0022",
+  "text": "A voice whispers to you... \u0022Seek the Godswarm at the end of the world, where ice cuts forever into the horizon...\u0022",
   "tileX": 6589,
   "tileY": 1886,
   "textWidth": 320,
@@ -2625,14 +2625,14 @@
   "category": "lore"
 }
 {
-  "text": "- This gate guards the path to the Frozen Depths -  --NEWLINE  --NEWLINE You get out your map and write a note: --NEWLINE  --NEWLINE \u0022Gate at the deepest point of the Frozen Ocean....\u0022",
+  "text": "- This gate guards the path to the Frozen Depths -  --NEWLINE  --NEWLINE You get out your map and write a note: --NEWLINE  --NEWLINE \u0022Gate at the deepest point of the Frozen Ocean....\u0022 --NEWLINE  --NEWLINE Miakoda: Many scholars came here to learn from Varaq. I can\u0027t sense a single one of them now.",
   "tileX": 8070,
   "tileY": 1644,
   "textWidth": 320,
   "style": 1
 }
 {
-  "text": "- You have discovered the Blight on the Frozen Ocean - --NEWLINE  --NEWLINE It\u0027s power seems dormant but unstable...",
+  "text": "- You have discovered the Godswarm on the Frozen Ocean - --NEWLINE  --NEWLINE It\u0027s power seems dormant but unstable...",
   "tileX": 8136,
   "tileY": 867,
   "textWidth": 320,

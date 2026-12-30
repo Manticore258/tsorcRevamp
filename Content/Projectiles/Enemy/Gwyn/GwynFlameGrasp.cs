@@ -113,7 +113,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Gwyn
             }
 
             // No rolling out of the grab. noDodge is consumed on the grabbed player's next roll check (their own client
-            // runs this AI too once the grab syncs) and also cancels a roll in progress. Same as the Artorias tendril.
+            // runs this AI too once the grab syncs) and also cancels a roll in progress. Same as the Khalid tendril.
             target.GetModPlayer<tsorcRevampPlayer>().noDodge = true;
 
             int direction = owner.spriteDirection == 0 ? owner.direction : owner.spriteDirection;
@@ -343,7 +343,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Gwyn
 
         /// <summary>
         /// Shared First-Flame hand presentation. Lord's Embrace adds the same eight-direction red
-        /// unblockable outline language used by Artorias, then covers its center with the ordinary
+        /// unblockable outline language used by Khalid, then covers its center with the ordinary
         /// orange grasp flame so the silhouette stays readable instead of becoming a solid red orb.
         /// </summary>
         internal static void DrawHandAura(Vector2 worldPosition, float rotation, float scale,
