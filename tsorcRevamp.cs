@@ -38,6 +38,8 @@ using tsorcRevamp.NPCs.Bosses.PrimeV2;
 using tsorcRevamp.NPCs.Bosses.Serris;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.Fiends;
+using tsorcRevamp.NPCs.Bosses.SuperHardMode.Kraken;
+using tsorcRevamp.NPCs.Bosses.SuperHardMode.Nahdir;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.GhostWyvernMage;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.HellkiteDragon;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.HellkiteDrake;
@@ -150,6 +152,7 @@ namespace tsorcRevamp
             public static IItemDropRuleCondition SuperHardmodeRule;
             public static IItemDropRuleCondition FirstBagRule;
             public static IItemDropRuleCondition CursedRule;
+            public static IItemDropRuleCondition UndyingSunBurningRule;
             public static IItemDropRuleCondition FirstBagCursedRule;
             public static IItemDropRuleCondition AdventureModeRule;
             public static IItemDropRuleCondition NonAdventureModeRule;
@@ -171,13 +174,9 @@ namespace tsorcRevamp
         };
 
         public static ModKeybind toggleDragoonBoots;
-        public static ModKeybind reflectionShiftKey;
         public static ModKeybind specialAbility;
-        public static ModKeybind WitchScream;
-        public static ModKeybind KrakensCast;
-        public static ModKeybind WolfRing;
+        public static ModKeybind armorAbility;
         public static ModKeybind WingsOfSeath;
-        public static ModKeybind Shunpo;
         public static ModKeybind PrintPosition;
         public static ModKeybind StorageKey;
         public static ModKeybind SecondSlotKey;
@@ -226,7 +225,7 @@ namespace tsorcRevamp
         public static List<int> GhostDragonSegments;
         public static List<int> HellkiteDragonSegments;
         public static List<int> GreatSerpentSegments;
-        public static List<int> LichKingSerpentSegments;
+        public static List<int> NahdirSerpentSegments;
         public static List<int> SeathSegments;
         // NPCs that intentionally set active=false mid-AI to transform into a different NPC (boss intros) or
         // vanish (portals/visions) — NOT a despawn bug. The dynamic-event anti-despawn revival in GlobalNPC.PostAI
@@ -306,7 +305,7 @@ namespace tsorcRevamp
         public static Effect RetShockwaveEffect;
         public static Effect SpazShockwaveEffect;
         public static Effect CatShockwaveEffect;
-        public static Effect ArtoriasNovaDistortionEffect;
+        public static Effect KhalidNovaDistortionEffect;
         //public static Effect AttraidiesEffect;
 
         public static string newMapUpdateString = "";
@@ -373,15 +372,11 @@ namespace tsorcRevamp
             TextureAssets.Gore[GoreID.DeerclopsLeg] = ModContent.Request<Texture2D>("tsorcRevamp/Gores/AncestorSpirit_Gore_7");
 
             toggleDragoonBoots = KeybindLoader.RegisterKeybind(this, "Dragoon Boots", Microsoft.Xna.Framework.Input.Keys.Z);
-            reflectionShiftKey = KeybindLoader.RegisterKeybind(this, "Reflection Shift", Microsoft.Xna.Framework.Input.Keys.O);
             DodgerollKey = KeybindLoader.RegisterKeybind(this, "Dodge Roll", Microsoft.Xna.Framework.Input.Keys.LeftShift);
             specialAbility = KeybindLoader.RegisterKeybind(this, "Special Ability", Microsoft.Xna.Framework.Input.Keys.Q);
-            WolfRing = KeybindLoader.RegisterKeybind(this, "Wolf Ring", Microsoft.Xna.Framework.Input.Keys.Y);
+            // Uses the Wolf Ring if one is worn, otherwise the armor set's double-tap power.
+            armorAbility = KeybindLoader.RegisterKeybind(this, "Armor Ability", Microsoft.Xna.Framework.Input.Keys.V);
             WingsOfSeath = KeybindLoader.RegisterKeybind(this, "Wings of Seath speed toggle", Microsoft.Xna.Framework.Input.Keys.U);
-            //armor set bonus keybinds
-            WitchScream = KeybindLoader.RegisterKeybind(this, "Witchking Scream", Microsoft.Xna.Framework.Input.Keys.V);
-            KrakensCast = KeybindLoader.RegisterKeybind(this, "Krakens Cast", Microsoft.Xna.Framework.Input.Keys.V);
-            Shunpo = KeybindLoader.RegisterKeybind(this, "Shunpo", Microsoft.Xna.Framework.Input.Keys.V);
             //SwordflipKey = KeybindLoader.RegisterKeybind(this, "Sword Flip", Microsoft.Xna.Framework.Input.Keys.P);
             PrintPosition = KeybindLoader.RegisterKeybind(this, "Print Position", Microsoft.Xna.Framework.Input.Keys.P);
             StorageKey = KeybindLoader.RegisterKeybind(this, "Open Storage", Microsoft.Xna.Framework.Input.Keys.T);
@@ -484,8 +479,8 @@ namespace tsorcRevamp
             Filters.Scene["tsorcRevamp:SpazShockwave"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(SpazShockwaveEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
             CatShockwaveEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ScreenFilters/TriadShockwave", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Filters.Scene["tsorcRevamp:CatShockwave"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(CatShockwaveEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
-            ArtoriasNovaDistortionEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ScreenFilters/TriadShockwave", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Filters.Scene["tsorcRevamp:ArtoriasNovaDistortion"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(ArtoriasNovaDistortionEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
+            KhalidNovaDistortionEffect = ModContent.Request<Effect>("tsorcRevamp/Effects/ScreenFilters/TriadShockwave", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Filters.Scene["tsorcRevamp:KhalidNovaDistortion"] = new Filter(new ScreenShaderData(new Terraria.Ref<Effect>(KhalidNovaDistortionEffect), "TriadShockwavePass").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
 
             NoiseTurbulent = (Texture2D)ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/TurbulentNoise", ReLogic.Content.AssetRequestMode.ImmediateLoad);
             NoiseSplotchy = (Texture2D)ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/SplotchyNoise", ReLogic.Content.AssetRequestMode.ImmediateLoad);
@@ -531,6 +526,7 @@ namespace tsorcRevamp
             tsorcItemDropRuleConditions.SuperHardmodeRule = new SuperHardmodeRule();
             tsorcItemDropRuleConditions.FirstBagRule = new FirstBagRule();
             tsorcItemDropRuleConditions.CursedRule = new CursedRule();
+            tsorcItemDropRuleConditions.UndyingSunBurningRule = new UndyingSunBurningRule();
             tsorcItemDropRuleConditions.FirstBagCursedRule = new FirstBagCursedRule();
             tsorcItemDropRuleConditions.AdventureModeRule = new AdventureModeRule();
             tsorcItemDropRuleConditions.NonAdventureModeRule = new NonAdventureModeRule();
@@ -600,7 +596,7 @@ namespace tsorcRevamp
                 ModContent.NPCType<NPCs.Invaders.GreatRedKnight>(),
                 ModContent.NPCType<NPCs.Bosses.SuperHardMode.Gwyn>(),
                 ModContent.NPCType<NPCs.Bosses.Primordial.PrimeGwyn>(),
-                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>(),
+                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>(),
                 ModContent.NPCType<NPCs.Invaders.HeroofLumelia>(),
                 ModContent.NPCType<NPCs.FriendlyPuppets.MirrorInvader>(),
             };
@@ -1167,7 +1163,7 @@ namespace tsorcRevamp
                 {   ItemID.SkeletronPrimeBossBag    , BossExtras.SublimeBoneDust    },
                 {   ItemID.PlanteraBossBag          , BossExtras.StaminaVessel      },
                 {   ItemID.GolemBossBag             , BossExtras.DarkSoulsOnly      },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(), BossExtras.DarkSoulsOnly      },
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(), BossExtras.DarkSoulsOnly      },
                 {   ItemID.FishronBossBag           , BossExtras.StaminaVessel      },
                 {   ItemID.CultistBossBag           , BossExtras.DarkSoulsOnly      },
                 {   ItemID.MoonLordBossBag          , BossExtras.DarkSoulsOnly      },
@@ -1214,7 +1210,7 @@ namespace tsorcRevamp
                 {   ModContent.ItemType<WyvernMageShadowBag>()      , BossExtras.SoulVessel
                                                                     | BossExtras.SublimeBoneDust    }, 
                 {   ModContent.ItemType<OolacileSorcererBag>()      , BossExtras.GuardianSoul       },
-                {   ModContent.ItemType<ArtoriasBag>()              , BossExtras.GuardianSoul
+                {   ModContent.ItemType<KhalidBag>()              , BossExtras.GuardianSoul
                                                                     | BossExtras.StaminaVessel      },
                 {   ModContent.ItemType<HellkiteBag>()              , BossExtras.GuardianSoul       },
                 {   ModContent.ItemType<SeathBag>()                 , BossExtras.SublimeBoneDust    },
@@ -1237,7 +1233,7 @@ namespace tsorcRevamp
                 ItemID.SkeletronPrimeBossBag,
                 ItemID.PlanteraBossBag,
                 ItemID.GolemBossBag,
-                ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(),
+                ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(),
                 ItemID.FishronBossBag,
                 ItemID.CultistBossBag,
                 ItemID.MoonLordBossBag,
@@ -1269,7 +1265,7 @@ namespace tsorcRevamp
                 ModContent.ItemType<ChaosBag>(),
                 ModContent.ItemType<WyvernMageShadowBag>(),
                 ModContent.ItemType<OolacileSorcererBag>(),
-                ModContent.ItemType<ArtoriasBag>(),
+                ModContent.ItemType<KhalidBag>(),
                 ModContent.ItemType<HellkiteBag>(),
                 ModContent.ItemType<SeathBag>(),
                 ModContent.ItemType<WitchkingBag>(),
@@ -1309,7 +1305,7 @@ namespace tsorcRevamp
                 {   ItemID.SkeletronPrimeBossBag    , NPCID.SkeletronPrime      },      // but it doesn't really matter
                 {   ItemID.PlanteraBossBag          , NPCID.Plantera            },      // while their values are the same
                 {   ItemID.GolemBossBag             , NPCID.Golem               },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(), ModContent.NPCType<NPCs.Bosses.Ornsmough.Smough>() },
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(), ModContent.NPCType<NPCs.Bosses.Pallbearers.Tariq>() },
                 {   ItemID.FishronBossBag           , NPCID.DukeFishron         },
                 {   ItemID.CultistBossBag           , NPCID.CultistBoss         },
                 {   ItemID.MoonLordBossBag          , NPCID.MoonLordCore        },
@@ -1340,14 +1336,14 @@ namespace tsorcRevamp
                 {   ModContent.ItemType<DeathBag>()                 , ModContent.NPCType<Death>()                                                       },
                 {   ModContent.ItemType<MindflayerIllusionBag>()    , ModContent.NPCType<BrokenOkiku>()                                                 },
                 {   ModContent.ItemType<AttraidiesBag>()            , ModContent.NPCType<Attraidies>()                                                  },
-                {   ModContent.ItemType<KrakenBag>()                , ModContent.NPCType<WaterFiendKraken>()                                            },
+                {   ModContent.ItemType<KrakenBag>()                , ModContent.NPCType<Kraken>()                                            },
                 {   ModContent.ItemType<MarilithBag>()              , ModContent.NPCType<FireFiendMarilith>()                                           },
-                {   ModContent.ItemType<LichBag>()                  , ModContent.NPCType<EarthFiendLich>()                                              },
+                {   ModContent.ItemType<LichBag>()                  , ModContent.NPCType<Nahdir>()                                              },
                 {   ModContent.ItemType<BlightBag>()                , ModContent.NPCType<Blight>()                                                      },
                 {   ModContent.ItemType<ChaosBag>()                 , ModContent.NPCType<Chaos>()                                                       },
                 {   ModContent.ItemType<WyvernMageShadowBag>()      , ModContent.NPCType<WyvernMageShadow>()                                            },
                 {   ModContent.ItemType<OolacileSorcererBag>()      , ModContent.NPCType<GrandOccultist>()                                     },
-                {   ModContent.ItemType<ArtoriasBag>()              , ModContent.NPCType<Artorias>()                                                    },
+                {   ModContent.ItemType<KhalidBag>()              , ModContent.NPCType<Khalid>()                                                    },
                 {   ModContent.ItemType<HellkiteBag>()              , ModContent.NPCType<HellkiteDrake>()                                               },
                 {   ModContent.ItemType<SeathBag>()                 , ModContent.NPCType<SeathTheScalelessHead>()                                       },
                 {   ModContent.ItemType<WitchkingBag>()             , ModContent.NPCType<Witchking>()                                                   },
@@ -1386,7 +1382,7 @@ namespace tsorcRevamp
                                                         {
                                                             ItemID.Picksaw
                                                         }                                   },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(),   new List<int>()
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(),   new List<int>()
                                                         {
                                                             ItemID.Picksaw
                                                         }                                   },
@@ -1443,7 +1439,7 @@ namespace tsorcRevamp
                                                             // CrestOfLife removed — Plantera is optional now, see MindCube.cs
                                                             ItemDropRule.Common(ModContent.ItemType<SoulOfLife>(), 1, 30, 30)
                                                         }                                                                                },
-                {   ModContent.ItemType<NPCs.Bosses.Ornsmough.OrnsmoughBag>(),   new List<IItemDropRule>()
+                {   ModContent.ItemType<NPCs.Bosses.Pallbearers.PallbearersBag>(),   new List<IItemDropRule>()
                                                         {
                                                             ItemDropRule.ByCondition(tsorcItemDropRuleConditions.NonAdventureModeRule,
                                                                                      ItemID.Picksaw, 3)
@@ -1776,11 +1772,11 @@ namespace tsorcRevamp
             ModContent.NPCType<GreatSerpentTail>()
         };
 
-            LichKingSerpentSegments = new List<int>()
+            NahdirSerpentSegments = new List<int>()
         {
-            ModContent.NPCType<LichKingSerpentHead>(),
-            ModContent.NPCType<LichKingSerpentBody>(),
-            ModContent.NPCType<LichKingSerpentTail>()
+            ModContent.NPCType<NahdirSerpentHead>(),
+            ModContent.NPCType<NahdirSerpentBody>(),
+            ModContent.NPCType<NahdirSerpentTail>()
         };
 
             SeathSegments = new List<int>()
@@ -1872,6 +1868,7 @@ namespace tsorcRevamp
             ModContent.NPCType<StoryPropActor>(),
             ModContent.NPCType<StoryElijahActor>(),
             ModContent.NPCType<StoryMiakodaActor>(),
+            ModContent.NPCType<UndyingSun>(),
             ModContent.NPCType<GwynBossVision>()
             };
             #endregion
@@ -1897,7 +1894,8 @@ namespace tsorcRevamp
                 ModContent.NPCType<StoryWispActor>(),
                 ModContent.NPCType<StoryPropActor>(),
                 ModContent.NPCType<StoryElijahActor>(),
-                ModContent.NPCType<StoryMiakodaActor>()
+                ModContent.NPCType<StoryMiakodaActor>(),
+                ModContent.NPCType<UndyingSun>() // Removed behind the black once Red has caught it
             };
             #endregion
 
@@ -2017,8 +2015,8 @@ namespace tsorcRevamp
             #region Undead NPC list
             UndeadNPCs = new List<int>()
             {
-                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.AncientCentipede.AncientCentipede>(),
-                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.AncientCentipede.AncientCentipedeHurtbox>(),
+                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.AncientCentipede.AncientCentipede>(),
+                ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.AncientCentipede.AncientCentipedeHurtbox>(),
                 NPCID.Zombie,
                 NPCID.Skeleton,
                 NPCID.BaldZombie,
@@ -2137,9 +2135,9 @@ namespace tsorcRevamp
                 WormNPCs.AddRange(GhostDragonSegments);
                 WormNPCs.AddRange(HellkiteDragonSegments);
                 WormNPCs.AddRange(GreatSerpentSegments);
-                WormNPCs.AddRange(LichKingSerpentSegments);
-                WormNPCs.Add(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.AncientCentipede.AncientCentipede>());
-                WormNPCs.Add(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.AncientCentipede.AncientCentipedeHurtbox>());
+                WormNPCs.AddRange(NahdirSerpentSegments);
+                WormNPCs.Add(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.AncientCentipede.AncientCentipede>());
+                WormNPCs.Add(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.AncientCentipede.AncientCentipedeHurtbox>());
                 WormNPCs.AddRange(SeathSegments);
             }
             #endregion
@@ -2202,7 +2200,7 @@ namespace tsorcRevamp
                 {ModContent.ItemType<Content.Items.Armor.Enemy.QuaraHydromancerSet.QuaraHydromancerHeadpiece>(), Content.Items.Armor.Enemy.QuaraHydromancerSet.QuaraHydromancerHeadpiece.MaxMana},
                 {ModContent.ItemType<GenjiGreaves>(), GenjiGreaves.MaxMana},
                 {ModContent.ItemType<MimeticHat>(), MimeticHat.MaxMana},
-                {ModContent.ItemType<ArtoriasOfTheAbyssHelm>(), ArtoriasOfTheAbyssHelm.MaxMana},
+                {ModContent.ItemType<KhalidOfTheAbyssHelm>(), KhalidOfTheAbyssHelm.MaxMana},
                 {ModContent.ItemType<RedHerosHat>(), RedHerosHat.MaxMana},
                 {ModContent.ItemType<LudensTempestItem>(), LudensTempestItem.Mana},
                 {ModContent.ItemType<RedClothTunic>(), RedClothTunic.MaxMana},
@@ -2248,6 +2246,7 @@ namespace tsorcRevamp
             tsorcItemDropRuleConditions.SuperHardmodeRule = null;
             tsorcItemDropRuleConditions.FirstBagRule = null;
             tsorcItemDropRuleConditions.CursedRule = null;
+            tsorcItemDropRuleConditions.UndyingSunBurningRule = null;
             tsorcItemDropRuleConditions.FirstBagCursedRule = null;
             tsorcItemDropRuleConditions.AdventureModeRule = null;
             tsorcItemDropRuleConditions.NonAdventureModeRule = null;
@@ -2255,13 +2254,9 @@ namespace tsorcRevamp
             tsorcItemDropRuleConditions.DownedSkeletronRule = null;
             tsorcItemDropRuleConditions.DownedSkeletronOrNitoRule = null;
             toggleDragoonBoots = null;
-            reflectionShiftKey = null;
             specialAbility = null;
-            WitchScream = null;
-            KrakensCast = null;
-            WolfRing = null;
+            armorAbility = null;
             WingsOfSeath = null;
-            Shunpo = null;
             PrintPosition = null;
             KillAllowed = null;
             PlaceAllowed = null;
@@ -2575,7 +2570,8 @@ namespace tsorcRevamp
                             minionPacket.Write(modPlayer.MinionCircleRadius);
                             minionPacket.Write(modPlayer.Turboboost);
                             //minionPacket.WriteVector2(modPlayer.CursorPosition);
-                            minionPacket.Send();
+                            // Not back to the owner: an old value would undo the change they made since.
+                            minionPacket.Send(-1, player);
                         }
                         break;
                     }
@@ -3291,24 +3287,21 @@ namespace tsorcRevamp
                     break;
                 }
 
-                case tsorcPacketID.ArtoriasSewerDrainSync:
+                case tsorcPacketID.KhalidSewerDrainSync:
                 {
-                    Systems.ArtoriasSewerDrain.ReceivePacket(reader);
+                    Systems.KhalidSewerDrain.ReceivePacket(reader);
                     break;
                 }
 
                 case tsorcPacketID.UseEmberOfTheFirstDawn:
                 {
-                    if (Main.netMode == NetmodeID.Server)
-                    {
-                        Content.Items.BossItems.EmberOfTheFirstDawn.ResolveUse(Main.player[whoAmI]);
-                    }
+                    UndyingSunChoice.ReceivePacket(reader, whoAmI);
                     break;
                 }
 
-                case tsorcPacketID.SyncOrnsteinStatic:
+                case tsorcPacketID.SyncLastRiteStatic:
                 {
-                    Content.Items.Armor.Enemy.OrnsteinSpellbladePlayer.ReceiveStaticPacket(reader, whoAmI);
+                    Content.Items.Armor.Enemy.LastRiteSpellbladePlayer.ReceiveStaticPacket(reader, whoAmI);
                     break;
                 }
 
@@ -4014,14 +4007,14 @@ namespace tsorcRevamp
                 bossChecklist.Call(
                     "LogBoss", // Name of the call
                     this,
-                    nameof(EarthFiendLich),
+                    nameof(Nahdir),
                     20.3f, // Tier (look above)
-                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<EarthFiendLich>())), // Downed variable (the one keeping track the boss has been defeated once)
-                    ModContent.NPCType<EarthFiendLich>(),
+                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Nahdir>())), // Downed variable (the one keeping track the boss has been defeated once)
+                    ModContent.NPCType<Nahdir>(),
                     new Dictionary<string, object>()
                     {
-                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<EarthFiendLich>(), Language.GetText("Mods.tsorcRevamp.NPCs.EarthFiendLich.DisplayName")),
-                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.EarthFiendLichDesc"),
+                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<Nahdir>(), Language.GetText("Mods.tsorcRevamp.NPCs.Nahdir.DisplayName")),
+                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.NahdirDesc"),
                         ["spawnItems"] = ModContent.ItemType<DyingEarthCrystal>()
                     }
                     );
@@ -4046,14 +4039,14 @@ namespace tsorcRevamp
                 bossChecklist.Call(
                     "LogBoss", // Name of the call
                     this,
-                    nameof(Artorias),
+                    nameof(Khalid),
                     20.5f, // Tier (look above)
-                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Artorias>())), // Downed variable (the one keeping track the boss has been defeated once)
-                    ModContent.NPCType<Artorias>(),
+                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Khalid>())), // Downed variable (the one keeping track the boss has been defeated once)
+                    ModContent.NPCType<Khalid>(),
                     new Dictionary<string, object>()
                     {
-                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<Artorias>(), Language.GetText("Mods.tsorcRevamp.NPCs.Artorias.DisplayName")),
-                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.ArtoriasDesc"),
+                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<Khalid>(), Language.GetText("Mods.tsorcRevamp.NPCs.Khalid.DisplayName")),
+                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.KhalidDesc"),
                         ["spawnItems"] = ModContent.ItemType<DarkMagicRing>()
                     }
                     );
@@ -4062,14 +4055,14 @@ namespace tsorcRevamp
                 bossChecklist.Call(
                     "LogBoss", // Name of the call
                     this,
-                    nameof(WaterFiendKraken),
+                    nameof(Kraken),
                     20.6f, // Tier (look above)
-                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<WaterFiendKraken>())), // Downed variable (the one keeping track the boss has been defeated once)
-                    ModContent.NPCType<WaterFiendKraken>(),
+                    () => tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<Kraken>())), // Downed variable (the one keeping track the boss has been defeated once)
+                    ModContent.NPCType<Kraken>(),
                     new Dictionary<string, object>()
                     {
-                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<WaterFiendKraken>(), Language.GetText("Mods.tsorcRevamp.NPCs.WaterFiendKraken.DisplayName")),
-                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.WaterFiendKrakenDesc"),
+                        ["displayName"] = EncounterPresentationRegistry.GetClassifiedDisplayName(ModContent.NPCType<Kraken>(), Language.GetText("Mods.tsorcRevamp.NPCs.Kraken.DisplayName")),
+                        ["spawnInfo"] = Language.GetText("Mods.tsorcRevamp.BossChecklist.KrakenDesc"),
                         ["spawnItems"] = ModContent.ItemType<DyingWaterCrystal>()
                     }
                     );
@@ -4348,7 +4341,10 @@ namespace tsorcRevamp
             "QuickMount",
             "tsorcRevamp/Dodge Roll",
             "SmartSelect",
-            "tsorcRevamp/2nd Slot"
+            "tsorcRevamp/2nd Slot",
+            "tsorcRevamp/Special Ability",
+            "tsorcRevamp/Armor Ability",
+            "MapStyle"
         };
 
         private sealed class RecommendedControlsSnapshot
@@ -4359,7 +4355,8 @@ namespace tsorcRevamp
         private static string RecommendedControlsSnapshotPath => Path.Combine(
             Main.SavePath, "ModConfigs", "tsorcRevampData", "recommended-controls-backup-v1.json");
 
-        private static bool CaptureRecommendedControlBindings()
+        // Saves one input mode's bindings, for every profile, so a preset can be undone. Null triggers = all of them.
+        internal static bool CaptureControlBindings(InputMode inputMode, string[] triggers, string snapshotPath)
         {
             if (Main.dedServ || PlayerInput.Profiles == null)
             {
@@ -4371,35 +4368,46 @@ namespace tsorcRevamp
                 RecommendedControlsSnapshot snapshot = new();
                 foreach ((string profileName, PlayerInputProfile profile) in PlayerInput.Profiles)
                 {
-                    if (!profile.InputModes.TryGetValue(InputMode.Keyboard, out KeyConfiguration keyboard))
+                    if (!profile.InputModes.TryGetValue(inputMode, out KeyConfiguration configuration))
                     {
                         continue;
                     }
 
-                    Dictionary<string, List<string>> bindings = new();
-                    foreach (string trigger in RecommendedControlTriggers)
+                    IEnumerable<string> savedTriggers = configuration.KeyStatus.Keys;
+                    if (triggers != null)
                     {
-                        bindings[trigger] = keyboard.KeyStatus.TryGetValue(trigger, out List<string> keys)
-                            ? new List<string>(keys)
-                            : null;
+                        savedTriggers = triggers;
+                    }
+
+                    Dictionary<string, List<string>> bindings = new();
+                    foreach (string trigger in savedTriggers)
+                    {
+                        if (configuration.KeyStatus.TryGetValue(trigger, out List<string> keys))
+                        {
+                            bindings[trigger] = new List<string>(keys);
+                        }
+                        else
+                        {
+                            bindings[trigger] = null;
+                        }
                     }
                     snapshot.Profiles[profileName] = bindings;
                 }
 
-                Directory.CreateDirectory(Path.GetDirectoryName(RecommendedControlsSnapshotPath));
-                File.WriteAllText(RecommendedControlsSnapshotPath, JsonConvert.SerializeObject(snapshot, Formatting.Indented));
+                Directory.CreateDirectory(Path.GetDirectoryName(snapshotPath));
+                File.WriteAllText(snapshotPath, JsonConvert.SerializeObject(snapshot, Formatting.Indented));
                 return true;
             }
             catch (Exception e)
             {
-                ModContent.GetInstance<tsorcRevamp>().Logger.Warn("Could not back up controls before applying the recommended preset: " + e);
+                ModContent.GetInstance<tsorcRevamp>().Logger.Warn("Could not back up controls before applying a preset: " + e);
                 return false;
             }
         }
 
-        private static bool RestoreRecommendedControlBindings()
+        internal static bool RestoreControlBindings(InputMode inputMode, string snapshotPath)
         {
-            if (Main.dedServ || PlayerInput.Profiles == null || !File.Exists(RecommendedControlsSnapshotPath))
+            if (Main.dedServ || PlayerInput.Profiles == null || !File.Exists(snapshotPath))
             {
                 return true;
             }
@@ -4407,7 +4415,7 @@ namespace tsorcRevamp
             try
             {
                 RecommendedControlsSnapshot snapshot = JsonConvert.DeserializeObject<RecommendedControlsSnapshot>(
-                    File.ReadAllText(RecommendedControlsSnapshotPath));
+                    File.ReadAllText(snapshotPath));
                 if (snapshot?.Profiles == null)
                 {
                     return false;
@@ -4416,7 +4424,7 @@ namespace tsorcRevamp
                 foreach ((string profileName, Dictionary<string, List<string>> bindings) in snapshot.Profiles)
                 {
                     if (!PlayerInput.Profiles.TryGetValue(profileName, out PlayerInputProfile profile)
-                        || !profile.InputModes.TryGetValue(InputMode.Keyboard, out KeyConfiguration keyboard))
+                        || !profile.InputModes.TryGetValue(inputMode, out KeyConfiguration configuration))
                     {
                         continue;
                     }
@@ -4425,11 +4433,11 @@ namespace tsorcRevamp
                     {
                         if (keys == null)
                         {
-                            keyboard.KeyStatus.Remove(trigger);
+                            configuration.KeyStatus.Remove(trigger);
                         }
                         else
                         {
-                            keyboard.KeyStatus[trigger] = new List<string>(keys);
+                            configuration.KeyStatus[trigger] = new List<string>(keys);
                         }
                     }
                 }
@@ -4440,12 +4448,12 @@ namespace tsorcRevamp
                     return false;
                 }
 
-                File.Delete(RecommendedControlsSnapshotPath);
+                File.Delete(snapshotPath);
                 return true;
             }
             catch (Exception e)
             {
-                ModContent.GetInstance<tsorcRevamp>().Logger.Warn("Could not restore controls from the recommended preset backup: " + e);
+                ModContent.GetInstance<tsorcRevamp>().Logger.Warn("Could not restore controls from a preset backup: " + e);
                 return false;
             }
         }
@@ -4454,7 +4462,7 @@ namespace tsorcRevamp
         {
             if (enabled)
             {
-                if (!CaptureRecommendedControlBindings())
+                if (!CaptureControlBindings(InputMode.Keyboard, RecommendedControlTriggers, RecommendedControlsSnapshotPath))
                 {
                     return false;
                 }
@@ -4463,7 +4471,7 @@ namespace tsorcRevamp
                 return RecommendedControlBindingsMatch();
             }
 
-            return RestoreRecommendedControlBindings();
+            return RestoreControlBindings(InputMode.Keyboard, RecommendedControlsSnapshotPath);
         }
 
         internal static bool TryToggleRecommendedControlsFromItem(out bool enabled)
@@ -4518,11 +4526,16 @@ namespace tsorcRevamp
 
                 changed |= SetRecommendedBinding(keyboard, "QuickHeal", "R", onlyIfDefaultOrOldDefault, "H", "F", "R");
                 changed |= SetRecommendedBinding(keyboard, "QuickMana", "F", onlyIfDefaultOrOldDefault, "J", "R", "F");
-                changed |= SetRecommendedBinding(keyboard, "Inventory", "Q", onlyIfDefaultOrOldDefault, "Escape", "Q");
+                changed |= SetRecommendedBinding(keyboard, "Inventory", "Tab", onlyIfDefaultOrOldDefault, "Escape", "Q", "Tab");
                 changed |= SetRecommendedBinding(keyboard, "QuickMount", "G", onlyIfDefaultOrOldDefault, "R", "G");
                 changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/Dodge Roll", "LeftShift", onlyIfDefaultOrOldDefault, "LeftAlt", "LeftShift");
                 changed |= SetRecommendedBinding(keyboard, "SmartSelect", "LeftAlt", onlyIfDefaultOrOldDefault, "LeftShift", "LeftAlt");
                 changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/2nd Slot", "Mouse2", onlyIfDefaultOrOldDefault, "Mouse2");
+                changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/Special Ability", "Q", onlyIfDefaultOrOldDefault, "Q");
+                changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/Armor Ability", "V", onlyIfDefaultOrOldDefault, "V");
+
+                // Vanilla cycles the minimap style on Tab, so it moves to N to keep Tab free for Inventory.
+                changed |= SetRecommendedBinding(keyboard, "MapStyle", "N", onlyIfDefaultOrOldDefault, "Tab", "N");
             }
 
             if (changed && !onlyIfDefaultOrOldDefault)
@@ -4612,11 +4625,14 @@ namespace tsorcRevamp
 
             return BindingMatches(keyboard, "QuickHeal", "R")
                 && BindingMatches(keyboard, "QuickMana", "F")
-                && BindingMatches(keyboard, "Inventory", "Q")
+                && BindingMatches(keyboard, "Inventory", "Tab")
                 && BindingMatches(keyboard, "QuickMount", "G")
                 && BindingMatches(keyboard, "tsorcRevamp/Dodge Roll", "LeftShift")
                 && BindingMatches(keyboard, "SmartSelect", "LeftAlt")
-                && BindingMatches(keyboard, "tsorcRevamp/2nd Slot", "Mouse2");
+                && BindingMatches(keyboard, "tsorcRevamp/2nd Slot", "Mouse2")
+                && BindingMatches(keyboard, "tsorcRevamp/Special Ability", "Q")
+                && BindingMatches(keyboard, "tsorcRevamp/Armor Ability", "V")
+                && BindingMatches(keyboard, "MapStyle", "N");
         }
 
         private static bool SetRecommendedBinding(KeyConfiguration keyboard, string trigger, string recommendedKey, bool onlyIfDefaultOrOldDefault, params string[] defaultOrRecommendedKeys)
@@ -5392,9 +5408,10 @@ namespace tsorcRevamp
         public const byte ReportDrakeGrabBite = 50;
         /// <summary>Server to clients: a cutscene started or stopped (Systems/CutsceneSystem.cs).</summary>
         public const byte CutsceneSync = 51;
-        /// <summary>A player's Ornstein Static count changed, so others can draw its sparks.</summary>
-        public const byte SyncOrnsteinStatic = 52;
-        /// <summary>Client to server: this player used the Ember of the First Dawn.</summary>
+        /// <summary>A player's Alaudeen Static count changed, so others can draw its sparks.</summary>
+        public const byte SyncLastRiteStatic = 52;
+        /// <summary>Client to server: this player's answer to the Undying Sun choice. Server to clients: the accepted answer and
+        /// its player (UI/UndyingSunChoice.cs).</summary>
         public const byte UseEmberOfTheFirstDawn = 53;
         /// <summary>Client to server: summoner class eligibility for hostile Soul Mimic rituals.</summary>
         public const byte SyncMirrorSummonerClass = 54;
@@ -5404,9 +5421,9 @@ namespace tsorcRevamp
         public const byte EventMaterializationBurst = 56;
 
         public const byte SyncElectrocuteVars = 57;
-        /// <summary>Server to clients: Ruins of Artorias sewer drain progress (Systems/ArtoriasSewerDrain.cs). Payload: action byte,
+        /// <summary>Server to clients: Ruins of Khalid sewer drain progress (Systems/KhalidSewerDrain.cs). Payload: action byte,
         /// row short, amount-or-finished byte.</summary>
-        public const byte ArtoriasSewerDrainSync = 58;
+        public const byte KhalidSewerDrainSync = 58;
         /// <summary>Client asks the server to open a 2x2 EmberVessel pickup and spawn its Pale or Radiant Ember.</summary>
         public const byte OpenEmberVessel = 59;
         /// <summary>Victim client reports an Ichor Vessel contact; the server validates and consumes it.</summary>

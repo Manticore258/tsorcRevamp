@@ -15,7 +15,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
     public class ToxicGasNovaFog : ModProjectile
     {
         // Dust-only (hide = true below) - reuse the shared invisible placeholder rather than new art,
-        // same convention as PoisonTrailCloud.cs/ArtoriasAbyssBlast.cs/BlindingPulse.cs.
+        // same convention as PoisonTrailCloud.cs/KhalidAbyssBlast.cs/BlindingPulse.cs.
         public override string Texture => "tsorcRevamp/NPCs/Invaders/PuppetPlaceholder";
 
         public const int Diameter = 800; // 2x Eland's 400px nova radius

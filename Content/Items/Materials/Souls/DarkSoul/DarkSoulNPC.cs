@@ -46,11 +46,11 @@ public class DarkSoulNPC : GlobalNPC
                         bool isRequiredShmBoss = Systems.AbyssWorldSystem.IsRequiredBoss(npc.type);
                         bool isOptionalShmBoss = npc.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.HellkiteDrake.HellkiteDrake>()
                             || npc.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.GrandOccultist.GrandOccultist>()
-                            || npc.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Blight>()
                             || npc.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Chaos>()
                             || npc.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.DarkCloud>()
                             || npc.type == ModContent.NPCType<NPCs.Bosses.SuperHardMode.Witchking>();
 
+                        // Khalid is left out of both lists on purpose: he isn't holding the Abyss open, and he has his own death line.
                         if (isRequiredShmBoss || isOptionalShmBoss)
                         {
                             string messageKey = isRequiredShmBoss ? "NPCs.SHM.BossDeath" : "NPCs.SHM.OptionalBossDeath";

@@ -622,7 +622,7 @@ namespace tsorcRevamp.Content.Items.Weapons.Melee.Broadswords
             float age = Projectile.ai[1];
 
             // Hold action: letting go at any point makes this a plain swing; still holding once HoldActionTicks
-            // have passed trades the swing for the weapon's hold move (Artorias's flip leap).
+            // have passed trades the swing for the weapon's hold move (Khalid's flip leap).
             if (isOwner && weapon.HoldActionTicks > 0 && !holdResolved)
             {
                 if (!player.controlUseItem)

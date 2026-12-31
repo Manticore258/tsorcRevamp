@@ -23,7 +23,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
         // Golden-ratio step per projectile identity: a 0..1 noise phase that differs for every crescent in a ring.
         const float FanNoisePhaseStep = 0.618f;
         // One pixel filter for every layer of the fan projectile: the nebula crescent is already 2px, so the
-        // ribbon, orbit and turn pulse (and ArtoriasFanSourceVFX's release knot) snap to the same 2px grid.
+        // ribbon, orbit and turn pulse (and KhalidFanSourceVFX's release knot) snap to the same 2px grid.
         internal const float FanPixelBlockSize = 2f;
 
         bool UsesFanBoomerangVFX => Projectile.ai[1] >= 0.5f;
@@ -185,21 +185,21 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
                     float history = 1f - i / (float)Projectile.oldPos.Length;
                     Vector2 oldCenter = Projectile.oldPos[i] + Projectile.Size * 0.5f;
                     float echoOpacity = (0.22f + history * 0.30f) * fade;
-                    ArtoriasVFX.DrawNebulaCrescent(oldCenter, Projectile.oldRot[i],
+                    KhalidVFX.DrawNebulaCrescent(oldCenter, Projectile.oldRot[i],
                         FanCrescentDrawSize * 0.87f, noisePhase, echoOpacity);
                 }
 
                 // Ribbon and orbit keep the travel heading, not the spin: they describe the path.
-                ArtoriasVFX.DrawBoomerangRibbon(Projectile.Center - direction * 40f,
+                KhalidVFX.DrawBoomerangRibbon(Projectile.Center - direction * 40f,
                     rotation + MathHelper.PiOver2, new Vector2(38f, 116f),
                     returning, curveDirection: 1f, opacity: 0.88f * fade, pixelBlockSize: FanPixelBlockSize);
-                ArtoriasVFX.DrawBoomerangOrbit(Projectile.Center, Vector2.One * 92f,
+                KhalidVFX.DrawBoomerangOrbit(Projectile.Center, Vector2.One * 92f,
                     rotation * 0.28f, returning, curveDirection: 1f, opacity: 0.86f * fade,
                     pixelBlockSize: FanPixelBlockSize);
 
                 // The spinning nebula crescent on top (procedural; replaced the purple sprite crescent). Its dense
                 // body and silver inner edge carry the projectile's silhouette over the ribbon and orbit.
-                ArtoriasVFX.DrawNebulaCrescent(Projectile.Center, Projectile.rotation,
+                KhalidVFX.DrawNebulaCrescent(Projectile.Center, Projectile.rotation,
                     FanCrescentDrawSize, noisePhase, fade);
 
                 // Turnaround cue: the same expanding magenta vortex Boomerang Crescent flashes.
@@ -207,7 +207,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
                 {
                     float pulseProgress = _fanStateTicks / (float)FanTurnPulseTicks;
                     Vector2 pulseSize = Vector2.One * MathHelper.Lerp(74f, 108f, pulseProgress);
-                    ArtoriasVFX.DrawBoomerangPulse(Projectile.Center, pulseSize, pulseProgress, 0.88f,
+                    KhalidVFX.DrawBoomerangPulse(Projectile.Center, pulseSize, pulseProgress, 0.88f,
                         FanPixelBlockSize);
                 }
                 return false;
@@ -216,8 +216,8 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
             float animationProgress = (Projectile.frame + Projectile.frameCounter / 4f)
                 / Main.projFrames[Type];
             // 94x110 = the old 78x92 at +20%, matching the approved C-shaped arc revamp
-            // (ArtoriasSwordSwipe.fx - see the offline preview harness's abyss_slash_arc FOCUS).
-            ArtoriasVFX.DrawSwordSwipe(Projectile.Center, rotation,
+            // (KhalidSwordSwipe.fx - see the offline preview harness's abyss_slash_arc FOCUS).
+            KhalidVFX.DrawSwordSwipe(Projectile.Center, rotation,
                 new Vector2(94f, 110f), animationProgress, 0.94f);
             return false;
         }

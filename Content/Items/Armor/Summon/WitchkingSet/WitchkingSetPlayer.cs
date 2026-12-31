@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 using tsorcRevamp.Buffs.Armor;
@@ -21,14 +20,6 @@ public class WitchkingSetPlayer : ModPlayer
     public override void ArmorSetBonusActivated()
     {
         if (!Player.HasBuff(ModContent.BuffType<WitchkingScreamCooldown>()) && Equipped)
-        {
-            DoWitchkingScream();
-        }
-    }
-
-    public override void ProcessTriggers(TriggersSet triggersSet)
-    {
-        if (tsorcRevamp.WitchScream.JustReleased && !Player.HasBuff(ModContent.BuffType<WitchkingScreamCooldown>()) && Equipped)
         {
             DoWitchkingScream();
         }

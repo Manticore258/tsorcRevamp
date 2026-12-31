@@ -242,6 +242,8 @@ namespace tsorcRevamp
 
             On_NPC.UpdateNPC_BuffApplyVFX += On_NPC_UpdateNPC_BuffApplyVFX;
 
+            On_NPC.GetTileCollisionParameters += ShrinkFloaterTerrainBody;
+
             On_Player.ApplyEquipFunctional += On_Player_ApplyEquipFunctional;
 
             On_Player.UpdateEquips += On_Player_UpdateEquips;
@@ -392,7 +394,7 @@ namespace tsorcRevamp
                 // The world Abyss leaves the night sky visible behind its stars. Combat voids and the Abyss curse
                 // outside it still black out the whole background.
                 float blackoutOpacity = AbyssVisualOpacity;
-                if (Systems.AbyssWorldSystem.Active && !IsVesselVoidVisualActive() && !IsArtoriasAbyssSurgeActive())
+                if (Systems.AbyssWorldSystem.Active && !IsVesselVoidVisualActive() && !IsKhalidAbyssSurgeActive())
                 {
                     blackoutOpacity = Systems.AbyssWorldSystem.BlackoutOpacity;
                 }
@@ -401,13 +403,13 @@ namespace tsorcRevamp
             }
         }
 
-        private static Artorias FindActiveArtorias()
+        private static Khalid FindActiveKhalid()
         {
             for (int i = 0; i < Main.maxNPCs; i++)
             {
-                if (Main.npc[i].active && Main.npc[i].ModNPC is Artorias artorias)
+                if (Main.npc[i].active && Main.npc[i].ModNPC is Khalid khalid)
                 {
-                    return artorias;
+                    return khalid;
                 }
             }
 
@@ -420,7 +422,7 @@ namespace tsorcRevamp
             {
                 if (Main.gameMenu) return 0f;
                 // Combat voids retain their full-strength visuals, independent of world progression.
-                if (IsVesselVoidVisualActive() || IsArtoriasAbyssSurgeActive()) return 1f;
+                if (IsVesselVoidVisualActive() || IsKhalidAbyssSurgeActive()) return 1f;
                 if (Systems.AbyssWorldSystem.Active) return Systems.AbyssWorldSystem.Darkness;
                 return Main.LocalPlayer?.HasBuff(ModContent.BuffType<Abyss>()) == true ? 1f : 0f;
             }
@@ -428,9 +430,9 @@ namespace tsorcRevamp
 
         internal static bool IsAbyssVisualActive() => AbyssVisualOpacity > 0f;
 
-        internal static bool IsArtoriasAbyssSurgeActive()
+        internal static bool IsKhalidAbyssSurgeActive()
         {
-            return FindActiveArtorias()?.AbyssSurgeActive == true;
+            return FindActiveKhalid()?.AbyssSurgeActive == true;
         }
 
         private static bool IsVesselVoidVisualActive()
@@ -2095,6 +2097,20 @@ namespace tsorcRevamp
         // smaller, sparser flame is spawned here: ~1 tick in 3, scale 1.1-1.6, 1 in 4 a falling ember.
         private const float BurnDustChance = 0.35f;
 
+        // ISmallTerrainBody floaters: tile collision uses the hitbox rounded down to whole tiles less 4px (70px -> 60px),
+        // centred. Vanilla reads this box for walls and slopes only, so combat hitboxes are untouched.
+        private static void ShrinkFloaterTerrainBody(On_NPC.orig_GetTileCollisionParameters orig, NPC self, out Vector2 cPosition, out int cWidth, out int cHeight)
+        {
+            orig(self, out cPosition, out cWidth, out cHeight);
+
+            if (self.ModNPC is ISmallTerrainBody)
+            {
+                cWidth = Math.Max(1, self.width / 16) * 16 - 4;
+                cHeight = Math.Max(1, self.height / 16) * 16 - 4;
+                cPosition = self.Center - new Vector2(cWidth, cHeight) * 0.5f;
+            }
+        }
+
         private static void On_NPC_UpdateNPC_BuffApplyVFX(On_NPC.orig_UpdateNPC_BuffApplyVFX orig, NPC self)
         {
             bool onFire = self.onFire;
@@ -2787,7 +2803,7 @@ namespace tsorcRevamp
                 self.ZoneSnow = true;
             }
 
-            // Crimson and snow only count while the player is actually near their tiles. Vanilla sets these zones from
+            // Crimson, snow and jungle only count while the player is actually near their tiles. Vanilla sets these zones from
             // tile counts anywhere in a ~169x124 window around the player (Main.buffScanAreaWidth/Height), so the music,
             // background and red water reach ~80 tiles past the biome edge. Here we also require
             // BiomeNearbyMinTiles of them inside a small box around the player. Clearing the flags before orig() also
@@ -2820,6 +2836,35 @@ namespace tsorcRevamp
                     && !HasNearbyBiomeTiles(self, tileType => TileID.Sets.SnowBiome[tileType] > 0))
                 {
                     self.ZoneSnow = false;
+                }
+
+                // Jungle uses vanilla's jungle tile list (mud is left out, so bare mud next to the jungle doesn't count)
+                // plus jungle, hive and Lihzahrd background walls so open jungle caverns still qualify.
+                // Queen Bee and Plantera enrage when their target leaves the jungle, so keep vanilla's radius while either is alive.
+                bool jungleBossAlive = NPC.AnyNPCs(NPCID.QueenBee) || NPC.AnyNPCs(NPCID.Plantera);
+
+                if (self.ZoneJungle && !jungleBossAlive)
+                {
+                    bool hasNearbyJungle = HasNearbyBiomeTiles(
+                        self,
+                        tileType => tileType == TileID.JungleGrass
+                            || tileType == TileID.JunglePlants
+                            || tileType == TileID.JunglePlants2
+                            || tileType == TileID.JungleVines
+                            || tileType == TileID.LihzahrdBrick
+                            || tileType == TileID.Hive,
+                        wallType => wallType == WallID.JungleUnsafe
+                            || wallType == WallID.JungleUnsafe1
+                            || wallType == WallID.JungleUnsafe2
+                            || wallType == WallID.JungleUnsafe3
+                            || wallType == WallID.JungleUnsafe4
+                            || wallType == WallID.LihzahrdBrickUnsafe
+                            || wallType == WallID.HiveUnsafe);
+
+                    if (!hasNearbyJungle)
+                    {
+                        self.ZoneJungle = false;
+                    }
                 }
             }
 

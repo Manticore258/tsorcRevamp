@@ -2126,7 +2126,7 @@ namespace tsorcRevamp.NPCs.Invaders
 
         // The front-hand weapon's FINAL DrawData (after DrawPlayer's rotation + PuppetDrawScale transforms) from the
         // most recent puppet draw, with the update tick it was captured on. Lets a projectile re-draw the blade
-        // pixel-for-pixel in a later pass (Artorias's impale draws the sword OVER the impaled player, which the
+        // pixel-for-pixel in a later pass (Khalid's impale draws the sword OVER the impaled player, which the
         // puppet's own pass - behind players - cannot do). The index is where DrawWeaponToLayer put it in the
         // cache; tsorcRevampPlayer.TransformDrawData reads it back via CaptureFinalHeldWeaponDraw once transformed.
         internal DrawData LastHeldWeaponDraw;
@@ -2250,7 +2250,7 @@ namespace tsorcRevamp.NPCs.Invaders
             // being held, but nothing was drawing it. Gated on the same opt-in hold, so puppets that
             // leave MeleeRecoveryLingerTicks at 0 are unaffected.
             (IsWeaponRecoveryPhase && IsHoldingMeleeRecoveryFollowThrough()) ||
-            // A recovery that keeps the composite arm posed (Artorias lists every bespoke recovery in
+            // A recovery that keeps the composite arm posed (Khalid lists every bespoke recovery in
             // UseCompositeArmForAdditionalPhase) keeps the sword for its whole length. Hiding it after the
             // linger left the arm raised toward HoldRotation gripping nothing.
             (IsWeaponRecoveryPhase && CompositeArmActive) ||
@@ -6474,7 +6474,7 @@ namespace tsorcRevamp.NPCs.Invaders
                     LockAttackFacing();
                     if (--PhaseTimer <= 0)
                     {
-                        // The delay hook may read rolled, unsynced subclass state (Artorias's variant): the
+                        // The delay hook may read rolled, unsynced subclass state (Khalid's variant): the
                         // server picks the next swipe or recovery and a client holds this pose until then.
                         if (IsMultiplayerClient)
                         {
@@ -8906,7 +8906,7 @@ namespace tsorcRevamp.NPCs.Invaders
                 Phase == AttackPhase.Breathing ||
                 Phase == AttackPhase.KnivesThrow || Phase == AttackPhase.KnivesThrowPause ||
                 // The whole active dash + (for the stab variant) the impale hold/flick must be
-                // uninterruptible - staggering Artorias mid-impale would leave the target frozen
+                // uninterruptible - staggering Khalid mid-impale would leave the target frozen
                 // with nothing driving the sequence.
                 Phase == AttackPhase.PierceDash || Phase == AttackPhase.PierceStabHold ||
                 Phase == AttackPhase.PierceStabFlick ||
@@ -12633,8 +12633,8 @@ namespace tsorcRevamp.NPCs.Invaders
         // ── Generic shader-based slash trail (opt-in alternative to HasSlashVFX above) ─────────
         // A DynamicTrail ribbon (see PuppetSwordSlashTrail) driven by this puppet's own live hand
         // position / blade direction / reach, instead of the flat Slash.png sprite strip below.
-        // Artorias pioneered this exact pattern (ArtoriasSwordTrail.fx) before moving to the shared
-        // procedural VoidSlashVFX shader (see Artorias.DrawSwordSlashVFX); PuppetSwordSlashTrail
+        // Khalid pioneered this exact pattern (KhalidSwordTrail.fx) before moving to the shared
+        // procedural VoidSlashVFX shader (see Khalid.DrawSwordSlashVFX); PuppetSwordSlashTrail
         // remains the reference implementation of THIS ribbon system for any puppet that opts in
         // with just a spawned projectile + three colors, no boss-specific wiring required.
         // The two systems are mutually exclusive per puppet in practice, but nothing enforces that —
@@ -13245,7 +13245,7 @@ namespace tsorcRevamp.NPCs.Invaders
                     tintColor * (data.color.A / 255f), SpectralCoreTintStrength)
                     * SpectralCoreOpacity;
 
-                // Stripped by default: a ghost-style overlay (Artorias's phantom) is a flat tinted
+                // Stripped by default: a ghost-style overlay (Khalid's phantom) is a flat tinted
                 // silhouette. A giant form that is still "the real body" keeps its armor dyes.
                 if (!SpectralKeepsArmorDyes)
                 {
@@ -14547,7 +14547,7 @@ namespace tsorcRevamp.NPCs.Invaders
         /// <summary>When true, <see cref="ComboMotion.JoustDash"/> also gets the authored 0→1 swing
         /// clock (<c>AttackTicks / SwingSpeedMult</c>) instead of sweeping over the held weapon's
         /// <c>useAnimation</c>. Default false preserves every existing JoustDash tuning exactly (Gwyn's
-        /// Wrath Flurry, Artorias, Dread Wraith's Rotted Fork charge). A puppet whose combo AttackTicks
+        /// Wrath Flurry, Khalid, Dread Wraith's Rotted Fork charge). A puppet whose combo AttackTicks
         /// is SHORTER than its weapon's useAnimation — a fast thrust authored tighter than the item's
         /// swing time — should opt in, or the step is cut off mid-arc (see puppet-swing-tuning's
         /// "reaches t=X before step ends" trap). Deliberately excludes LeapThrust: that motion's

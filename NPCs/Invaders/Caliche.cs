@@ -426,7 +426,7 @@ namespace tsorcRevamp.NPCs.Invaders
             globalNPC.CanUseRopes = true;
             globalNPC.RemembersLastKnownPos = true;
             globalNPC.PoiseStaggerResetsAI = true;
-            // Stagger split (Artorias model): no flinch through any attack state (tells included), full poise on tells,
+            // Stagger split (Khalid model): no flinch through any attack state (tells included), full poise on tells,
             // a quarter on committed swings and set-pieces. Flinch weight and drain are his PoiseProfiles entry (GlobalNPC).
             globalNPC.NoFlinchDuringAttacks = true;
             globalNPC.CommittedPoiseFactor = 0.25f;

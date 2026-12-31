@@ -146,7 +146,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
         }
 
         // Ground-crawler snap: climb a step of up to MaxClimbTiles, or drop up to MaxDropTiles. False = a taller wall or
-        // a deeper pit, which ends the crawler. Shared with Grond's void shockwave.
+        // a deeper pit, which ends the crawler. Shared with The King's Toll's void shockwave.
         internal static bool TrySnapToFloor(float centerX, ref float floorY)
         {
             int tileX = (int)(centerX / 16f);

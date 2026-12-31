@@ -89,7 +89,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.GrandOccultist
         // GrandOolacileAxe.png is 112x104, broadsword convention: haft butt (4,101) -> head (107,6), a 140px
         // diagonal. Held 25% along that haft, so at 0.7 draw scale the head reaches 79px past the hand and
         // 24px of butt trails behind it: a ~103px weapon against a 64px body, the same 1.6x a great weapon
-        // reads at on Artorias. The first pass used 0.9 and rendered as a flagpole twice the boss's height.
+        // reads at on Khalid. The first pass used 0.9 and rendered as a flagpole twice the boss's height.
         // ComboReachBase 113 * 0.7 * ReachMult 1.0 = 79px, so the hitbox IS the visible axe.
         private const float AxeDrawScale = 0.7f;
         private const float AxeComboReach = 113f;
@@ -781,7 +781,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.GrandOccultist
             NPC.npcSlots = 10f; // matches the original: nothing else spawns during the fight
             NPC.timeLeft = 22500;
 
-            // Tier neighbours (EnemyStatInventory): Witchking 170k/65def/350k value, Artorias 250k/75/750k.
+            // Tier neighbours (EnemyStatInventory): Witchking 170k/65def/350k value, Khalid 250k/75/750k.
             NPC.lifeMax = 210000;
             NPC.defense = 65;
             NPC.value = 430000;
@@ -2947,7 +2947,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.GrandOccultist
             }
 
             // Readability light. The puppet body, its armor and the held weapon all sample the world light
-            // map, so in an unlit night arena the whole silhouette goes dark — the same problem Artorias
+            // map, so in an unlit night arena the whole silhouette goes dark — the same problem Khalid
             // solves with a flat white light. White, not red: a red light on dark-red robes is exactly the
             // contrast that made the boss hard to pick out in the first place.
             Lighting.AddLight(NPC.Center, Color.White.ToVector3() * 1.15f);

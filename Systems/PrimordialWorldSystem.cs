@@ -23,8 +23,8 @@ using tsorcRevamp.Utilities;
 namespace tsorcRevamp.Systems
 {
     /// <summary>
-    /// The Primordial world: the Ember of the First Dawn's permanent transformation, its 40-second cutscene, the tile, wall
-    /// and liquid conversion, the arrival at Prime Gwyn's arena, and the world rules that hold afterwards (spawns, boss
+    /// The Primordial world: the Ember of the First Dawn's permanent transformation, its cutscene (Asha and Bodhi's last
+    /// moments in the village, then five places changing), the tile, wall and liquid conversion, the arrival at Prime Gwyn's arena, and the world rules that hold afterwards (spawns, boss
     /// health and damage, bonfire travel, arena debuffs, respawn rejoin).
     ///
     /// Multiplayer: the server decides everything. Scene progress travels in world data (NetSend), so clients and late
@@ -57,7 +57,8 @@ namespace tsorcRevamp.Systems
         }
 
         // ── Scene timeline, in ticks from the confirmed Ember use ───────────────────────────────────────────────────────
-        public const int SceneTicks = 2670;
+        // On the adventure map the first shot opens on the villagers, and everything after ShotStarts[0] moves OpeningLength later.
+        private const int SceneTicks = 2670;
         private const int ShotLength = 420;
         private const int ShotFadeTicks = 30;
         private static readonly int[] ShotStarts = { 60, 540, 1020, 1500, 1980 };
@@ -75,7 +76,62 @@ namespace tsorcRevamp.Systems
         private const float FullRevealRadius = 100000f;
         private const int RevealEndOffset = ShotLength - 40;
 
-        // Shot 1 pan (legacy tiles): island at 352,850, glide east to the open sea, the lava front 45 tiles ahead.
+        // ── The opening, in ticks from its first picture: Asha and Bodhi see the sky turn white and become ash ───────────
+        private const int OpeningTicks = 585;
+        private const int LightStartTick = 110;
+        private const int LightFullTick = 300;
+        private const int AshaTurnTick = 135;
+
+        // Each raises an arm against the light, Asha first. A hand goes up or down over HandMoveTicks.
+        private const int AshaHandUpTick = 165;
+        private const int AshaHandDownTick = 255;
+        private const int BodhiHandUpTick = 190;
+        private const int BodhiHandDownTick = 228;
+        private const int HandMoveTicks = 12;
+
+        private const int BodhiStepTick = 240;
+        private const int BodhiStepTicks = 24;
+        private const int ArmRaiseTick = 268;
+        private const int ArmOutTick = 275;
+        private const int BodhiAshTick = 325;
+        private const int AshaLookBackTick = 410;
+        private const int AshaAshTick = 440;
+
+        // The picture is pure white from here until the opening ends, which hides the sky changing at AgeTurnTick.
+        private const int WhiteFullTick = 510;
+        private const int AgeTurnTick = 545;
+        private const int WhiteClearTicks = 80;
+
+        // Each villager greys over AshSettleTicks, then breaks up over CrumbleTicks into flakes that last FlakeTicks.
+        private const int AshSettleTicks = 24;
+        private const int CrumbleTicks = 70;
+        private const int FlakeTicks = 45;
+
+        // Where they stand, in legacy tiles: the grass outside Bodhi's house. The light comes from the left.
+        private const float AshaTile = 4255.4f;
+        private const float BodhiStartTile = 4258.4f;
+        private const float BodhiEndTile = 4256.55f;
+        private const int VillageFloorSearchRow = 709;
+
+        // Frames shared by the Arms Dealer and Mechanic sheets, measured in sheet pixels: the feet end at row 54.
+        private const int VillagerFeetRow = 54;
+        private const int VillagerWalkFrame = 2;
+        private const int AshaHandUpFrame = 19;
+        private const int AshaHandHalfFrame = 21;
+        private const int BodhiHandUpFrame = 21;
+        private const int BodhiHandHalfFrame = 23;
+        private const int BodhiArmRaiseFrame = 16;
+        private const int BodhiArmOutFrame = 17;
+        private const int WhiteStrips = 64;
+
+        private const float OpeningZoom = 1.35f;
+        private const float OpeningCloseZoom = 1.8f;
+        private const int ZoomOutTicks = 260;
+
+        // 9:00 AM, so the village starts in ordinary daylight whatever the hour was.
+        private const double OpeningTime = 16200;
+
+        // Pan shot (legacy tiles): island at 352,850, glide east to the open sea, the lava front 45 tiles ahead.
         private const int PanStartOffset = 90;
         private const int PanTicks = 270;
         private const float PanFrontLeadTiles = 45f;
@@ -85,14 +141,16 @@ namespace tsorcRevamp.Systems
         // Authored shots on the adventure map, legacy (2000-space) tiles; ExpandedWorldTransform maps them.
         private static readonly Vector2[] AdventureShotsLegacy =
         {
+            new Vector2(4257, 708),  // Ashen Peak Village, where Asha and Bodhi stood
             new Vector2(352, 850),   // Island on the Nora Sea
             new Vector2(6200, 873),  // Jungle Ruins
-            new Vector2(4182, 709),  // Ashen Peak Village
             new Vector2(2166, 730),  // Desert
             new Vector2(2677, 1204)  // Old One's Tree
         };
 
-        // Shot 1's held-back rectangle covers the whole pan: X 252-719, legacy rows 790-919.
+        private const int PanShot = 1;
+
+        // The pan shot's held-back rectangle covers the whole pan: X 252-719, legacy rows 790-919.
         private static readonly Rectangle PanRectLegacy = new Rectangle(252, 790, 468, 130);
         private const int HeldRectWidth = 200;
         private const int HeldRectHeight = 120;
@@ -145,7 +203,7 @@ namespace tsorcRevamp.Systems
         // A bonfire is lit when its tile frame sits one 74-pixel animation sheet lower (Tiles/BonfireCheckpoint.cs).
         private const int BonfireLitFrameOffset = 74;
 
-        // Water Fiend Kraken's chamber keeps its water: the fight floods and drains it with water. The same bounds as the
+        // Kraken's chamber keeps its water: the fight floods and drains it with water. The same bounds as the
         // Kraken's own flood check, X in tiles (unchanged by the expansion), Y in legacy tiles mapped at X 1820.
         private const int KrakenChamberLeft = 1560;
         private const int KrakenChamberRight = 2011;
@@ -154,6 +212,9 @@ namespace tsorcRevamp.Systems
         private const int KrakenChamberMapX = 1820;
 
         private const string SceneId = "PrimordialDawn";
+
+        /// <summary>CutsceneSystem hides every other interface layer during a scene, and leaves this one by name.</summary>
+        internal const string FadeLayerName = "tsorcRevamp: Primordial Dawn Fade";
         private const int RevealDustPerTick = 10;
 
         // ── Saved and synced state ──────────────────────────────────────────────────────────────────────────────────────
@@ -174,7 +235,53 @@ namespace tsorcRevamp.Systems
         private static int sceneLeadPlayer = -1;
         private static bool resumePending;
 
+        // Synced: Asha is only in the village if Red brought her home.
+        private static bool ashaAtHome;
+
+        // Single player debug: plays the opening alone and changes nothing in the world.
+        private static bool rehearsal;
+
+        // Per machine: the ground under the villagers, and their current frames' pixels while they break up.
+        private static float openingFloorY;
+        private static readonly Dictionary<int, Color[]> ashPixels = new Dictionary<int, Color[]>();
+
         public static bool SceneRunning => SceneTick >= 0;
+
+        /// <summary>Extra ticks the first shot spends on the villagers before the change. Other maps have no such shot.</summary>
+        private static int OpeningLength
+        {
+            get
+            {
+                if (Site == SiteMode.Adventure)
+                {
+                    return OpeningTicks;
+                }
+
+                return 0;
+            }
+        }
+
+        /// <summary>Ticks since the opening's first picture on this machine, or -1 outside the opening and its clearing light.</summary>
+        private static int OpeningTick
+        {
+            get
+            {
+                int openingTick = SceneTick - ShotStarts[0];
+                bool playing = SceneRunning && Site == SiteMode.Adventure && openingTick >= 0 && openingTick < OpeningTicks + WhiteClearTicks;
+                if (playing)
+                {
+                    return openingTick;
+                }
+
+                return -1;
+            }
+        }
+
+        /// <summary>True while the opening plays, before the world starts to change. The music waits for it to end.</summary>
+        public static bool OpeningRunning => SceneRunning && SceneTick < ShotStarts[0] + OpeningLength && OpeningLength > 0;
+
+        /// <summary>From the first black to the end of the village shot: nobody but Asha and Bodhi is in that picture.</summary>
+        public static bool HidesPlayers => SceneTick >= ShotFadeTicks && OpeningLength > 0 && SceneTick < ShotStarts[0] + OpeningLength + ShotLength;
 
         // ── Per-machine conversion state ────────────────────────────────────────────────────────────────────────────────
         private static TileRule[] tileRules;
@@ -207,7 +314,7 @@ namespace tsorcRevamp.Systems
         // Town NPCs and their shops leave with the old world and never move back in.
         private static void BlockTownNpcSpawns(On_Main.orig_UpdateTime_SpawnTownNPCs orig)
         {
-            if (tsorcRevampWorld.PrimordialAge)
+            if (tsorcRevampWorld.PrimordialAge || SceneRunning)
             {
                 return;
             }
@@ -649,11 +756,11 @@ namespace tsorcRevamp.Systems
             {
                 // The pan rectangle shifts with the map transform like every other legacy coordinate.
                 Vector2 panTopLeft = ExpandedWorldTransform.MapTile(new Vector2(PanRectLegacy.Left, PanRectLegacy.Top));
-                heldRects[0] = new Rectangle((int)panTopLeft.X, (int)panTopLeft.Y, PanRectLegacy.Width, PanRectLegacy.Height);
+                heldRects[PanShot] = new Rectangle((int)panTopLeft.X, (int)panTopLeft.Y, PanRectLegacy.Width, PanRectLegacy.Height);
             }
         }
 
-        /// <summary>Front radius of a shot's reveal at this shot-relative tick, in tiles. Shot 1 on the adventure map follows
+        /// <summary>Front radius of a shot's reveal at this shot-relative tick, in tiles. The pan shot on the adventure map follows
         /// the camera pan (same smoothstep as CutsceneSystem), staying 45 tiles ahead of the camera centre.</summary>
         private static float RevealRadius(int shot, int shotTick)
         {
@@ -663,7 +770,7 @@ namespace tsorcRevamp.Systems
             float farY = Math.Max(Math.Abs(rect.Top - center.Y), Math.Abs(rect.Bottom - center.Y));
             float fullRadius = (float)Math.Sqrt(farX * farX + farY * farY) + 1f;
 
-            bool panShot = shot == 0 && Site == SiteMode.Adventure;
+            bool panShot = shot == PanShot && Site == SiteMode.Adventure;
             if (!panShot)
             {
                 float progress = MathHelper.Clamp((shotTick - RevealStartOffset) / (float)(RevealEndOffset - RevealStartOffset), 0f, 1f);
@@ -701,6 +808,17 @@ namespace tsorcRevamp.Systems
             return front;
         }
 
+        /// <summary>Tick a shot's picture fades in. The first shot opens early, on the villagers; the change begins OpeningLength later.</summary>
+        private static int PictureStart(int shot)
+        {
+            if (shot == 0)
+            {
+                return ShotStarts[0];
+            }
+
+            return ShotStarts[shot] + OpeningLength;
+        }
+
         /// <summary>Black over the whole screen: in and out of each shot, and through the arrival.</summary>
         private static float FadeAlpha(int tick)
         {
@@ -709,15 +827,16 @@ namespace tsorcRevamp.Systems
                 return tick / (float)ShotFadeTicks;
             }
 
-            if (tick >= FadeInStartTick)
+            int fadeInStart = FadeInStartTick + OpeningLength;
+            if (tick >= fadeInStart)
             {
-                return 1f - MathHelper.Clamp((tick - FadeInStartTick) / (float)(SceneTicks - FadeInStartTick), 0f, 1f);
+                return 1f - MathHelper.Clamp((tick - fadeInStart) / (float)(SceneTicks - FadeInStartTick), 0f, 1f);
             }
 
             for (int shot = 0; shot < ShotStarts.Length; shot++)
             {
-                int start = ShotStarts[shot];
-                int end = start + ShotLength;
+                int start = PictureStart(shot);
+                int end = ShotStarts[shot] + OpeningLength + ShotLength;
                 if (tick < start || tick >= end)
                 {
                     continue;
@@ -772,14 +891,41 @@ namespace tsorcRevamp.Systems
             LandingWorld = FindLandingWorld(player);
             ArrivalDone = false;
 
-            // Order matters: the scene state must be set before EnterPrimordialAge sends world data.
+            ashaAtHome = NPC.savedMech;
+
+            // The townsfolk leave and the age turns later in the scene, out of sight: see RunAuthorityCues.
             Conversion = ConversionState.Running;
             SceneTick = 0;
             StartSceneLocally();
-
-            RemoveOrdinaryNpcs();
             ResetBossRings();
+            StartCutscene(player);
 
+            // Clients start the scene from world data.
+            SendWorldData();
+        }
+
+        /// <summary>Single player debug: plays the opening without changing the world. False if another scene is running.</summary>
+        internal static bool StartRehearsal(Player player)
+        {
+            bool blocked = Main.netMode != NetmodeID.SinglePlayer || CutsceneSystem.IsActive || SceneRunning || !tsorcRevampWorld.OnlyAdventureMap || tsorcRevampWorld.RemixMap;
+            if (blocked)
+            {
+                return false;
+            }
+
+            // Site is saved with the world, so an untouched world keeps its default, which is Adventure.
+            Site = SiteMode.Adventure;
+            rehearsal = true;
+            ashaAtHome = true;
+            SceneTick = 0;
+            PrepareShots();
+            StartCutscene(player);
+            return true;
+        }
+
+        /// <summary>Server or single player: holds every player and puts the camera on the first shot.</summary>
+        private static void StartCutscene(Player player)
+        {
             CutsceneCast cast = new CutsceneCast { LeadPlayer = player.whoAmI, AllowSkip = true };
             for (int i = 0; i < Main.maxPlayers; i++)
             {
@@ -790,12 +936,7 @@ namespace tsorcRevamp.Systems
             }
 
             Vector2 firstShotWorld = shotCentersTile[0] * 16f;
-            CutsceneSystem.Start(SceneId, SceneTicks, CutsceneFocus.AtPoint(firstShotWorld), -1, cast);
-
-            tsorcRevampWorld.EnterPrimordialAge();
-
-            // EnterPrimordialAge sends nothing when the flag was already set, and clients start the scene from world data.
-            SendWorldData();
+            CutsceneSystem.Start(SceneId, SceneTicks + OpeningLength, CutsceneFocus.AtPoint(firstShotWorld), -1, cast);
         }
 
         /// <summary>Feet position of the arrival point. Adventure: the ground nearest legacy 4500,728. Sandbox: the user.</summary>
@@ -1005,6 +1146,8 @@ namespace tsorcRevamp.Systems
             {
                 resumePending = false;
                 StartSceneLocally();
+                RemoveOrdinaryNpcs();
+                tsorcRevampWorld.EnterPrimordialAge();
                 FinishConversionNow();
                 CompleteArrivalBookkeeping();
                 SceneTick = -1;
@@ -1024,26 +1167,43 @@ namespace tsorcRevamp.Systems
             bool authority = Main.netMode != NetmodeID.MultiplayerClient;
             int tick = SceneTick;
 
+            if (rehearsal && (CutsceneSystem.SkipRequested || tick >= ShotStarts[0] + OpeningTicks + WhiteClearTicks))
+            {
+                rehearsal = false;
+                SceneTick = -1;
+                CutsceneSystem.FinishIn(ShotFadeTicks);
+                return;
+            }
+
             // Skip lands on the black after shot 5; the rest of the conversion finishes behind it.
-            if (authority && CutsceneSystem.SkipRequested && tick < SkipTargetTick)
+            if (authority && CutsceneSystem.SkipRequested && tick < SkipTargetTick + OpeningLength)
             {
                 CutsceneSystem.SetSkipAllowed(false);
-                JumpTo(SkipTargetTick);
+                CutsceneSystem.SetZoom(1f, 0);
+                RemoveOrdinaryNpcs();
+                tsorcRevampWorld.EnterPrimordialAge();
+                JumpTo(SkipTargetTick + OpeningLength);
                 CutsceneSystem.FinishIn(SceneTicks - SkipTargetTick);
                 SendWorldData();
                 tick = SceneTick;
             }
 
-            // Background sweep: the whole width between tick 0 and ConversionEndTick, held rectangles excluded.
-            if (tick < ConversionEndTick)
+            // Background sweep: the whole width between the end of the opening and ConversionEndTick, held rectangles excluded.
+            int changeTick = tick - OpeningLength;
+            if (changeTick >= 0 && changeTick < ConversionEndTick)
             {
-                int columnTarget = (int)((long)Main.maxTilesX * (tick + 1) / ConversionEndTick);
+                int columnTarget = (int)((long)Main.maxTilesX * (changeTick + 1) / ConversionEndTick);
                 SweepColumns(columnTarget, false);
             }
 
-            for (int shot = 0; shot < ShotStarts.Length; shot++)
+            for (int shot = 0; shot < ShotStarts.Length && !rehearsal; shot++)
             {
-                int shotTick = tick - ShotStarts[shot];
+                int shotTick = changeTick - ShotStarts[shot];
+                if (shotTick == 2)
+                {
+                    PlayShotSound(shot);
+                }
+
                 if (shotTick >= 0 && shotTick < ShotLength)
                 {
                     RevealShotRing(shot, RevealRadius(shot, shotTick));
@@ -1060,13 +1220,18 @@ namespace tsorcRevamp.Systems
                 RunAuthorityCues(tick);
             }
 
-            if (tick == ArrivalTick)
+            if (!Main.dedServ && OpeningTick >= 0)
+            {
+                DecorateOpening(OpeningTick);
+            }
+
+            if (changeTick == ArrivalTick)
             {
                 ApplyLocalArrival();
             }
 
             SceneTick++;
-            if (SceneTick >= SceneTicks)
+            if (SceneTick >= SceneTicks + OpeningLength)
             {
                 EndScene(authority);
             }
@@ -1075,32 +1240,76 @@ namespace tsorcRevamp.Systems
         /// <summary>Server cues at fixed ticks: map sections ahead of each shot, camera cuts, the pan, the arrival.</summary>
         private static void RunAuthorityCues(int tick)
         {
+            bool opens = OpeningLength > 0;
+
+            // Behind the first black: the old world's NPCs leave, and the village gets a clear morning.
+            if (tick == ShotFadeTicks && !rehearsal)
+            {
+                RemoveOrdinaryNpcs();
+            }
+
+            if (tick == ShotFadeTicks && opens)
+            {
+                Main.dayTime = true;
+                Main.time = OpeningTime;
+                Main.bloodMoon = false;
+                Main.eclipse = false;
+                Main.StopRain();
+                SendWorldData();
+            }
+
+            // The sky changes with this flag, so it is set while the picture is black, or pure white in the opening.
+            int ageTurn = ShotFadeTicks;
+            if (opens)
+            {
+                ageTurn = ShotStarts[0] + AgeTurnTick;
+            }
+
+            if (tick == ageTurn && !rehearsal)
+            {
+                tsorcRevampWorld.EnterPrimordialAge();
+            }
+
             for (int shot = 0; shot < ShotStarts.Length; shot++)
             {
-                int start = ShotStarts[shot];
+                int start = PictureStart(shot);
                 if (tick == Math.Max(0, start - SectionLeadTicks))
                 {
-                    SendShotSections(shot);
+                    SendSections(heldRects[shot]);
                 }
 
                 if (tick == Math.Max(0, start - FocusLeadTicks))
                 {
                     CutsceneSystem.SetFocus(CutsceneFocus.AtPoint(shotCentersTile[shot] * 16f), 0);
+
+                    // Every shot starts at normal zoom except the opening.
+                    float startZoom = 1f;
+                    if (shot == 0 && opens)
+                    {
+                        startZoom = OpeningZoom;
+                    }
+
+                    CutsceneSystem.SetZoom(startZoom, 0);
                 }
 
-                if (shot == 0 && Site == SiteMode.Adventure && tick == start + PanStartOffset)
+                if (shot == PanShot && Site == SiteMode.Adventure && tick == start + PanStartOffset)
                 {
                     Vector2 panTarget = ExpandedWorldTransform.MapTile(PanTargetLegacy) * 16f;
                     CutsceneSystem.SetFocus(CutsceneFocus.AtPoint(panTarget), PanTicks);
                 }
-
-                if (tick == start + 2)
-                {
-                    PlayShotSound(shot);
-                }
             }
 
-            if (tick == ArrivalTick)
+            // The camera closes in on them, then pulls back as the change spreads out from where they stood.
+            if (opens && tick == ShotStarts[0])
+            {
+                CutsceneSystem.SetZoom(OpeningCloseZoom, OpeningTicks);
+            }
+            else if (opens && tick == ShotStarts[0] + OpeningTicks)
+            {
+                CutsceneSystem.SetZoom(1f, ZoomOutTicks);
+            }
+
+            if (tick == ArrivalTick + OpeningLength)
             {
                 TeleportPlayersToLanding();
                 CutsceneSystem.SetFocus(CutsceneFocus.AtPoint(LandingWorld - new Vector2(0f, 24f)), 0);
@@ -1108,14 +1317,13 @@ namespace tsorcRevamp.Systems
         }
 
         // Server sends each client the map sections a shot needs, then frames them, so a distant shot is never empty.
-        private static void SendShotSections(int shot)
+        internal static void SendSections(Rectangle rect)
         {
             if (Main.netMode != NetmodeID.Server)
             {
                 return;
             }
 
-            Rectangle rect = heldRects[shot];
             int firstSectionX = Netplay.GetSectionX(Math.Max(rect.Left - 70, 0));
             int lastSectionX = Netplay.GetSectionX(Math.Min(rect.Right + 70, Main.maxTilesX - 1));
             int firstSectionY = Netplay.GetSectionY(Math.Max(rect.Top - 40, 0));
@@ -1280,7 +1488,8 @@ namespace tsorcRevamp.Systems
         /// <summary>Moves this machine's scene to a later tick, finishing the conversion first when jumping past the sweep.</summary>
         private static void JumpTo(int tick)
         {
-            if (tick >= ConversionEndTick && SceneTick < ConversionEndTick)
+            int conversionEnd = ConversionEndTick + OpeningLength;
+            if (tick >= conversionEnd && SceneTick < conversionEnd)
             {
                 FinishConversionNow();
             }
@@ -1298,6 +1507,282 @@ namespace tsorcRevamp.Systems
 
         #endregion
 
+        #region The opening
+
+        private static float SmoothStep(float start, float end, float value)
+        {
+            float progress = MathHelper.Clamp((value - start) / (end - start), 0f, 1f);
+            return progress * progress * (3f - 2f * progress);
+        }
+
+        private static Vector2 VillagerFeet(int npcType, int openingTick)
+        {
+            float tileX = AshaTile;
+            if (npcType == NPCID.ArmsDealer)
+            {
+                float step = MathHelper.Clamp((openingTick - BodhiStepTick) / (float)BodhiStepTicks, 0f, 1f);
+                tileX = MathHelper.Lerp(BodhiStartTile, BodhiEndTile, step);
+            }
+
+            float worldX = ExpandedWorldTransform.MapWorld(new Vector2(tileX, VillageFloorSearchRow) * 16f).X;
+            return new Vector2(worldX, openingFloorY);
+        }
+
+        /// <summary>Frame of an arm held up to the light between two ticks: halfway, up, halfway, then standing (0).</summary>
+        private static int HandFrame(int openingTick, int upTick, int downTick, int halfFrame, int upFrame)
+        {
+            if (openingTick < upTick || openingTick >= downTick + HandMoveTicks)
+            {
+                return 0;
+            }
+
+            bool handMoving = openingTick < upTick + HandMoveTicks || openingTick >= downTick;
+            if (handMoving)
+            {
+                return halfFrame;
+            }
+
+            return upFrame;
+        }
+
+        /// <summary>Every client: finds the ground they stand on, and adds the sounds, ash and embers. Only sets openingFloorY.</summary>
+        private static void DecorateOpening(int openingTick)
+        {
+            // Searched every tick, because a client may still be receiving this part of the map on the first ones.
+            Vector2 searchTile = ExpandedWorldTransform.MapTile(new Vector2(AshaTile, VillageFloorSearchRow));
+            int floorRow = (int)searchTile.Y;
+            while (floorRow < Main.maxTilesY - 1 && !WorldGen.SolidTile((int)searchTile.X, floorRow))
+            {
+                floorRow++;
+            }
+
+            openingFloorY = floorRow * 16f;
+
+            if (!CutsceneSystem.IsParticipant(Main.LocalPlayer))
+            {
+                return;
+            }
+
+            if (openingTick == LightStartTick)
+            {
+                SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Volume = 0.35f, Pitch = -0.9f });
+            }
+
+            int[] villagerTypes = { NPCID.ArmsDealer, NPCID.Mechanic };
+            foreach (int villagerType in villagerTypes)
+            {
+                int ashStart = BodhiAshTick;
+                if (villagerType == NPCID.Mechanic)
+                {
+                    ashStart = AshaAshTick;
+                }
+
+                bool present = villagerType == NPCID.ArmsDealer || ashaAtHome;
+                int crumbleTick = openingTick - ashStart - AshSettleTicks;
+                if (!present || crumbleTick < 0 || crumbleTick >= CrumbleTicks)
+                {
+                    continue;
+                }
+
+                if (crumbleTick == 0)
+                {
+                    SoundEngine.PlaySound(SoundID.LiquidsHoneyLava with { Volume = 0.6f, Pitch = -0.5f });
+                }
+
+                // The break runs from the lit side down to the far foot, so the dust follows it: 3 ash and 2 embers per tick.
+                float breakProgress = crumbleTick / (float)CrumbleTicks;
+                Vector2 feet = VillagerFeet(villagerType, openingTick);
+                for (int i = 0; i < 5; i++)
+                {
+                    float across = MathHelper.Lerp(-10f, 10f, breakProgress) + Main.rand.NextFloat(-7f, 7f);
+                    float height = MathHelper.Lerp(42f, 6f, breakProgress) + Main.rand.NextFloat(-9f, 9f);
+                    Vector2 breakPoint = feet + new Vector2(across, -height);
+                    Vector2 drift = new Vector2(Main.rand.NextFloat(0.8f, 2.4f), -Main.rand.NextFloat(0.3f, 1.4f));
+
+                    if (i < 3)
+                    {
+                        Dust ash = Dust.NewDustPerfect(breakPoint, DustID.Smoke, drift, 70, new Color(92, 86, 86), Main.rand.NextFloat(0.5f, 0.8f));
+                        ash.noGravity = true;
+                        ash.noLight = true;
+                        ash.fadeIn = Main.rand.NextFloat(1f, 1.3f);
+                    }
+                    else
+                    {
+                        Dust ember = Dust.NewDustPerfect(breakPoint, DustID.Torch, drift * 1.3f, 30, default, Main.rand.NextFloat(0.8f, 1.2f));
+                        ember.noGravity = true;
+                    }
+                }
+            }
+        }
+
+        /// <summary>The white light over the village with the two of them in front of it. This hook runs after tiles, walls and NPCs.</summary>
+        public override void PostDrawTiles()
+        {
+            int openingTick = OpeningTick;
+            if (Main.dedServ || openingTick < 0 || !CutsceneSystem.IsParticipant(Main.LocalPlayer))
+            {
+                return;
+            }
+
+            // It enters from the left and fills the picture, keeps a trace of the village until WhiteFullTick, then clears.
+            float light = SmoothStep(LightStartTick, LightFullTick, openingTick);
+            float strongest = MathHelper.Lerp(0.88f, 1f, SmoothStep(LightFullTick, WhiteFullTick, openingTick));
+            float clearing = 1f - SmoothStep(OpeningTicks, OpeningTicks + WhiteClearTicks, openingTick);
+
+            // Unzoomed, in thin upright strips, so the light is stronger on the side it comes from.
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Matrix.Identity);
+            for (int i = 0; i < WhiteStrips; i++)
+            {
+                int stripLeft = Main.screenWidth * i / WhiteStrips;
+                int stripRight = Main.screenWidth * (i + 1) / WhiteStrips;
+                float across = (i + 0.5f) / WhiteStrips;
+                float stripAlpha = MathHelper.Clamp(light * 1.6f - across * 0.6f, 0f, 1f) * strongest * clearing;
+                Rectangle strip = new Rectangle(stripLeft, 0, stripRight - stripLeft, Main.screenHeight);
+                Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, strip, new Rectangle(0, 0, 1, 1), new Color(255, 253, 246) * stripAlpha);
+            }
+            Main.spriteBatch.End();
+
+            // Against the light they darken toward silhouettes.
+            float shade = MathHelper.Lerp(1f, 0.42f, light);
+
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+
+            if (ashaAtHome)
+            {
+                // She faces Bodhi, then the light, then the place where he was.
+                bool facesBodhi = openingTick < AshaTurnTick || openingTick >= AshaLookBackTick;
+                int ashaFrame = HandFrame(openingTick, AshaHandUpTick, AshaHandDownTick, AshaHandHalfFrame, AshaHandUpFrame);
+                DrawVillager(NPCID.Mechanic, ashaFrame, openingTick, facesBodhi, shade, openingTick - AshaAshTick);
+            }
+
+            // He steps in beside her and puts his arm across her. Drawn second, so the arm is in front.
+            int bodhiFrame = HandFrame(openingTick, BodhiHandUpTick, BodhiHandDownTick, BodhiHandHalfFrame, BodhiHandUpFrame);
+            if (openingTick >= BodhiStepTick && openingTick < BodhiStepTick + BodhiStepTicks)
+            {
+                bodhiFrame = VillagerWalkFrame + (openingTick - BodhiStepTick) / 5;
+            }
+            else if (openingTick >= ArmOutTick)
+            {
+                bodhiFrame = BodhiArmOutFrame;
+            }
+            else if (openingTick >= ArmRaiseTick)
+            {
+                bodhiFrame = BodhiArmRaiseFrame;
+            }
+
+            DrawVillager(NPCID.ArmsDealer, bodhiFrame, openingTick, false, shade, openingTick - BodhiAshTick);
+            Main.spriteBatch.End();
+        }
+
+        /// <summary>
+        /// One villager standing on openingFloorY. Before ashAge 0 this is their ordinary sprite.
+        /// After it, every 2x2 pixel block is drawn alone: it greys, glows, then blows off to the right.
+        /// </summary>
+        private static void DrawVillager(int npcType, int frameIndex, int openingTick, bool facesRight, float shade, int ashAge)
+        {
+            if (ashAge >= AshSettleTicks + CrumbleTicks + FlakeTicks)
+            {
+                return;
+            }
+
+            Main.instance.LoadNPC(npcType);
+            Texture2D sheet = TextureAssets.Npc[npcType].Value;
+            int frameHeight = sheet.Height / Main.npcFrameCount[npcType];
+            Rectangle frame = new Rectangle(0, frameIndex * frameHeight, sheet.Width, frameHeight);
+
+            Vector2 feetWorld = VillagerFeet(npcType, openingTick);
+            Vector2 frameCorner = (feetWorld - Main.screenPosition - new Vector2(sheet.Width / 2f, VillagerFeetRow)).Floor();
+            Color worldLight = Lighting.GetColor((feetWorld - new Vector2(0f, 24f)).ToTileCoordinates());
+            Vector3 light = worldLight.ToVector3() * shade;
+
+            if (ashAge < 0)
+            {
+                // The sheets face left.
+                SpriteEffects mirror = SpriteEffects.None;
+                if (facesRight)
+                {
+                    mirror = SpriteEffects.FlipHorizontally;
+                }
+
+                Main.spriteBatch.Draw(sheet, frameCorner, frame, new Color(light), 0f, Vector2.Zero, 1f, mirror, 0f);
+                return;
+            }
+
+            // Real pixel colors are needed because a tint can only darken a sprite, not turn it grey. Read once per villager.
+            if (!ashPixels.TryGetValue(npcType, out Color[] pixels))
+            {
+                pixels = new Color[frame.Width * frame.Height];
+                sheet.GetData(0, frame, pixels, 0, pixels.Length);
+                ashPixels[npcType] = pixels;
+            }
+
+            float settled = MathHelper.Clamp(ashAge / (float)AshSettleTicks, 0f, 1f);
+            int crumbleTick = ashAge - AshSettleTicks;
+            int columns = frame.Width / 2;
+            int blockRows = frame.Height / 2;
+
+            for (int row = 0; row < blockRows; row++)
+            {
+                for (int column = 0; column < columns; column++)
+                {
+                    int sourceColumn = column;
+                    if (facesRight)
+                    {
+                        sourceColumn = columns - 1 - column;
+                    }
+
+                    Color pixel = pixels[row * 2 * frame.Width + sourceColumn * 2];
+                    if (pixel.A == 0)
+                    {
+                        continue;
+                    }
+
+                    // A fixed pseudo-random value per block, so every frame agrees on when and how it leaves.
+                    float scatter = Math.Abs((float)Math.Sin(row * 127.1f + column * 311.7f) * 43758.5f) % 1f;
+                    float order = 0.5f * column / columns + 0.5f * row / blockRows;
+                    float releaseTick = (order * 0.7f + scatter * 0.3f) * CrumbleTicks;
+                    float flakeAge = crumbleTick - releaseTick;
+                    if (flakeAge >= FlakeTicks)
+                    {
+                        continue;
+                    }
+
+                    Vector2 blockCenter = new Vector2(column * 2 + 1, row * 2 + 1);
+
+                    // Ash keeps the sprite's shading: its brightness, squeezed into dark warm greys.
+                    Vector3 skin = pixel.ToVector3() * light;
+                    float brightness = (pixel.R * 0.3f + pixel.G * 0.59f + pixel.B * 0.11f) / 255f;
+                    Vector3 ashColor = new Vector3(1f, 0.96f, 0.95f) * (0.14f + brightness * 0.42f);
+                    Vector3 blockColor = Vector3.Lerp(skin, ashColor, settled);
+
+                    // An orange edge runs ahead of the break: 10 ticks, brightest in the middle.
+                    if (flakeAge > -10f && flakeAge < 0f)
+                    {
+                        float glow = 1f - Math.Abs(flakeAge + 5f) / 5f;
+                        blockColor = Vector3.Lerp(blockColor, new Vector3(1f, 0.5f, 0.14f), glow);
+                    }
+
+                    float blockSize = 2f;
+                    float opacity = 1f;
+                    if (flakeAge > 0f)
+                    {
+                        float gust = flakeAge * 0.6f + flakeAge * flakeAge * (0.02f + 0.03f * scatter);
+                        float lift = flakeAge * (0.15f + 0.5f * scatter) + (float)Math.Sin(flakeAge * 0.16f + scatter * MathHelper.TwoPi) * 3f;
+                        blockCenter += new Vector2(gust, -lift);
+
+                        float age = flakeAge / FlakeTicks;
+                        opacity = 1f - age * age;
+                        blockSize = MathHelper.Lerp(2f, 1.2f, age);
+                    }
+
+                    // MagicPixel is 1x1000: the 1x1 source rect with a half-pixel origin makes a centred square.
+                    Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, frameCorner + blockCenter, new Rectangle(0, 0, 1, 1), new Color(blockColor) * opacity, 0f, new Vector2(0.5f), blockSize, SpriteEffects.None, 0f);
+                }
+            }
+        }
+
+        #endregion
+
         #region Fade overlay
 
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
@@ -1307,7 +1792,7 @@ namespace tsorcRevamp.Systems
                 return;
             }
 
-            layers.Insert(0, new LegacyGameInterfaceLayer("tsorcRevamp: Primordial Dawn Fade", delegate
+            layers.Insert(0, new LegacyGameInterfaceLayer(FadeLayerName, delegate
             {
                 float alpha = FadeAlpha(SceneTick);
                 if (alpha <= 0f)
@@ -1346,6 +1831,9 @@ namespace tsorcRevamp.Systems
             sandboxCenterTile = Point.Zero;
             sceneLeadPlayer = -1;
             resumePending = false;
+            ashaAtHome = false;
+            rehearsal = false;
+            ashPixels.Clear();
             sweptColumns = 0;
             changedCells.Clear();
             krakenChamber = Rectangle.Empty;
@@ -1394,6 +1882,7 @@ namespace tsorcRevamp.Systems
             writer.WriteVector2(LandingWorld);
             writer.Write(sandboxCenterTile.X);
             writer.Write(sandboxCenterTile.Y);
+            writer.Write(ashaAtHome);
         }
 
         /// <summary>
@@ -1408,12 +1897,13 @@ namespace tsorcRevamp.Systems
             ArrivalDone = reader.ReadBoolean();
             LandingWorld = reader.ReadVector2();
             sandboxCenterTile = new Point(reader.ReadInt32(), reader.ReadInt32());
+            ashaAtHome = reader.ReadBoolean();
 
             if (serverTick >= 0 && !SceneRunning)
             {
                 StartSceneLocally();
                 Conversion = ConversionState.Running;
-                if (serverTick >= ConversionEndTick)
+                if (serverTick >= ConversionEndTick + OpeningLength)
                 {
                     FinishConversionNow();
                 }
@@ -1444,9 +1934,14 @@ namespace tsorcRevamp.Systems
 
         #region World rules used elsewhere
 
-        /// <summary>True while the given player should hear `Tomb`: above ground in the Primordial world, or during the scene.</summary>
+        /// <summary>True while the given player should hear `Tomb`: above ground in the Primordial world, or once the scene's change begins.</summary>
         public static bool WantsTombMusic(Player player)
         {
+            if (OpeningRunning)
+            {
+                return false;
+            }
+
             if (SceneRunning)
             {
                 return true;
@@ -1468,7 +1963,8 @@ namespace tsorcRevamp.Systems
         /// </summary>
         public static bool ReplaceSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
         {
-            if (!tsorcRevampWorld.PrimordialAge)
+            // The age only turns partway through the scene, but nothing spawns from its first tick.
+            if (!tsorcRevampWorld.PrimordialAge && !SceneRunning)
             {
                 return false;
             }
@@ -1490,12 +1986,12 @@ namespace tsorcRevamp.Systems
 
             int drakeType = ModContent.NPCType<HellkiteDrake>();
             int ancientDemonType = ModContent.NPCType<NPCs.Bosses.Demons.AncientDemon>();
-            int centipedeType = ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.AncientCentipede.AncientCentipede>();
+            int centipedeType = ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.AncientCentipede.AncientCentipede>();
             int defiledDemonType = ModContent.NPCType<NPCs.Bosses.Demons.DefiledDemon>();
             int oolacileDemonType = ModContent.NPCType<NPCs.Bosses.Demons.OolacileDemon>();
 
             // Each candidate rolls its own chance in turn; the first that passes is the only pool entry. The demons mark
-            // themselves Wild on spawning; a centipede with no Lich is already an ordinary enemy.
+            // themselves Wild on spawning; a centipede without an owner is already an ordinary enemy.
             if (surface && !NPC.AnyNPCs(drakeType) && Main.rand.NextFloat() < WildDrakeChance)
             {
                 pool[drakeType] = 1f;
@@ -1556,14 +2052,14 @@ namespace tsorcRevamp.Systems
         /// </summary>
         public static bool EventConditionMet(ScriptedEvent scriptedEvent)
         {
-            if (!tsorcRevampWorld.PrimordialAge)
-            {
-                return scriptedEvent.condition();
-            }
-
             if (SceneRunning)
             {
                 return false;
+            }
+
+            if (!tsorcRevampWorld.PrimordialAge)
+            {
+                return scriptedEvent.condition();
             }
 
             if (!scriptedEvent.bossEvent)
@@ -1668,7 +2164,7 @@ namespace tsorcRevamp.Systems
     /// <summary>
     /// Per-NPC Primordial rules: older-boss health (set during SetDefaults/ScaleStats on every machine, so server and
     /// clients agree), Pinwheel's mid-fight life bars, The Machine's arms, the biome checks of vanilla bosses whose biome
-    /// the age removed, and the despawn of a wild Drake or Lich-less Ancient Centipede.
+    /// the age removed, and the despawn of a wild Drake or unbound Ancient Centipede.
     /// </summary>
     public class PrimordialBossNPC : GlobalNPC
     {
@@ -1683,7 +2179,7 @@ namespace tsorcRevamp.Systems
         private const int MachineCoreLife = 35000;
         private const int MachineArmCount = 6;
 
-        // A wild Drake or a Lich-less Ancient Centipede leaves when no living player has been within this range (px) for this long (ticks). Server only.
+        // A wild Drake or a unbound Ancient Centipede leaves when no living player has been within this range (px) for this long (ticks). Server only.
         private const float WildDespawnRange = 3200f;
         private const int WildDespawnTicks = 600;
 
@@ -1907,9 +2403,9 @@ namespace tsorcRevamp.Systems
                 }
             }
 
-            // An Ancient Centipede with no Lich (OwnerIndex -1) is a natural spawn. Its own AI never lets it despawn
+            // An Ancient Centipede without an owner (OwnerIndex -1) is a natural spawn. Its own AI never lets it despawn
             // (CheckActive false, timeLeft refreshed); its bone hurtboxes remove themselves once it is gone.
-            bool freeCentipede = npc.ModNPC is NPCs.Bosses.SuperHardMode.Fiends.AncientCentipede.AncientCentipede centipede && centipede.OwnerIndex < 0;
+            bool freeCentipede = npc.ModNPC is NPCs.Bosses.SuperHardMode.Nahdir.AncientCentipede.AncientCentipede centipede && centipede.OwnerIndex < 0;
             bool wildRoamer = PrimordialWorldSystem.IsWildDrake(npc) || freeCentipede;
             if (Main.netMode != NetmodeID.MultiplayerClient && wildRoamer)
             {
@@ -2038,6 +2534,20 @@ namespace tsorcRevamp.Systems
             }
 
             modifiers.FinalDamage *= PrimordialWorldSystem.OlderBossDamageMultiplier(sourceBoss);
+        }
+
+        // The players may have been standing in the village when the scene began.
+        public override void HideDrawLayers(PlayerDrawSet drawInfo)
+        {
+            if (Main.gameMenu || !PrimordialWorldSystem.HidesPlayers || !CutsceneSystem.IsActive)
+            {
+                return;
+            }
+
+            foreach (PlayerDrawLayer layer in PlayerDrawLayerLoader.Layers)
+            {
+                layer.Hide();
+            }
         }
 
         // The jungle summons check ZoneJungle, which the age removed with the jungle grass and mud. Their user counts as in

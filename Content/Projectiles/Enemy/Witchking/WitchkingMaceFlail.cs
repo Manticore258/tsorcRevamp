@@ -14,14 +14,14 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
 {
     /// <summary>
     /// The Witchking's mace as a ball-and-chain: the shared authored flail patterns (EnemyFlailProjectileBase) on his
-    /// own sheet. Used by Morgul Reaper (Ankle Reaper), Crown of Iron (Reverse Halo), Black Captain's Cross (Chain Cross),
-    /// Backlash (Backlash Reversal) and Grond's March (Advancing Chainstorm). The lashes (Mace Lash, Morgul Lash) stay
+    /// own sheet. Used by Charnel Reaper (Ankle Reaper), Crown of Iron (Reverse Halo), Exile's Cross (Chain Cross),
+    /// Backlash (Backlash Reversal) and King's March (Advancing Chainstorm). The lashes (Mace Lash, Charnel Lash) stay
     /// on WitchkingMaceWhip; he never has both out.
     ///   Reach: every pattern cap x1.25 (level lash 260px, Backlash 240px, Cross 250px; the owner passes Chainstorm's
     ///   300px in ai[2]). The 40t tell orbits keep the shared 60-96px so the tell stays close to his body.
-    ///   Height: Morgul Reaper's lash runs 10px below the hand (head centre ~11px off the floor: jumped), Crown of
+    ///   Height: Charnel Reaper's lash runs 10px below the hand (head centre ~11px off the floor: jumped), Crown of
     ///   Iron's 24px above it (head height: rolled, a jump rises into it).
-    ///   Hits: 15 Blight (Grond's March: 10, it can cross a player four times).
+    ///   Hits: 15 Blight (King's March: 10, it can cross a player four times).
     /// ai[0] = owner whoAmI, ai[1] = pattern, ai[2] = reach (negative once released) — the base's wire format.
     /// Sheet (WitchkingMaceProjectile.png, 30x120, faces DOWN): handle, chain link and head frames from
     /// WitchkingMaceWhip; the head ball's centre sits 29px below its frame top and is drawn on Projectile.Center.
@@ -94,7 +94,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
 
         // Every tick, every machine (decor): Blight smoulders off the head; while it is live, a dense wake follows it.
         // Live wake: 3 body motes/t spread back along this tick's travel (a 20 px/t lash → ~7px gap), 1 bright violet
-        // glint, and floor sparks when the head is skimming the ground (Morgul Reaper).
+        // glint, and floor sparks when the head is skimming the ground (Charnel Reaper).
         protected override void OnFlailTick(NPC owner, Vector2 hand)
         {
             if (Main.dedServ)

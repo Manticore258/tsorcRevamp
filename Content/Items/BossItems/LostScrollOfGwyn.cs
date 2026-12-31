@@ -67,7 +67,7 @@ namespace tsorcRevamp.Content.Items.BossItems
             recipe.AddIngredient(ModContent.ItemType<LichBone>(), 1);
             recipe.AddIngredient(ModContent.ItemType<FieryScale>(), 1);
             recipe.AddIngredient(ModContent.ItemType<GhostWyvernSoul>(), 1);
-            recipe.AddIngredient(ModContent.ItemType<SoulOfArtorias>(), 1);
+            recipe.AddIngredient(ModContent.ItemType<SoulOfBlight>(), 1);
             recipe.AddIngredient(ModContent.ItemType<BequeathedSoul>(), 1);
             recipe.AddTile(TileID.DemonAltar);
             recipe.AddCondition(tsorcRevampWorld.AdventureModeDisabled);

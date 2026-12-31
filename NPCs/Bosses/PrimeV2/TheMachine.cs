@@ -772,7 +772,7 @@ namespace tsorcRevamp.NPCs.Bosses.PrimeV2
 
             if (!finalStand)
             {
-                CombatText.NewText(new Rectangle((int)NPC.Center.X, (int)NPC.Bottom.Y, 10, 10), Color.Crimson, LangUtils.GetTextValue("NPCs.Artorias.Immune"), true, false);
+                CombatText.NewText(new Rectangle((int)NPC.Center.X, (int)NPC.Bottom.Y, 10, 10), Color.Crimson, LangUtils.GetTextValue("NPCs.Khalid.Immune"), true, false);
             }
         }
 
@@ -785,7 +785,7 @@ namespace tsorcRevamp.NPCs.Bosses.PrimeV2
 
             if (!finalStand)
             {
-                CombatText.NewText(new Rectangle((int)NPC.Center.X, (int)NPC.Bottom.Y, 10, 10), Color.Crimson, LangUtils.GetTextValue("NPCs.Artorias.Immune"), true, false);
+                CombatText.NewText(new Rectangle((int)NPC.Center.X, (int)NPC.Bottom.Y, 10, 10), Color.Crimson, LangUtils.GetTextValue("NPCs.Khalid.Immune"), true, false);
             }
         }
 

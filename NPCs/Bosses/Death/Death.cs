@@ -24,7 +24,7 @@ namespace tsorcRevamp.NPCs.Bosses.Death
     ///   Special/TrueDeath.cs       - Absolute Death: same machine, red palette, bigger numbers,
     ///                                tighter ring and a few move tweaks.
     ///   DeathVFX.cs                - shader aura helper (UnblockableGlow) for body/summon/sickle.
-    ///   DeathContainmentRingVFX.cs - ring fog (GreatRedKnightDominion) and glowing edge (Artorias).
+    ///   DeathContainmentRingVFX.cs - ring fog (GreatRedKnightDominion) and glowing edge (Khalid).
     ///   DeathReaper.cs             - the damageable summon (formations, lasers/sickles, Strong5 rush,
     ///                                Strong6 firing line).
     ///   DeathSickleWeapon.cs       - standalone held scythe NPC (owner-attached / end / middle pivot).

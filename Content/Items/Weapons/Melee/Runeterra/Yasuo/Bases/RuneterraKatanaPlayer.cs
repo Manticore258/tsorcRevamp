@@ -1,6 +1,5 @@
 using System.Linq;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -33,9 +32,16 @@ public class RuneterraKatanaPlayer : ModPlayer
     {
         if (tsorcRevamp.specialAbility.JustReleased && !Player.dead)
         {
-            DoSweepingBlade();
-
-            DoFirewall();
+            // An enemy under the cursor always means dash, even while its dash cooldown blocks it, so a second press
+            // on the same enemy can't waste the firewall.
+            if (EnemyUnderCursor)
+            {
+                DoSweepingBlade();
+            }
+            else
+            {
+                DoFirewall();
+            }
         }
     }
 
@@ -47,11 +53,15 @@ public class RuneterraKatanaPlayer : ModPlayer
     // Picked each tick by RuneterraKatanaItem.HoldItem (owner only); null when nothing valid is under the cursor.
     public NPC SweepingBladeTarget;
 
+    // True if any enemy in dash range is under the cursor, including ones still on dash cooldown. Set with the target.
+    public bool EnemyUnderCursor;
+
     public override void ResetEffects()
     {
         // Runs after ProcessTriggers and before HoldItem, so the dash key always sees last tick's pick and
         // never a reference left over from when the katana was last held (that NPC slot may be reused by now).
         SweepingBladeTarget = null;
+        EnemyUnderCursor = false;
     }
 
         public void DoSweepingBlade()
@@ -104,7 +114,7 @@ public class RuneterraKatanaPlayer : ModPlayer
         {
             bool hasNightbringer = Player.HeldItem.type == ModContent.ItemType<Nightbringer>() &&
                                    !Player.HasBuff(ModContent.BuffType<NightbringerFirewallCooldown>());
-            if ((Main.keyState.IsKeyDown(Keys.LeftAlt) || Main.keyState.IsKeyDown(Keys.RightAlt)) && hasNightbringer)
+            if (hasNightbringer)
             {
                 Vector2 unitVectorTowardsMouse = Player.Center.DirectionTo(Main.MouseWorld).SafeNormalize(Vector2.UnitX * Player.direction);
                 Projectile Firewall = Projectile.NewProjectileDirect(Projectile.GetSource_NaturalSpawn(), Player.Center, unitVectorTowardsMouse * 5f,

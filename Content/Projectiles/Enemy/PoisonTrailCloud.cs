@@ -11,7 +11,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
     public class PoisonTrailCloud : ModProjectile
     {
         // Dust-only (hide = true below) - reuse the shared invisible placeholder rather than new art,
-        // same convention as ArtoriasAbyssBlast.cs/BlindingPulse.cs.
+        // same convention as KhalidAbyssBlast.cs/BlindingPulse.cs.
         public override string Texture => "tsorcRevamp/NPCs/Invaders/PuppetPlaceholder";
 
         public const int MinSize = 48; // 3 tiles

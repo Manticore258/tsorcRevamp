@@ -153,7 +153,8 @@ namespace tsorcRevamp.Content.Items.Weapons.Summon.Runeterra.AurelionSol.Bases
                 angularSpeed = BaseSpeed;
             }
             
-            if (Main.netMode == NetmodeID.MultiplayerClient)
+            // Owner only: another client would send back an old radius and undo the owner's change.
+            if (Main.netMode == NetmodeID.MultiplayerClient && player.whoAmI == Main.myPlayer)
             {
                 ModPacket minionPacket = ModContent.GetInstance<tsorcRevamp>().GetPacket();
                 minionPacket.Write(tsorcPacketID.SyncMinionRadius);

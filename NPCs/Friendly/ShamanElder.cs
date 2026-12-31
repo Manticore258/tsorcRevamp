@@ -101,7 +101,25 @@ namespace tsorcRevamp.NPCs.Friendly
             {
                 chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.PreAttraidies1"));
                 chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.PreAttraidies2"));
+
+                // The Pallbearers set the Golem flag when they die. Triple weight, so it surfaces within a few chats.
+                if (NPC.downedGolemBoss)
+                {
+                    chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.PallbearersFallen"), 3);
+                }
             }
+
+            // The Elder listens for the dead in the trees: silence once the Abyss opens, an answer after The Last Pallbearer ending.
+            // Weighted against the eight ordinary quotes: 4 comes up about one chat in three, 8 about one in two.
+            if (tsorcRevampWorld.UndyingSunGone)
+            {
+                chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.TreesSpeak"), 8);
+            }
+            else if (tsorcRevampWorld.SuperHardMode)
+            {
+                chat.Add(Language.GetTextValue("Mods.tsorcRevamp.NPCs.ShamanElder.SilentTrees"), 4);
+            }
+
             return chat;
         }
         public override void SetChatButtons(ref string button, ref string button2)

@@ -711,6 +711,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode.Fiends
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
                 NPC.NewNPCDirect(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<MarilithDeath>(), ai0: NPC.velocity.X, ai1: NPC.velocity.Y);
+                UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.FireFiendMarilith.Defeated"), Color.MediumPurple);
             }
         }
     }

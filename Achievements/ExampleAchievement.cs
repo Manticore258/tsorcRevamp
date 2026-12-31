@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 using tsorcRevamp.Content.Items.Accessories;
 using tsorcRevamp.Content.Items.Accessories.Other;
 using tsorcRevamp.Content.Items.Materials;
+using tsorcRevamp.NPCs.Bosses.Primordial;
 using tsorcRevamp.NPCs.Enemies;
 using tsorcRevamp.NPCs.Special;
 using tsorcRevamp.Utilities;
@@ -169,6 +170,35 @@ public class ChallengerEternalCrystalAchievement : ModAchievement
         // Make Yellow fireworks
         int fireworkProjectile = ProjectileID.RocketFireworksBoxYellow + Main.rand.Next(4);
         Projectile.NewProjectile(Main.LocalPlayer.GetSource_FromThis(), Main.LocalPlayer.Top, new Vector2(Main.rand.NextFloat(-2, 2), -Main.rand.NextFloat(2f, 4f)).RotatedByRandom(0.3f), fireworkProjectile, 0, 0, Main.myPlayer);
+    }
+}
+#endregion
+
+#region Endings
+/// <summary>The First Dawn ending, which closes when Prime Zahir is beaten in the new world.</summary>
+public class EndingFirstDawn : ModAchievement
+{
+    public override string TextureName => "tsorcRevamp/Achievements/EndingAchievements";
+    public override int Index => 0;
+
+    public override void SetStaticDefaults()
+    {
+        Achievement.SetCategory(AchievementCategory.Slayer);
+        AddNPCKilledCondition(ModContent.NPCType<PrimeGwyn>());
+    }
+}
+
+/// <summary>The Last Pallbearer ending. CreditsRoll completes it when that ending's text is over.</summary>
+public class EndingLastPallbearer : ModAchievement
+{
+    public override string TextureName => "tsorcRevamp/Achievements/EndingAchievements";
+    public override int Index => 1;
+    public CustomFlagCondition SoulsAtRestCondition { get; private set; }
+
+    public override void SetStaticDefaults()
+    {
+        Achievement.SetCategory(AchievementCategory.Explorer);
+        SoulsAtRestCondition = AddCondition();
     }
 }
 #endregion

@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -116,12 +115,17 @@ namespace tsorcRevamp.Content.Items.Weapons.Ranged.Runeterra.Bases;
                     Player.AddBuff(ModContent.BuffType<ScoutsBoost2>(), ToxicShot.ScoutsBoost2Duration * 60);
                     Player.AddBuff(ModContent.BuffType<ScoutsBoost2Cooldown>(), ToxicShot.ScoutsBoost2Cooldown * 60);
                 }
-                if (!(Main.keyState.IsKeyDown(Keys.LeftAlt) || Main.keyState.IsKeyDown(Keys.RightAlt)) && !Player.HasBuff(ModContent.BuffType<ScoutsBoost2CooldownOmega>()) && Player.HeldItem.type == ModContent.ItemType<OmegaSquadRifle>())
+
+                // Omega Squad Rifle: the boost when it is ready, otherwise a mushroom. The boost's cooldown starts with the
+                // boost itself, so it also covers the time the boost is active.
+                bool holdingOmega = Player.HeldItem.type == ModContent.ItemType<OmegaSquadRifle>();
+                bool boostReady = !Player.HasBuff(ModContent.BuffType<ScoutsBoost2CooldownOmega>());
+                if (holdingOmega && boostReady)
                 {
                     Player.AddBuff(ModContent.BuffType<ScoutsBoost2Omega>(), ToxicShot.ScoutsBoost2Duration * 60);
                     Player.AddBuff(ModContent.BuffType<ScoutsBoost2CooldownOmega>(), ToxicShot.ScoutsBoost2Cooldown * 60);
                 }
-                if ((Main.keyState.IsKeyDown(Keys.LeftAlt) || Main.keyState.IsKeyDown(Keys.RightAlt)) && ShroomCount > 0 && Player.HeldItem.type == ModContent.ItemType<OmegaSquadRifle>())
+                else if (holdingOmega && ShroomCount > 0)
                 {
                     if (Main.myPlayer == Player.whoAmI)
                     {

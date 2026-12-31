@@ -4,8 +4,8 @@ Entries whose **English text in `en-US.hjson` changed after the Russian / Chines
 
 For each key: the English diff (old English the translation was based on → current English), the words that changed, and the current translation(s) to edit. Once a translation is updated, its entry can be deleted from this file.
 
-- Russian (`ru-RU`): **193** entries
-- Chinese (`zh-Hans`): **262** entries
+- Russian (`ru-RU`): **192** entries
+- Chinese (`zh-Hans`): **261** entries
 - ⚠️ = the `{0}`-style placeholders in the translation no longer match the English, so numbers in that tooltip are missing or wrong in-game.
 
 ## Contents
@@ -15,7 +15,7 @@ For each key: the English diff (old English the translation was based on → cur
 - [UI](#ui) (3)
 - [DropRules](#droprules) (2)
 - [BossChecklist](#bosschecklist) (11)
-- [Items](#items) (162)
+- [Items](#items) (161)
 - [Buffs](#buffs) (7)
 - [Projectiles](#projectiles) (59)
 - [NPCs](#npcs) (27)
@@ -583,7 +583,7 @@ Changed:
 重构版地图: 据说它盘踞于西部沙漠上空的巨型熔岩空岛...
 ```
 
-### `Mods.tsorcRevamp.BossChecklist.WaterFiendKrakenDesc`
+### `Mods.tsorcRevamp.BossChecklist.KrakenDesc`
 
 Needs update in: **ru-RU** · English last changed: 2025-10-12, `d0270a130` Ready for 0.16.2
 
@@ -602,7 +602,7 @@ Changed:
 Ищите врата яхщеров в Великой пропасти.
 ```
 
-### `Mods.tsorcRevamp.BossChecklist.EarthFiendLichDesc`
+### `Mods.tsorcRevamp.BossChecklist.NahdirDesc`
 
 Needs update in: **ru-RU** · English last changed: 2025-10-12, `d0270a130` Ready for 0.16.2
 
@@ -642,18 +642,18 @@ Changed:
 Ищите древний корабль, спрятанный в храме огня
 ```
 
-### `Mods.tsorcRevamp.BossChecklist.ArtoriasDesc`
+### `Mods.tsorcRevamp.BossChecklist.KhalidDesc`
 
 Needs update in: **ru-RU** · English last changed: 2026-02-01, `3220fbc41` Big commit, added/removed some weapons
 
 ```diff
  The Abyss pervades the tunnels east of the Forgotten City.
-+Remix Map: Find the forgotten path to Artorias in the Great Foundry somewhere in the Jungle.
++Remix Map: Find the forgotten path to Khalid in the Great Foundry somewhere in the Jungle.
 ```
 
 Changed:
 
-- added `⏎ Remix Map: Find the forgotten path to Artorias in the Great Foundry somewhere in the Jungle.`
+- added `⏎ Remix Map: Find the forgotten path to Khalid in the Great Foundry somewhere in the Jungle.`
 
 **ru-RU** (current):
 
@@ -1578,12 +1578,12 @@ Changed:
 每层堆叠增加 1% 抵抗力，最高到28%
 ```
 
-### `Mods.tsorcRevamp.Items.ArtoriasArmor.Tooltip` ⚠️
+### `Mods.tsorcRevamp.Items.KhalidArmor.Tooltip` ⚠️
 
 Needs update in: **ru-RU, zh-Hans** · English last changed: 2026-05-14, `d6c5394a5` Last commit for 1.4.4, a lot of progress but a lot of wip stuffs too!
 
 ```diff
- Enchanted armor of Artorias of the Abyss.
+ Enchanted armor of Khalid.
  {$CommonItemTooltip.PercentIncreasedMeleeDamage}
  {$CommonItemTooltip.SetBonus}Allows you to use items while dodgerolling
  Increase additional {1}x melee damage while dodgerolling
@@ -1916,41 +1916,6 @@ Changed:
  释放巫师尖啸来削弱附近的敌人
 ```
 
-### `Mods.tsorcRevamp.Items.BequeathedSoul.Tooltip`
-
-Needs update in: **ru-RU, zh-Hans** · English last changed: 2026-05-17, `c528a2301` Finished Covenant of Everlasting Love, couple of fixes
-
-```diff
--Soul of the albino Seath the Scaleless.
-+'The essence of the albino Seath the Scaleless'
- A fragment of a Lord Soul discovered at the dawn of the Age of Fire.
- Seath allied with Lord Gwyn and turned upon the dragons, and for this he was
- awarded dukedom, embraced by the royalty, and given a fragment of a great soul.
-```
-
-Changed:
-
-- `Soul` → `'The essence`
-- `Scaleless.` → `Scaleless'`
-
-**ru-RU** (current):
-
-```text
-Душа альбиноса — Нагого Сита.
-Фрагмент Души Лорда, обнаруженный на заре Эпохи Огня.
-Сит объединился с Лордом Гвином и выступил против драконов, за что был
-награждён герцогством, принят королевской властью и получил фрагмент великой души.
-```
-
-**zh-Hans** (current):
-
-```text
-无鳞冰龙希斯的灵魂
-火焰时代黎明时发现的领主灵魂碎片
-希斯与葛温结盟对抗龙群，因此他被授予公爵，
-被皇室接受，并被赐予一个伟大灵魂的碎片
-```
-
 ### `Mods.tsorcRevamp.Items.BloodredMossClump.Tooltip`
 
 Needs update in: **ru-RU, zh-Hans** · English last changed: 2026-10-16, `0b40fe302` Added Acid Venom Buildup, new Plantera attack, and lots of debuff adjustments
@@ -1996,12 +1961,12 @@ Needs update in: **ru-RU** · English last changed: 2025-11-01, `842282575` BIG 
  A rare and valuable ore
  Ice cold to the touch, it glows with enchanted power
  More common in the abyss
-+[c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]
++[c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]
 ```
 
 Changed:
 
-- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]`
+- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]`
 
 **ru-RU** (current):
 
@@ -2047,7 +2012,7 @@ Needs update in: **ru-RU** · English last changed: 2025-11-30, `e51bd7f27` Rewo
 -Summons The Blight, one of six guardians of The Abyss.
 +Summons The Blight, one of the seven guardians of The Abyss.
  You must fight this battle on the surface.
- The Blight cannot be fought with the Covenant of Artorias ring equipped.
+ The Blight cannot be fought with the Covenant of Khalid ring equipped.
 ```
 
 Changed:
@@ -2932,12 +2897,12 @@ Needs update in: **ru-RU** · English last changed: 2025-11-01, `842282575` BIG 
 ```diff
  A persistent flame that can cause incineration from the abyss
  [c/ffbf00:Only dropped by fallen souls in the abyss]
-+[c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]
++[c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]
 ```
 
 Changed:
 
-- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]`
+- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]`
 
 **ru-RU** (current):
 
@@ -3302,12 +3267,12 @@ Needs update in: **ru-RU** · English last changed: 2025-11-01, `842282575` BIG 
  A rare and valuable ore
  Radiating heat, it shimmers with forbidden magic
  More common in the abyss
-+[c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]
++[c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]
 ```
 
 Changed:
 
-- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]`
+- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]`
 
 **ru-RU** (current):
 
@@ -3778,10 +3743,10 @@ Needs update in: **ru-RU, zh-Hans** · English last changed: 2026-05-14, `d6c539
 
 ```diff
 -An earthbound blade, capable of breaking some magical protections
--[c/ffbf00:Does 2x damage to the Witchking and dispels the defensive shield of the Witchking and Artorias]
+-[c/ffbf00:Does 2x damage to the Witchking and dispels the defensive shield of the Witchking and Khalid]
 +An earthbound blade, breaking the earth and capable of breaking some magical protections
 +Deals 25% more damage and reduces the enemy's defense while on the ground, 50% more damage against Witchking
-+[c/ffbf00:Dispels the defensive shield of the Witchking and Artorias]
++[c/ffbf00:Dispels the defensive shield of the Witchking and Khalid]
 ```
 
 Changed:
@@ -4376,12 +4341,12 @@ Needs update in: **ru-RU** · English last changed: 2025-11-01, `842282575` BIG 
  A rare and valuable ore
  A solid white surface, it casts an eerie purple shadow
  More common in the abyss
-+[c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]
++[c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]
 ```
 
 Changed:
 
-- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Artorias.]`
+- added `⏎ [c/00ffd4:To enter the Abyss, equip the Covenant of Khalid.]`
 
 **ru-RU** (current):
 
@@ -7826,7 +7791,7 @@ Changed:
 而钥匙竟与疯狂本源相连：若能摧毁世纪之花，自由之钥自现
 ```
 
-### `Mods.tsorcRevamp.NPCs.MiakodaNPC.RemixEarthFiendLichHint1`
+### `Mods.tsorcRevamp.NPCs.MiakodaNPC.RemixNahdirHint1`
 
 Needs update in: **zh-Hans** · English last changed: 2026-02-01, `3220fbc41` Big commit, added/removed some weapons
 
@@ -7834,7 +7799,7 @@ Needs update in: **zh-Hans** · English last changed: 2026-02-01, `3220fbc41` Bi
 -We must dive into the Great Chasm and find the Lihzahrd Gate that blocks the path to the Gray Catacombs.
 +We must dive into the Great Chasm and find the Lihzahrd Gate that blocks the path to the Catacombs.
  Despite the horror of this place, we have no choice but to venture there and face what is there.
- The Earth Fiend Lich is here, deep in the Catacombs.
+ Nahdir is here, deep in the Catacombs.
 ```
 
 Changed:
@@ -7846,7 +7811,7 @@ Changed:
 ```text
 我们必须潜入大裂谷，找到阻隔灰色陵寝通路的丛林蜥蜴砖大门
 即使此地诡谲可怖，我们亦当深入幽邃，直面蛰伏之物
-大地恶魔巫妖王便栖身于此，盘踞于苍灰陵寝的幽暗深处
+纳迪尔便栖身于此，盘踞于苍灰陵寝的幽暗深处
 ```
 
 ### `Mods.tsorcRevamp.NPCs.MiakodaNPC.RemixChaosHint`
@@ -7854,7 +7819,7 @@ Changed:
 Needs update in: **zh-Hans** · English last changed: 2026-02-28, `6e3324379` Big patch, Reworked Chaos for real this time (thanks to Boatsoon, still wip though)
 
 ```diff
- That Amethyst that we got from Artorias; it is a seal that locks away the throne of the King of Hell, Chaos.
+ That Amethyst that we got from Khalid; it is a seal that locks away the throne of the King of Hell, Chaos.
  Like the Calamities that came before it, this being's power and magic were too great for the world.
 -He was sealed by the luminous power of the Hallow. If you wish to face it in combat, return to the Hallow, which is invaded by shadows.
 +He was sealed by the luminous power of the Hallow. If you wish to face it in combat, return at the entrance of the Hallowed Caves, now invaded by shadows.

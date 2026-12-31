@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -33,13 +34,13 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
     /// armour set, the Witchking's Sword in BOTH hands — fire blade in front, void blade behind.
     ///   Phase 1 (100–50%): alternating fire/void strings, the simultaneous two-sword moves (ComboBackArc: Witch's Cross,
     ///     Scissor Cut, Echo Cut), Fell Leap, Backstep Re-entry; ranged: Void Flame and Hellfire Plunge (fire walls).
-    ///   50%: "The Black Captain's Mace" — a shriek, the fire blade gutters out, the mace whip is drawn, a Barrow Wight
+    ///   50%: "The King's Mace" — a shriek, the fire blade gutters out, the mace whip is drawn, a Cairn Wight
     ///     Phantom rises.
-    ///   Phase 2 (50–0%): mace whip (front) + void sword (back) in one-then-the-other cadence, Morgul Lash, Void Flame
-    ///     ×3, Hellfire Plunge ×3 walls (the fire sword re-forms for it), Grond's Toll, more phantoms.
+    ///   Phase 2 (50–0%): mace whip (front) + void sword (back) in one-then-the-other cadence, Charnel Lash, Void Flame
+    ///     ×3, Hellfire Plunge ×3 walls (the fire sword re-forms for it), The King's Toll, more phantoms.
     ///   Death: "The Unmaking" — arms spread, 3s of black dust, fifty skulls.
     /// Kept from the legacy boss: the DispelShadow damage gate + 10% last stand, the HP-gated scream + pull (rebuilt as
-    /// the telegraphed Nazgûl Shriek), the Abyss curse (a 1s refresh while he lives) and the anti-flight debuffs.
+    /// the telegraphed Mihran's Shriek), the Abyss curse (a 1s refresh while he lives) and the anti-flight debuffs.
     /// Set-pieces run on AttackPhase.Custom, started only by the server and pushed with a phase snapshot.
     /// </summary>
     [AutoloadBossHead]
@@ -195,7 +196,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         //   Sword → lash: the cut's live window ends at 14.4; 25.6 tail + 20 pause + 8 = 54t to the lash going live.
         //   Lash → sword: the lash ends live at 19; 11 rest + 10 pause + 4.4 = 25t < 30, so that cut is CONDITIONAL
         //     (player still in front and in reach, checked before the pause re-faces).
-        //   Morgul Lash: the cut follows only a latch, after a 26t pause, going live ≥ 41t after the latch hit so post-hit
+        //   Charnel Lash: the cut follows only a latch, after a 26t pause, going live ≥ 41t after the latch hit so post-hit
         //     immunity (40t) can't eat it; the 30t tether drags the player in during that pause.
         private const int MidComboLashTell = 20; // 14 made the shared clock sweep 170° at 37°/t, faster than a cut
         private const int LashAttackTicks = 30;
@@ -209,23 +210,23 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private const float LashEndPose = 1.0f;
 
         // Mace flail moves (phase 2): the shared authored flail patterns on WitchkingMaceFlail, every reach x1.25.
-        //   Morgul Reaper (Ankle Reaper): 40t low loop → 16t level lash 10px under the hand (live 3-16 = 14t), JUMPED or
+        //   Charnel Reaper (Ankle Reaper): 40t low loop → 16t level lash 10px under the hand (live 3-16 = 14t), JUMPED or
         //     rolled; 18t retract; 60t recovery. Crown of Iron (Reverse Halo): the same clock 24px above the hand, head
         //     height, ROLLED (a jump rises into it). Both only with the target within ±48px vertically and 64-260px
         //     away, and never within 90t of each other (the high/low read must be a read, not a stack).
-        //   Black Captain's Cross (Chain Cross): two 14t-live lashes 46t start to start (the second only if the player
+        //   Exile's Cross (Chain Cross): two 14t-live lashes 46t start to start (the second only if the player
         //     is still in front), then, after a 20t pause, a void underhand cut — only with the player still in front
         //     and in reach. Its live window opens ~39t after lash 2's ends (18t retract + 20t pause + 1), outside a
         //     late roller's 30t gap; the condition is there so he doesn't cut at empty air behind a cross-through.
         //   Backlash (Backlash Reversal): reactive only — a mace move ending with the target behind his committed
         //     facing unlocks a 240px rear whip for 120t: 40t load + 6t reversal → live 15t; 60t recovery.
-        //   Grond's March (Advancing Chainstorm, ≤ 25% HP): four 36t revolutions at 300px walking forward at
+        //   King's March (Advancing Chainstorm, ≤ 25% HP): four 36t revolutions at 300px walking forward at
         //     TopSpeed × 0.6; crossings 36t apart (≤ 4 rolls standing), spacing out of 300px escapes.
         private const float LevelLashMinRange = 64f;
         private const int LevelLashExclusionTicks = 90;
         private const float CrossMinRange = 96f;
-        private const float GrondsMarchHealthGate = 0.25f;
-        private const float GrondsMarchPush = 0.6f;
+        private const float KingsMarchHealthGate = 0.25f;
+        private const float KingsMarchPush = 0.6f;
         private const int BacklashWindowTicks = 120;
         // 20t, not 12: at 12 the void sword winding in through the pause peaked 23.5°/t, faster than the cut it
         // announces (23.0°/t, SwingPreview --profile).
@@ -252,12 +253,12 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private const float ArmLevelForward = MathHelper.PiOver4; // swing space: world angle = rotation − 45°
         private const float ArmLevelBackward = MathHelper.PiOver4 - MathHelper.Pi;
 
-        // Grond's Toll (phase 2 signature, HP ≤ 40%): the whirl and slam live in WitchkingGrondMace; these are the
+        // The King's Toll (phase 2 signature, HP ≤ 40%): the whirl and slam live in WitchkingGrondMace; these are the
         // owner's pose beats, which must match it.
         private const float GrondHealthGate = 0.40f;
         private const int GrondCooldownTicks = 20 * 60;
 
-        // Barrow Summons: back sword raised 60t over a void-smoke column, the phantom rises at t60. One alive, two
+        // Cairn Summons: back sword raised 60t over a void-smoke column, the phantom rises at t60. One alive, two
         // below 25%; the next summons waits 30s after the last phantom dies.
         private const int SummonRaiseTicks = 60;
         private const int SummonTotalTicks = 90;
@@ -265,7 +266,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private const float SummonMinPlayerDistance = 8f * 16f;
         private const float SecondPhantomHealthGate = 0.25f;
 
-        // The Black Captain's Mace (50%): shriek release at 40, fire gutters 40–90, mace drawn at 90, phantom at 120.
+        // The King's Mace (50%): shriek release at 40, fire gutters 40–90, mace drawn at 90, phantom at 120.
         private const int TransitionMaceTick = 90;
         private const int TransitionSummonTick = 120;
         private const int TransitionTotalTicks = 150;
@@ -275,7 +276,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private const int UnmakingSlackTicks = 60;
         private const int DeathSkullCount = 50;
 
-        // Nazgûl Shriek. HP fractions, in order; index 1 (50%) is the phase transition, the last one is
+        // Mihran's Shriek. HP fractions, in order; index 1 (50%) is the phase transition, the last one is
         // the 10% last stand.
         private static readonly float[] ShriekThresholds = { 0.75f, 0.50f, 0.25f, 0.10f };
         private const int TransitionShriekIndex = 1;
@@ -314,15 +315,15 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private const string CleaveAndLashName = "Cleave and Lash";
         private const string LashAndCleaveName = "Lash and Cleave";
         private const string AshAshMaceName = "Ash, Ash, Mace";
-        private const string MorgulLashName = "Morgul Lash";
+        private const string CharnelLashName = "Charnel Lash";
         private const string VoidCutName = "Void Cut";
         private const string VoidFellLeapName = "Fell Leap (Void)";
         private const string HellfireVolleyName = "Hellfire Volley";
-        private const string MorgulReaperName = "Morgul Reaper";
+        private const string CharnelReaperName = "Charnel Reaper";
         private const string CrownOfIronName = "Crown of Iron";
-        private const string BlackCaptainsCrossName = "Black Captain's Cross";
+        private const string ExilesCrossName = "Exile's Cross";
         private const string BacklashName = "Backlash";
-        private const string GrondsMarchName = "Grond's March";
+        private const string KingsMarchName = "King's March";
         #endregion
 
         private enum CustomKind : byte { None, Shriek, Transition, BarrowSummons, HellfirePlunge, GrondsToll, Unmaking }
@@ -385,9 +386,9 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         private bool _displayResetPending;
 
         #region Puppet loadout
-        // An invader boss, like Gwyn and Artorias: "Invaded by Witchking" on spawn (the PuppetNPC default). His defeat
+        // An invader boss, like Gwyn and Khalid: "Invaded by Mihran, the Willing Exile" on spawn (the PuppetNPC default). His defeat
         // banner comes from his registered boss encounter.
-        protected override string InvaderTitle => "Witchking";
+        protected override string InvaderTitle => "Mihran, the Willing Exile";
         public override bool UsesPuppetDifficultyScaling => false;
         protected override int EstusChargesMax => 0;
         protected override int CasualStrollChance => 0;
@@ -612,15 +613,15 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         {
             switch (comboName)
             {
-                case MorgulReaperName:
+                case CharnelReaperName:
                     return EnemyFlailAttackPattern.AnkleReaper;
                 case CrownOfIronName:
                     return EnemyFlailAttackPattern.ReverseHalo;
-                case BlackCaptainsCrossName:
+                case ExilesCrossName:
                     return EnemyFlailAttackPattern.ChainCross;
                 case BacklashName:
                     return EnemyFlailAttackPattern.BacklashReversal;
-                case GrondsMarchName:
+                case KingsMarchName:
                     return EnemyFlailAttackPattern.AdvancingCyclone;
             }
             return EnemyFlailAttackPattern.None;
@@ -918,15 +919,15 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         // Cleave and Lash    30 → 20    void over, then the lash 54t after the cut's live window ends
         // Lash and Cleave    40 → 10    the cut only if the player is still in front and in reach (25t gap)
         // Ash, Ash, Mace     30, 6, 20  two void cuts, the lash as finisher
-        // Morgul Lash        40 → 26    a latching lash; the rising cut follows ONLY a latch, ≥41t after the hit
+        // Charnel Lash        40 → 26    a latching lash; the rising cut follows ONLY a latch, ≥41t after the hit
         // Void Cut           30         filler single cut
         // Fell Leap (Void)   30         the leap with the void blade only
-        // Morgul Reaper      40         floor-level flail lash, 14t live, jumped; ±48px level gate
+        // Charnel Reaper      40         floor-level flail lash, 14t live, jumped; ±48px level gate
         // Crown of Iron      40         head-height flail lash, 14t live, rolled; same gate, 90t apart from Reaper
-        // Black Captain's    40 → 12    two flail lashes (14t live, 46t apart) + conditional void underhand cut
+        // Exile's Cross      40 → 12    two flail lashes (14t live, 46t apart) + conditional void underhand cut
         //   Cross
         // Backlash           40         reactive rear whip after a mace move leaves the target behind him
-        // Grond's March      40         ≤ 25% HP: four 300px flail revolutions while walking forward
+        // King's March      40         ≤ 25% HP: four 300px flail revolutions while walking forward
         private static readonly MeleeCombo[] PhaseTwoCombos =
         {
             new MeleeCombo
@@ -989,7 +990,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             },
             new MeleeCombo
             {
-                Name = MorgulLashName,
+                Name = CharnelLashName,
                 BaseWeight = 55,
                 Preferred = ComboRangeBand.Mid,
                 InitialFlashColor = new Color(90, 30, 140),
@@ -1029,7 +1030,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             },
             new MeleeCombo
             {
-                Name = MorgulReaperName,
+                Name = CharnelReaperName,
                 BaseWeight = 70,
                 Preferred = ComboRangeBand.Mid,
                 InitialFlashColor = new Color(255, 200, 120),
@@ -1051,7 +1052,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             },
             new MeleeCombo
             {
-                Name = BlackCaptainsCrossName,
+                Name = ExilesCrossName,
                 BaseWeight = 55,
                 Preferred = ComboRangeBand.Mid,
                 InitialFlashColor = new Color(120, 60, 200),
@@ -1078,7 +1079,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             },
             new MeleeCombo
             {
-                Name = GrondsMarchName,
+                Name = KingsMarchName,
                 BaseWeight = 40,
                 Preferred = ComboRangeBand.Mid,
                 InitialFlashColor = new Color(255, 40, 40),
@@ -1087,7 +1088,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 HeavyCommit = true,
                 HyperArmor = true,
                 MoveBrake = 0f,
-                Steps = new[] { MaceFlailStep(EnemyFlailAttackPatterns.CycloneAttackTicks, 0.75f, forwardPushMult: GrondsMarchPush) },
+                Steps = new[] { MaceFlailStep(EnemyFlailAttackPatterns.CycloneAttackTicks, 0.75f, forwardPushMult: KingsMarchPush) },
             },
         };
 
@@ -1120,7 +1121,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
             switch (combo.Name)
             {
-                case MorgulReaperName:
+                case CharnelReaperName:
                 case CrownOfIronName:
                 {
                     Player target = Main.player[NPC.target];
@@ -1132,7 +1133,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                         && Main.GameUpdateCount < _lastLevelLashTick + (ulong)LevelLashExclusionTicks;
                     return level && inBand && !otherLevelLashRecent;
                 }
-                case BlackCaptainsCrossName:
+                case ExilesCrossName:
                 {
                     int facing = NPC.direction;
                     if (facing == 0)
@@ -1144,8 +1145,8 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 }
                 case BacklashName:
                     return BacklashFollowupStillValid();
-                case GrondsMarchName:
-                    return healthFraction <= GrondsMarchHealthGate;
+                case KingsMarchName:
+                    return healthFraction <= KingsMarchHealthGate;
                 case WitchsCrossName:
                     return healthFraction < 0.8f;
                 case EmberAshScissorName:
@@ -1156,7 +1157,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 case BackstepReentryName:
                     return _huggedTicks >= HugTicksToUnlock;
                 case MaceLashName:
-                case MorgulLashName:
+                case CharnelLashName:
                     return distance >= 80f && distance <= WitchkingMaceWhip.ReachPixels * 0.9f;
                 case HellfireVolleyName:
                 {
@@ -1278,7 +1279,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         public Vector2 GetFlailAnchor() => PuppetHandPosition;
 
         // Level lashes and the Cross lock their facing for the tell (the head's orbit already says where it goes);
-        // Grond's March keeps turning toward the target until it starts walking.
+        // King's March keeps turning toward the target until it starts walking.
         protected override bool TrackMeleeComboFacingDuringTelegraph(MeleeCombo combo)
         {
             EnemyFlailAttackPattern pattern = MaceFlailPatternFor(combo.Name);
@@ -1349,16 +1350,16 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             float followUpReach = ComboReachBase * 0.7f * 1.18f + 36f;
             bool insideReach = NPC.Distance(target.Center) <= followUpReach;
 
-            // Morgul Lash's cut only follows a latch: without one there is no one to cut.
-            if (comboName == MorgulLashName)
+            // Charnel Lash's cut only follows a latch: without one there is no one to cut.
+            if (comboName == CharnelLashName)
             {
                 return previousStepHit;
             }
 
-            // Black Captain's Cross: the void cut follows only with the player still in front and in reach, so a
+            // Exile's Cross: the void cut follows only with the player still in front and in reach, so a
             // player who crossed behind during the carry isn't chased by a cut at empty air. Flail hits land on the hit
             // player's machine, so the server can't use previousStepHit here; position is the whole condition.
-            if (comboName == BlackCaptainsCrossName)
+            if (comboName == ExilesCrossName)
             {
                 return stillInFront && insideReach;
             }
@@ -1427,7 +1428,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 }
                 if (elapsed == 0 && Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    SpawnMaceWhip(total, combo.Name == MorgulLashName);
+                    SpawnMaceWhip(total, combo.Name == CharnelLashName);
                 }
 
                 // Blight smoke curling off the mace hand through the tell (1 → 3 a tick) with yellow Blight flecks, so the
@@ -1546,9 +1547,9 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         }
 
         // The five flail moves' tells, on the orbiting head (every machine, decor). Each reads differently so the
-        // high/low pair is a read: Morgul Reaper grinds sparks off the floor under a low head; Crown of Iron trails a
+        // high/low pair is a read: Charnel Reaper grinds sparks off the floor under a low head; Crown of Iron trails a
         // Blight smoke ring and a violet glint up high; the Cross flashes violet at its lock; Backlash flares pink-violet
-        // as it loads; Grond's March sheds smoke and sparks. All ramp with the tell.
+        // as it loads; King's March sheds smoke and sparks. All ramp with the tell.
         private void SpawnMaceFlailTellDust(string comboName, float progress)
         {
             if (!TryGetMaceFlail(out Projectile flail))
@@ -1565,7 +1566,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
                 smoke.noGravity = true;
             }
 
-            if (comboName == MorgulReaperName || comboName == GrondsMarchName)
+            if (comboName == CharnelReaperName || comboName == KingsMarchName)
             {
                 // Floor grind: sparks wherever the head passes within a tile of the ground.
                 Point below = (head + new Vector2(0f, 18f)).ToTileCoordinates();
@@ -1655,7 +1656,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             }
         }
 
-        // Server: after any mace move (the flail moves, Mace Lash, Morgul Lash) a target left behind his committed
+        // Server: after any mace move (the flail moves, Mace Lash, Charnel Lash) a target left behind his committed
         // facing opens Backlash for 120t; anything else closes it. Backlash itself never re-opens it.
         private void UpdateBacklashMemory()
         {
@@ -1666,7 +1667,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
             string completed = ActiveMeleeComboName;
             bool maceMove = completed == MaceLashName
-                || completed == MorgulLashName
+                || completed == CharnelLashName
                 || (MaceFlailPatternFor(completed) != EnemyFlailAttackPattern.None && completed != BacklashName);
             if (!maceMove)
             {
@@ -2408,7 +2409,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         #region Shield (DispelShadow gate + last stand)
         private void UpdateShield()
         {
-            // A Barrow Blade / Forgotten Gaia Sword hit applies DispelShadow (an NPC buff, synced by vanilla). Once
+            // A Cairn Blade / Forgotten Gaia Sword hit applies DispelShadow (an NPC buff, synced by vanilla). Once
             // broken the shield stays down until the last stand.
             if (NPC.HasBuff(ModContent.BuffType<Buffs.DispelShadow>()))
             {
@@ -2530,7 +2531,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             return count;
         }
 
-        // Server-only. Priority: a queued shriek (the 50% one is the phase transition) > Barrow Summons > Grond's Toll >
+        // Server-only. Priority: a queued shriek (the 50% one is the phase transition) > Cairn Summons > The King's Toll >
         // Hellfire Plunge. Only from a free moment, so no set-piece ever cuts a swing short.
         private void TryStartSetPiece()
         {
@@ -2660,15 +2661,15 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             switch (_customKind)
             {
                 case CustomKind.Shriek:
-                    return "Nazgûl Shriek";
+                    return "Mihran's Shriek";
                 case CustomKind.Transition:
-                    return "The Black Captain's Mace";
+                    return "The King's Mace";
                 case CustomKind.BarrowSummons:
-                    return "Barrow Summons";
+                    return "Cairn Summons";
                 case CustomKind.HellfirePlunge:
                     return $"Hellfire Plunge ({_plungeWallCount} wave{(_plungeWallCount > 1 ? "s" : "")})";
                 case CustomKind.GrondsToll:
-                    return "Grond's Toll";
+                    return "The King's Toll";
                 case CustomKind.Unmaking:
                     return $"The Unmaking ({_customElapsed}/{UnmakingBuildTicks})";
             }
@@ -2881,7 +2882,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
             _pullPermanent = _lastStand;
         }
 
-        // The Black Captain's Mace: shriek (0–40 tell, release at 40), the fire blade gutters and its embers implode
+        // The King's Mace: shriek (0–40 tell, release at 40), the fire blade gutters and its embers implode
         // into the hand (40–90), the mace drops out of void smoke at 90 (phase 2 begins on every peer on this tick),
         // the void-smoke column builds over the summon point (90–120) and the first phantom rises at 120.
         private void TickTransition(int elapsed)
@@ -3109,6 +3110,21 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
         }
         #endregion
 
+        #region Spoken lines
+        // OnSpawn and OnKill never run on multiplayer clients, so each line is broadcast once.
+        public override void OnSpawn(IEntitySource source)
+        {
+            base.OnSpawn(source);
+            UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.Witchking.Intro"), Color.Purple);
+        }
+
+        public override void OnKill()
+        {
+            base.OnKill();
+            UsefulFunctions.BroadcastText(LangUtils.GetTextValue("NPCs.Witchking.Defeated"), Color.Purple);
+        }
+        #endregion
+
         #region The Unmaking (death)
         // GRK's CheckDead pattern: lethal damage pins him at 1 HP, immune, and starts the set-piece; on the burst tick
         // the server lets him die, so OnKill, loot and the boss-down flags land with the skulls.
@@ -3254,7 +3270,7 @@ namespace tsorcRevamp.NPCs.Bosses.SuperHardMode
 
         // Abyss: every client re-applies a short Abyss to its own player while he's alive and near, so it ends by
         // itself ~1s after he dies or despawns, clears on death and catches late joiners. Anti-flight on the
-        // targeted player's own machine, GRK's pattern. The Covenant of Artorias still cures Abyss.
+        // targeted player's own machine, GRK's pattern. The Covenant of Khalid still cures Abyss.
         private void ApplyFightCurses()
         {
             if (Main.dedServ)

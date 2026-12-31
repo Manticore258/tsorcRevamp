@@ -1,0 +1,36 @@
+using Terraria.ModLoader;
+using tsorcRevamp.Buffs.Debuffs;
+
+namespace tsorcRevamp.Content.Items.Accessories.Defensive.CovenantOfKhalid;
+
+public class CovenantOfKhalidPlayer : ModPlayer
+{
+    public bool Equipped;
+    public override void ResetEffects()
+    {
+        Equipped = false;
+    }
+
+    public override void PostUpdateEquips()
+    {
+        if (!Equipped)
+        {
+            return;
+        }
+
+        int abyssBuffType = ModContent.BuffType<Abyss>();
+
+        // Immunity, not a shortened timer: buffImmune is cleared before UpdateBuffs and set again here (after it),
+        // so it stands through the NPC/projectile phase of the same frame and AddBuff refuses the debuff outright.
+        // The old approach pinned the timer to 1, but Abyss.Update still ran its penalties every tick the debuff
+        // was re-applied (Khalid' surge re-applies it every tick), and the icon and net packets never went away.
+        // The world sets Abyss presence independently; protection never removes the environmental visuals.
+        Player.buffImmune[abyssBuffType] = true;
+
+        // Immunity only blocks new applications; lift a debuff that was already on when the ring was equipped.
+        if (Player.HasBuff(abyssBuffType))
+        {
+            Player.ClearBuff(abyssBuffType);
+        }
+    }
+}

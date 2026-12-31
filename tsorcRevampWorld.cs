@@ -26,6 +26,8 @@ using tsorcRevamp.Utilities;
 using tsorcRevamp.NPCs;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.Fiends;
+using tsorcRevamp.NPCs.Bosses.SuperHardMode.Kraken;
+using tsorcRevamp.NPCs.Bosses.SuperHardMode.Nahdir;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.GhostWyvernMage;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.HellkiteDragon;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.HellkiteDrake;
@@ -46,6 +48,8 @@ namespace tsorcRevamp
         public static bool TheEnd;
         // Set for good by the Ember of the First Dawn: Super Hardmode without the Abyss, after Gwyn's death.
         public static bool PrimordialAge;
+        /// <summary>Permanent: The Last Pallbearer was chosen, so the Ember and the primordial age are lost to this world.</summary>
+        public static bool UndyingSunGone;
         public static bool CustomMap;
         public static bool OnlyAdventureMap;
         public static bool RemixMap;
@@ -103,9 +107,9 @@ namespace tsorcRevamp
             get 
             { 
                 return SuperHardMode && !(
-                    BossDefeated(ModContent.NPCType<WaterFiendKraken>()) || 
+                    BossDefeated(ModContent.NPCType<Kraken>()) ||
                     BossDefeated(ModContent.NPCType<FireFiendMarilith>()) ||
-                    BossDefeated(ModContent.NPCType<EarthFiendLich>())
+                    BossDefeated(ModContent.NPCType<Nahdir>())
                     ); 
             }
         }
@@ -118,7 +122,7 @@ namespace tsorcRevamp
             {
                 return SuperHardMode && !EarlySHM && !(
                     BossDefeated(ModContent.NPCType<WyvernMageShadow>()) &&
-                    BossDefeated(ModContent.NPCType<Artorias>()) &&
+                    BossDefeated(ModContent.NPCType<Blight>()) &&
                     BossDefeated(ModContent.NPCType<SeathTheScalelessHead>())
                     );
             }
@@ -143,6 +147,7 @@ namespace tsorcRevamp
             SuperHardMode = false;
             TheEnd = false;
             PrimordialAge = false;
+            UndyingSunGone = false;
             CustomMap = false;
             OnlyAdventureMap = false;
             RemixMap = false;
@@ -194,6 +199,10 @@ namespace tsorcRevamp
                 world_state.Add("TheEnd");
             if (PrimordialAge)
                 world_state.Add("PrimordialAge");
+            if (UndyingSunGone)
+            {
+                world_state.Add("UndyingSunGone");
+            }
             if (CustomMap)
                 world_state.Add("CustomMap");
             if (RemixMap)
@@ -268,6 +277,7 @@ namespace tsorcRevamp
             SuperHardMode = worldStateList.Contains("SuperHardMode");
             TheEnd = worldStateList.Contains("TheEnd");
             PrimordialAge = worldStateList.Contains("PrimordialAge");
+            UndyingSunGone = worldStateList.Contains("UndyingSunGone");
             ForceSandbox = worldStateList.Contains("ForceSandbox");
             CustomMap = !ForceSandbox && worldStateList.Contains("CustomMap");
             RemixMap = !ForceSandbox && worldStateList.Contains("RemixMap");
@@ -354,7 +364,16 @@ namespace tsorcRevamp
                 List<string> locValues = (List<string>)tag.GetList<string>("DiscoveredLocationValues");
                 for (int i = 0; i < locKeys.Count; i++)
                 {
-                    DiscoveredLocations[locKeys[i]] = locValues[i];
+                    string locationName = locValues[i];
+                    if (locationName == "REALM OF THE WATER FIEND")
+                    {
+                        locationName = "REALM OF KRAKEN";
+                    }
+                    else if (locationName == "LAIR OF THE LICH KING")
+                    {
+                        locationName = "LAIR OF NAHDIR";
+                    }
+                    DiscoveredLocations[locKeys[i]] = locationName;
                 }
             }
             DwarvenContractsGiven = tag.GetInt("DwarvenContractsGiven");
@@ -453,6 +472,43 @@ namespace tsorcRevamp
                 }
             }
 
+            // Old worlds track kills by NPC name. Preserve the higher count if both names were saved.
+            (string savedName, int npcType)[] renamedBosses =
+            {
+                ("Artorias", ModContent.NPCType<Khalid>()),
+                ("ArtoriasPhantom", ModContent.NPCType<KhalidPhantom>()),
+                ("Ornstein", ModContent.NPCType<NPCs.Bosses.Pallbearers.Alaudeen>()),
+                ("Smough", ModContent.NPCType<NPCs.Bosses.Pallbearers.Tariq>()),
+                ("EarthFiendLich", ModContent.NPCType<Nahdir>()),
+                ("EarthFiendLichOld", ModContent.NPCType<NahdirOld>()),
+                ("LichKingDisciple", ModContent.NPCType<NahdirDisciple>()),
+                ("LichKingSerpentHead", ModContent.NPCType<NahdirSerpentHead>()),
+                ("LichKingSerpentBody", ModContent.NPCType<NahdirSerpentBody>()),
+                ("LichKingSerpentTail", ModContent.NPCType<NahdirSerpentTail>())
+            };
+
+            foreach (var entry in renamedBosses)
+            {
+                NPCDefinition previousKey = new NPCDefinition("tsorcRevamp", entry.savedName);
+                if (NewSlain.TryGetValue(previousKey, out int previousCount))
+                {
+                    NewSlain.Remove(previousKey);
+                    NPCDefinition currentKey = new NPCDefinition(entry.npcType);
+                    NewSlain.TryGetValue(currentKey, out int currentCount);
+                    NewSlain[currentKey] = Math.Max(currentCount, previousCount);
+                }
+            }
+
+            // Keep existing boss progress when a world has the old name or both names.
+            NPCDefinition oldKrakenKey = new NPCDefinition("tsorcRevamp", "WaterFiendKraken");
+            if (NewSlain.TryGetValue(oldKrakenKey, out int oldKrakenCount))
+            {
+                NewSlain.Remove(oldKrakenKey);
+                NPCDefinition krakenKey = new NPCDefinition(ModContent.NPCType<Kraken>());
+                NewSlain.TryGetValue(krakenKey, out int krakenCount);
+                NewSlain[krakenKey] = Math.Max(krakenCount, oldKrakenCount);
+            }
+
             // The Grand Occultist was saved under its old class name; carry that kill over to the renamed NPC so
             // existing worlds keep their downed flag (Lonely Fairy shop, Miakoda dialogue). Drop the stale key.
             NPCDefinition oldOccultistKey = new NPCDefinition("tsorcRevamp", "AbysmalOolacileSorcerer");
@@ -520,6 +576,7 @@ namespace tsorcRevamp
                 writer.Write(ExpandedAdventure);
                 writer.Write(SuperHardMode);
                 writer.Write(PrimordialAge);
+                writer.Write(UndyingSunGone);
                 writer.WriteVector2(AbyssPortalLocation);
 
                 //Storing it in an int32 just so its exact type is guranteed, since that does matter
@@ -562,6 +619,7 @@ namespace tsorcRevamp
             ExpandedAdventure = reader.ReadBoolean();
             SuperHardMode = reader.ReadBoolean();
             PrimordialAge = reader.ReadBoolean();
+            UndyingSunGone = reader.ReadBoolean();
             AbyssPortalLocation = reader.ReadVector2();
 
             // MP CLIENT FIX: PreUpdatePlayers' first-tick init computes ExpandedAdventure locally via
@@ -2749,11 +2807,11 @@ namespace tsorcRevamp
         //8 Mandatory:
         //Kraken
         //Marilith
-        //Lich
+        //Nahdir
         //Seath
         //Blight
         //Wyvern Mage Shadow
-        //Artorias
+        //Khalid
         //Gwyn
 
         //5 optional:
@@ -2926,12 +2984,12 @@ namespace tsorcRevamp
             { ModContent.NPCType<HellkiteDrake>(), new Vector2(4360, 656) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Witchking>(), new Vector2(2483, 1796) },
             { NPCID.MoonLordCore, new Vector2(5408, 584) },
-            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.WaterFiendKraken>(), new Vector2(1814, 1711) },
-            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.EarthFiendLich>(), new Vector2(318, 1909) },
+            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Kraken.Kraken>(), new Vector2(1814, 1711) },
+            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.Nahdir>(), new Vector2(318, 1909) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.FireFiendMarilith>(), new Vector2(3233, 1741) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Blight>(), new Vector2(8174, 867) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.GrandOccultist.GrandOccultist>(), new Vector2(6722, 1906) },
-            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>(), new Vector2(5342, 1694) },
+            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>(), new Vector2(5342, 1694) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Seath.SeathTheScalelessHead>(), new Vector2(7745, 1583) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.GhostWyvernMage.WyvernMageShadow>(), new Vector2(6432, 247) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Chaos>(), new Vector2(6317, 1900) },
@@ -2956,7 +3014,7 @@ namespace tsorcRevamp
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.GrandOccultist.GrandOccultist>(), new Vector2(8234, 1875) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Witchking>(), new Vector2(2490, 1804) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.FireFiendMarilith>(), new Vector2(305, 1923) },
-            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Fiends.EarthFiendLich>(), new Vector2(3152, 1696) },
+            { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Nahdir.Nahdir>(), new Vector2(3152, 1696) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.Chaos>(), new Vector2(7034, 985) },
             { ModContent.NPCType<NPCs.Bosses.SuperHardMode.DarkCloud>(), new Vector2(6500, 1875) },
         };

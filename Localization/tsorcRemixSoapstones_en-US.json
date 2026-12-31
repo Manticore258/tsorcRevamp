@@ -1,5 +1,5 @@
 {
-  "text": "You pull the lever and hear a gate opening to the East that appears to be the entrance to the Fire Fiend's lair.",
+  "text": "You pull the lever and hear a gate opening to the East that appears to be the entrance to Layla's lair.",
   "tileX": 98,
   "tileY": 1913,
   "textWidth": 320, 
@@ -39,7 +39,7 @@
   "locationName": "ETERNAL REEF"
 }
 {
-  "text": "Here lived a group of merfolks, a mythical, forgotten aquatic race. They coexisted with the Great Duke in the reef, more or less peacefully. Long ago, when the fiends roamed the lands, the Water Fiend Kraken settled in the Eternal Reef, gradually disrupting and destroying it. It was driven back and fled east deep into the dreamlike caves, but at the cost of their territory, which has long since been in ruins.",
+  "text": "Here lived a group of merfolks, a mythical, forgotten aquatic race. They coexisted with the Great Duke in the reef, more or less peacefully. Long ago, when the fiends roamed the lands, Kraken settled in the Eternal Reef, gradually disrupting and destroying it. It was driven back and fled east deep into the dreamlike caves, but at the cost of their territory, which has long since been in ruins.",
   "tileX": 203,
   "tileY": 1032,
   "textWidth": 320,
@@ -264,16 +264,16 @@
   "retired": true
 }
 {
-  "text": "- You have found the Tomb of Gwyn, Lord of Cinder - --NEWLINE  --NEWLINE To defeat Gwyn, you\u0027ll need the power obtained from defeating 7 ancient beings. They are known as Artorias, Water Fiend Kraken, Fire Fiend Marilith, Earth Fiend Lich, The Blight, The Ghost Wyvern Mage, and Seath the Scaleless. To fight Gwyn before this will surely result in death...",
+  "text": "- You have found the Tomb of Zahir, Lord of the First Dawn - --NEWLINE  --NEWLINE To defeat Zahir, you\u0027ll need the power obtained from defeating 6 ancient beings. They are known as Kraken, Layla, Nahdir, The Godswarm, The Ghost Wyvern Mage, and Varaq, the Sleepless Scholar. To fight Zahir before this will surely result in death...",
   "tileX": 759,
   "tileY": 1245,
   "textWidth": 320,
   "style": 1,
   "category": "hint,location",
-  "locationName": "TOMB OF GWYN"
+  "locationName": "TOMB OF ZAHIR"
 }
 {
-  "text": "Miakoda: \u0022Red, mark this spot on your map.  --NEWLINE  --NEWLINE I believe this cave under the ocean leads to the Tomb of Gwyn.  --NEWLINE  --NEWLINE Should we ever find a way to open this, we should return here.\u0022 --NEWLINE  --NEWLINE You get out your journal and draw a rough sketch of where you are. ",
+  "text": "Miakoda: \u0022Red, mark this spot on your map.  --NEWLINE  --NEWLINE I believe this cave under the ocean leads to the Tomb of Zahir.  --NEWLINE  --NEWLINE Should we ever find a way to open this, we should return here.\u0022 --NEWLINE  --NEWLINE You get out your journal and draw a rough sketch of where you are. ",
   "tileX": 812,
   "tileY": 985,
   "textWidth": 320,
@@ -369,13 +369,13 @@
   "style": 1
 }
 {
-  "text": "You have discovered the realm of the Water Fiend. --NEWLINE  --NEWLINE Miakoda: \u0022Red. I can sense a powerful being close by... Stay alert. You will need every skill at hand to survive.\u0022",
+  "text": "You have discovered the realm of Kraken. --NEWLINE  --NEWLINE Miakoda: \u0022Red. I can sense a powerful being close by... Stay alert. You will need every skill at hand to survive.\u0022",
   "tileX": 1554,
   "tileY": 1709,
   "textWidth": 320,
   "style": 1,
   "category": "hint,location",
-  "locationName": "REALM OF THE WATER FIEND"
+  "locationName": "REALM OF KRAKEN"
 }
 {
   "text": "The ancient inhabitants of these ruins were called the Noranians, a tropical people who worshipped the sea-god Nora, about whom you have heard many myths. No one truly knows how this civilization fell, but it became a place overflowing with treasure, where pirates from across the sea come to land and plunder the ruins...",
@@ -546,7 +546,7 @@
   "locationName": "TEMPLE OF THE DESTROYER"
 }
 {
-  "text": "- This gate guards the Path to the Dreamlike Caverns, home of the Water Fiend Kraken - --NEWLINE  --NEWLINE You get out your map journal and write a note: \u0022Lizard Gate at the very west of the Mycelium Forest.\u0022",
+  "text": "- This gate guards the Path to the Dreamlike Caverns, home of Kraken - --NEWLINE  --NEWLINE You get out your map journal and write a note: \u0022Lizard Gate at the very west of the Mycelium Forest.\u0022",
   "tileX": 2238,
   "tileY": 857,
   "textWidth": 320,
@@ -602,7 +602,7 @@
   "style": 1
 }
 {
-  "text": "A voice whispers to you... \u0022Seek the Lost Ruins of Artorias, to the East of the Forgotten City, beyond the sun worshiper\u0027s house.  --NEWLINE  --NEWLINE He is waiting...\u0022",
+  "text": "A voice whispers to you... \u0022Seek the Lost Ruins of Khalid, to the East of the Forgotten City, beyond the sun worshiper\u0027s house.  --NEWLINE  --NEWLINE He is waiting...\u0022",
   "tileX": 2445,
   "tileY": 1802,
   "textWidth": 320,
@@ -646,7 +646,7 @@
   "locationName": "THE CATACOMBS"
 }
 {
-  "text": "These greyish galleries weren't like this before. It was once a vast swamp, tainted by the necromancy of the Earth Fiend Lich. All that remains of this former great swamp are dead roots and a significant amount of water.",
+  "text": "These greyish galleries weren't like this before. It was once a vast swamp, tainted by the necromancy of Nahdir. All that remains of this former great swamp are dead roots and a significant amount of water.",
   "tileX": 3120,
   "tileY": 1269,
   "textWidth": 320,
@@ -662,13 +662,13 @@
   "category": "lore"
 }
 {
-  "text": "After this gate is the Witchking\u0027s lair, where you feel fear as you see the darkness ahead.",
+  "text": "After this gate is Mihran\u0027s lair, where you feel fear as you see the darkness ahead.",
   "tileX": 3040,
   "tileY": 1819,
   "textWidth": 320,
   "style": 1,
   "category": "hint,location",
-  "locationName": "WITCHKING'S LAIR ENTRANCE"
+  "locationName": "MIHRAN'S LAIR ENTRANCE"
 }
 {
   "text": "Falling from the hole, you land in a blood-soaked lake. Tough, bloodthirsty creatures lurk there, and won't hesitate to try to devour you underwater...",
@@ -778,14 +778,14 @@
   "locationName": "EYE OF THE SANCTUM"
 }
 {
-  "text": "A voice whispers from the depths: --NEWLINE \u0022The Witchking is protected by a powerful magical shield. Seek the Barrow Blade...\u0022",
+  "text": "A voice whispers from the depths: --NEWLINE \u0022Mihran is protected by a powerful magical shield. Seek the Cairn Blade...\u0022",
   "tileX": 216,
   "tileY": 1924,
   "textWidth": 320,
   "style": 1
 }
 {
-  "text": "- This gate guards the Path to the Catacombs, Home of the Earth Fiend Lich - --NEWLINE  --NEWLINE You get out your journal and write a note: --NEWLINE \u0022Lizard Gate at the bottom of the Great Chasm.  Key to open unknown...\u0022",
+  "text": "- This gate guards the Path to the Catacombs, Home of Nahdir - --NEWLINE  --NEWLINE You get out your journal and write a note: --NEWLINE \u0022Lizard Gate at the bottom of the Great Chasm.  Key to open unknown...\u0022",
   "tileX": 3364,
   "tileY": 1412,
   "textWidth": 320,
@@ -1712,7 +1712,7 @@
   "style": 1
 }
 {
-  "text": "You have discovered the Elemental Pool and the Great Egg, the birthplace of the Three Wings. In this cavern, which still seems to be in its primal state, a gigantic egg appeared, and three important winged creatures were born from it. The Rage, a great phoenix of fire and anger; the Sorrow, a cold-water eagle filled with melancholy; and finally, Hunter, the most powerful of the trio, the great vulture, representing the vivacious and fearless nature. These creatures, though imposing, were domesticated and used as weapons by Attraidies and its allies to establish its domination over the world...",
+  "text": "You have discovered the Elemental Pool and the Great Egg, the birthplace of the Dawnborn, also known as the Three Wings. In this cavern, which still seems to be in its primal state, a gigantic egg appeared, and three important winged creatures were born from it. The Rage, a great phoenix of fire and anger; the Sorrow, a cold-water eagle filled with melancholy; and finally, Hunter, the most powerful of the trio, the great vulture, representing the vivacious and fearless nature. These creatures, though imposing, were sought by Attraidies and its allies, who hoped to domesticate them and use them as weapons to establish their domination over the world...",
   "tileX": 3901,
   "tileY": 1438,
   "textWidth": 320,
@@ -1846,7 +1846,7 @@
   "locationName": "MORGUL FELEG"
 }
 {
-  "text": "Miakoda: Red, have you ever heard of the Nine? It seems that the leader of this order is located here, ready to torment us... --NEWLINE  --NEWLINE Red: Yes, I\u0027ve heard too much about them. Over the ages, these horrors have plagued mankind for too long. I intend to put an end to them once and for all by killing their leader right here, the Witchking. ",
+  "text": "Miakoda: Red, have you ever heard of the Nine? It seems that the leader of this order is located here, ready to torment us... --NEWLINE  --NEWLINE Red: Yes, I\u0027ve heard too much about them. Over the ages, these horrors have plagued mankind for too long. I intend to put an end to them once and for all by killing their leader right here, Mihran. ",
   "tileX": 2063,
   "tileY": 1886,
   "textWidth": 320,
@@ -1863,7 +1863,7 @@
   "category": "story"
 }
 {
-  "text": "You have discovered The Forgotten City of Izalith, ",
+  "text": "You have discovered The Forgotten City of Izalith.",
   "tileX": 4821,
   "tileY": 1470,
   "textWidth": 320,
@@ -2023,7 +2023,7 @@
   "style": 1
 }
 {
-  "text": "- You\u0027ve found the entrance to the Great Foundry - --NEWLINE  --NEWLINE It is said that the foundry contains a secret path to the lost ruins of Artorias...",
+  "text": "- You\u0027ve found the entrance to the Great Foundry - --NEWLINE  --NEWLINE It is said that the foundry contains a secret path to the lost ruins of Khalid...",
   "tileX": 5149,
   "tileY": 1004,
   "textWidth": 320,
@@ -2047,13 +2047,13 @@
   "category": "lore"
 }
 {
-  "text": "- You have found the Lost Ruins of Artorias - --NEWLINE  --NEWLINE This gate is blocked, only openable in the other side. It is said that there is a path to Artorias in the Great Foundry, which the entry is located in the jungle below a bridge.",
+  "text": "- You have found the Lost Ruins of Khalid - --NEWLINE  --NEWLINE This gate is blocked, only openable in the other side. It is said that there is a path to Khalid in the Great Foundry, which the entry is located in the jungle below a bridge.",
   "tileX": 5163,
   "tileY": 1755,
   "textWidth": 320,
   "style": 1,
   "category": "hint,location",
-  "locationName": "LOST RUINS OF ARTORIAS"
+  "locationName": "LOST RUINS OF KHALID"
 }
 {
   "text": "This ruined house was previously that of Unadin, the merchant. You still remember before your unconsciousness the times you went to visit him.",
@@ -2071,7 +2071,7 @@
   "style": 1
 }
 {
-  "text": "Miakoda: Long ago, The Forgotten City, formerly the City of Izalith, was guarded by a knight known as Artorias, the Abyss Walker.  --NEWLINE  --NEWLINE This room still hums with the energy of the Abyss...",
+  "text": "Miakoda: Long ago, The Forgotten City, formerly the City of Izalith, was guarded by a knight known as Khalid, the Nightbearer.  --NEWLINE  --NEWLINE This room still hums with the energy of the Abyss...",
   "tileX": 5308,
   "tileY": 1694,
   "textWidth": 320,
@@ -2088,7 +2088,7 @@
   "locationName": "THE GREAT FOUNDRY"
 }
 {
-  "text": "The Great Foundry is a vast structure built and operated by an ancient dwarven clan. It was notorious as a hellish place to work, where the dwarven laborers working there were exploited by the city of Isalith day and night, condemned to endless hard labor. What is surprising is that, despite the foundry galleries having been abandoned for a long time, the machines here still seem to be running...",
+  "text": "The Great Foundry is a vast structure built and operated by an ancient dwarven clan. It was notorious as a hellish place to work, where the dwarven laborers working there were exploited by the city of Izalith day and night, condemned to endless hard labor. What is surprising is that, despite the foundry galleries having been abandoned for a long time, the machines here still seem to be running...",
   "tileX": 5316,
   "tileY": 1162,
   "textWidth": 320,
@@ -2096,7 +2096,7 @@
   "category": "lore"
 }
 {
-  "text": "Red: \u0022Miakoda, is there a connection between the Great Foundry and Artorias?\u0022 --NEWLINE --NEWLINE Miakoda: \u0022Yes, a long time ago, when the Foundry was in full operation, there were strong ties between it and the Forgotten City of Izalith. Artorias\u0022 armor, renowned as one of the most durable, was forged here with magical protection, and a long tunnel was created to connect the foundry to the city.\u0022",
+  "text": "Red: \u0022Miakoda, is there a connection between the Great Foundry and Khalid?\u0022 --NEWLINE --NEWLINE Miakoda: \u0022Yes, a long time ago, when the Foundry was in full operation, there were strong ties between it and the Forgotten City of Izalith. Khalid\u0027s armor, renowned as one of the most durable, was forged here with magical protection, and a long tunnel was created to connect the foundry to the city.\u0022",
   "tileX": 5544,
   "tileY": 1329,
   "textWidth": 320,
@@ -2130,7 +2130,7 @@
   "category": "lore"
 }
 {
-  "text": "A voice whispers to you... \u0022Seek the lord known as Chaos. Its prison has long remained a secret, as it is protected by a Gem Lock once sealed by Artorias.\u0022 --NEWLINE  --NEWLINE \u0022Seek somewhere in the Hallow... At the end of the Palladium Caves...\u0022",
+  "text": "A voice whispers to you... \u0022Seek the lord known as Chaos. Its prison has long remained a secret, as it is protected by a Gem Lock once sealed by Khalid.\u0022 --NEWLINE  --NEWLINE \u0022Seek somewhere in the Hallow... At the end of the Palladium Caves...\u0022",
   "tileX": 5402,
   "tileY": 1689,
   "textWidth": 320,
@@ -2759,7 +2759,7 @@
   "style": 1
 }
 {
-  "text": "- You\u0027ve found the Frozen Cathedral, Home of Seath the Scaleless -",
+  "text": "- You\u0027ve found the Frozen Cathedral, Home of Varaq, the Sleepless Scholar -",
   "tileX": 7948,
   "tileY": 1637,
   "textWidth": 320,
@@ -2832,7 +2832,7 @@
   "style": 1
 }
 {
-  "text": "- You have discovered the Blight on the Frozen Ocean - --NEWLINE  --NEWLINE It\u0027s power seems dormant but unstable...",
+  "text": "- You have discovered the Godswarm on the Frozen Ocean - --NEWLINE  --NEWLINE It\u0027s power seems dormant but unstable...",
   "tileX": 8136,
   "tileY": 867,
   "textWidth": 320,
@@ -2866,7 +2866,7 @@
   "locationName": "MARTIAN LABORATORY"
 }
 {
-  "text": "You find a worn note on the ground: --NEWLINE \u0022The Mythril, a cold ore formed in ancient ice, holds powerful magical properties. Yet the vast layer of Mythril ice on the surface does not appear to be of natural origin; perhaps it was created to act as a barrier to the Blight spreading in the ocean?\u0022",
+  "text": "You find a worn note on the ground: --NEWLINE \u0022The Mythril, a cold ore formed in ancient ice, holds powerful magical properties. Yet the vast layer of Mythril ice on the surface does not appear to be of natural origin; perhaps it was created to act as a barrier to the Godswarm spreading in the ocean?\u0022",
   "tileX": 8160,
   "tileY": 1172,
   "textWidth": 320,

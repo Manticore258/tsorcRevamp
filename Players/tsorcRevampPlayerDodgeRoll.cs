@@ -26,8 +26,8 @@ using tsorcRevamp.Systems.EstusFlask;
 using tsorcRevamp.Textures;
 using Freezethrower = tsorcRevamp.Content.Items.Weapons.Ranged.Flamethrowers.Freezethrower;
 using GhostStepItem = tsorcRevamp.Content.Items.Accessories.Mobility.GhostStep;
-using OrnsteinBody = tsorcRevamp.Content.Items.Armor.Enemy.OrnsteinBody;
-using OrnsteinSpellbladePlayer = tsorcRevamp.Content.Items.Armor.Enemy.OrnsteinSpellbladePlayer;
+using LastRiteBody = tsorcRevamp.Content.Items.Armor.Enemy.LastRiteBody;
+using LastRiteSpellbladePlayer = tsorcRevamp.Content.Items.Armor.Enemy.LastRiteSpellbladePlayer;
 
 namespace tsorcRevamp
 {
@@ -107,13 +107,13 @@ namespace tsorcRevamp
         private Vector2 syncedDodgerollVelocity;
         private bool dodgeLiftStartedOnGround;
 
-        /// <summary>Stamina one dodge roll costs this player right now: 30 base, x1.25 while Tired, less the Artorias
+        /// <summary>Stamina one dodge roll costs this player right now: 30 base, x1.25 while Tired, less the Khalid
         /// Abysswalker reduction. Shared with the Soul Mimic, whose rolls are charged to its own pool at this rate.</summary>
         public float RollStaminaCost
         {
             get
             {
-                float abysswalkerMult = 1f - ArtoriasAbysswalkerDodgeStaminaCostReduction / 100f;
+                float abysswalkerMult = 1f - KhalidAbysswalkerDodgeStaminaCostReduction / 100f;
                 return 30f * TiredStaminaMult * abysswalkerMult;
             }
         }
@@ -153,7 +153,7 @@ namespace tsorcRevamp
         public float dodgeDuration = 0.37f;
         /// <summary>Latched at roll start so unequipping mid-dash can't change the profile halfway through.</summary>
         public bool dodgeIsGhostStep;
-        /// <summary>Latched at roll start: this Ghost Step dash was paid for as Ornstein's Lightning Dash. The owner decides and sends it.</summary>
+        /// <summary>Latched at roll start: this Ghost Step dash was paid for as Alaudeen's Lightning Dash. The owner decides and sends it.</summary>
         public bool dodgeIsLightningDash;
         /// <summary>Latched at roll start: tiles this dash travels beyond the roll it replaces.</summary>
         private int dodgeDashExtraTiles;
@@ -690,18 +690,18 @@ namespace tsorcRevamp
             }
 
             bool onGround = startVelocity.Y == 0f;
-            // Ornstein's set turns every roll into the Ghost Step dash. The lightning is paid for by the owner, whose
+            // Alaudeen's set turns every roll into the Ghost Step dash. The lightning is paid for by the owner, whose
             // mana is the only exact value, and other clients follow the flag in the roll packet.
-            OrnsteinSpellbladePlayer spellblade = Player.GetModPlayer<OrnsteinSpellbladePlayer>();
+            LastRiteSpellbladePlayer spellblade = Player.GetModPlayer<LastRiteSpellbladePlayer>();
             dodgeIsLightningDash = false;
 
             if (forceDodgeroll)
             {
                 dodgeIsLightningDash = syncedDodgerollLightning;
             }
-            else if (spellblade.SetActive && Player.statMana >= OrnsteinBody.LightningDashManaCost)
+            else if (spellblade.SetActive && Player.statMana >= LastRiteBody.LightningDashManaCost)
             {
-                SpendManaOnHit(OrnsteinBody.LightningDashManaCost);
+                SpendManaOnHit(LastRiteBody.LightningDashManaCost);
                 dodgeIsLightningDash = true;
             }
 
@@ -830,9 +830,9 @@ namespace tsorcRevamp
 
             if (dodgeIsGhostStep)
             {
-                // Ghost Step and the Ornstein set give one dash between them, so their bonuses never stack.
-                int dashExtraFrames = OrnsteinBody.LightningDashExtraImmunityFrames;
-                dodgeDashExtraTiles = OrnsteinBody.LightningDashExtraDistanceTiles;
+                // Ghost Step and the Alaudeen set give one dash between them, so their bonuses never stack.
+                int dashExtraFrames = LastRiteBody.LightningDashExtraImmunityFrames;
+                dodgeDashExtraTiles = LastRiteBody.LightningDashExtraDistanceTiles;
 
                 if (GhostStepEquipped)
                 {
@@ -955,7 +955,7 @@ namespace tsorcRevamp
                 }
             }
 
-            if (Player.GetModPlayer<tsorcRevampPlayer>().BurdenOfSmough)
+            if (Player.GetModPlayer<tsorcRevampPlayer>().BurdenOfGravebearer)
             {
                 deaccelerationRate -= 0.25f;
                 immuneFrames -= 4;
@@ -1020,7 +1020,7 @@ namespace tsorcRevamp
             // Keep a grounded flip's sideways travel at ground-roll speed after the vertical launch.
             bool useGroundRollPhysics = dodgeLiftStartedOnGround || OnGround(Player);
 
-            TryGrantArtoriasAbysswalkerPoise();
+            TryGrantKhalidAbysswalkerPoise();
 
             // Electric sparks along the path of a Lightning Dash: two per tick, plus a third on every other tick.
             if (dodgeIsLightningDash && !Main.dedServ)
@@ -1102,7 +1102,7 @@ namespace tsorcRevamp
                     dodgeSpeed += 2f;
                 }
 
-                if (Player.GetModPlayer<tsorcRevampPlayer>().BurdenOfSmough)
+                if (Player.GetModPlayer<tsorcRevampPlayer>().BurdenOfGravebearer)
                 {
                     dodgeSpeed -= 2.5f;
                 }

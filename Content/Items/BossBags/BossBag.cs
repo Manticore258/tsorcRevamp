@@ -9,7 +9,7 @@ using Terraria.UI;
 using tsorcRevamp.Content.Items.Accessories;
 using tsorcRevamp.Content.Items.Accessories.Damage;
 using tsorcRevamp.Content.Items.Accessories.Defensive;
-using tsorcRevamp.Content.Items.Accessories.Defensive.CovenantOfArtorias;
+using tsorcRevamp.Content.Items.Accessories.Defensive.CovenantOfKhalid;
 using tsorcRevamp.Content.Items.Accessories.Defensive.Rings;
 using tsorcRevamp.Content.Items.Accessories.Defensive.Rings.WolfRing;
 using tsorcRevamp.Content.Items.Accessories.Defensive.Shields;
@@ -567,7 +567,8 @@ namespace tsorcRevamp.Content.Items.BossBags
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<HolyWarElixir>()));
         }
     }
-    public class ArtoriasBag : BossBag
+    [LegacyName("ArtoriasBag")]
+    public class KhalidBag : BossBag
     {
         public override void SetStaticDefaults()
         {
@@ -575,10 +576,10 @@ namespace tsorcRevamp.Content.Items.BossBags
         }
         public override void ModifyItemLoot(ItemLoot itemLoot)
         {
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<CovenantOfArtoriasItem>()));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<RingofArtorias>()));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<CovenantOfKhalidItem>()));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<RingofKhalid>()));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<WolfRingItem>()));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulOfArtorias>(), 1, 6, 6));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulOfKhalid>(), 1, 6, 6));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<HolyWarElixir>()));
         }
     }
@@ -687,7 +688,7 @@ namespace tsorcRevamp.Content.Items.BossBags
             //no expert-exclusive item yet
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Epilogue>()));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<EssenceOfTerraria>()));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<EmberOfTheFirstDawn>()));
+            itemLoot.Add(ItemDropRule.ByCondition(tsorcRevamp.tsorcItemDropRuleConditions.UndyingSunBurningRule, ModContent.ItemType<EmberOfTheFirstDawn>()));
             itemLoot.Add(ItemDropRule.ByCondition(tsorcRevamp.tsorcItemDropRuleConditions.CursedRule, ModContent.ItemType<DraxEX>()));
             itemLoot.Add(ItemDropRule.Common(ItemID.RodOfHarmony));
         }

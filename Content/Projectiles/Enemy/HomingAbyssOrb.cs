@@ -65,7 +65,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
                     float targetDistance = Vector2.Distance(Projectile.Center, target.Center);
                     bool initialCurve = elapsedTicks > straightTicks && elapsedTicks <= straightTicks + curveTicks;
 
-                    // Distance is relative to the player, independent of Artorias's arena. The timeout
+                    // Distance is relative to the player, independent of Khalid's arena. The timeout
                     // fallback also gives shots chased by the player their one final attempt.
                     if (Projectile.ai[2] == 0f && elapsedTicks > straightTicks + curveTicks
                         && (targetDistance >= ReturnDistance || Projectile.timeLeft <= 60))
@@ -182,20 +182,20 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
                         float opacity = (float)System.Math.Pow(freshness, 1.35f) * 0.44f;
                         Vector2 wispCenter = oldCenter - oldDirection * (length * 0.25f)
                             + perpendicular * lateralWave;
-                        ArtoriasVFX.DrawHomingFlameWisp(wispCenter, oldDirection,
+                        KhalidVFX.DrawHomingFlameWisp(wispCenter, oldDirection,
                             state, opacity * fade, width, length);
                     }
                 }
             }
             Vector2 currentPerpendicular = new(-direction.Y, direction.X);
             float currentWave = (float)System.Math.Sin(waveTime) * 3.5f;
-            ArtoriasVFX.DrawHomingFlameWisp(
+            KhalidVFX.DrawHomingFlameWisp(
                 Projectile.Center - direction * 34f + currentPerpendicular * currentWave,
                 direction, state, 0.88f * fade, 32f, 104f);
-            ArtoriasVFX.DrawHomingVolleyOrb(Projectile.Center, new Vector2(48f, 48f), Projectile.rotation, state, 0.94f * fade);
+            KhalidVFX.DrawHomingVolleyOrb(Projectile.Center, new Vector2(48f, 48f), Projectile.rotation, state, 0.94f * fade);
             if (warning > 0f && steering <= 0f)
             {
-                ArtoriasVFX.DrawTransitionFlash(Projectile.Center, Vector2.One * 62f,
+                KhalidVFX.DrawTransitionFlash(Projectile.Center, Vector2.One * 62f,
                     warning, 0.72f * warning * fade);
             }
             return true;

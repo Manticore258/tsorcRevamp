@@ -471,8 +471,8 @@ namespace tsorcRevamp.Systems
             public static readonly SpawnCondition WyvernMageShadow = new(context =>
                 tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.GhostWyvernMage.WyvernMageShadow>())));
 
-            public static readonly SpawnCondition Artorias = new(context =>
-                tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>())));
+            public static readonly SpawnCondition Khalid = new(context =>
+                tsorcRevampWorld.NewSlain.ContainsKey(new NPCDefinition(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>())));
         }
 
         // The world's stage as a plain test, for rules that gate on it instead of carrying a weight per stage.
@@ -1022,6 +1022,9 @@ namespace tsorcRevamp.Systems
             // fired; they are made live: the post-boss underground (0.09) and the Super Hardmode overworld (0.13) now sit before the
             // line that used to hide them, and the Super Hardmode dungeon (0.17) is that stage's weight on the dungeon line.
             Spawn("FirebombHollow", HollowQuiet & Zone.Graveyard, phm: 0.05f, hm: 0.05f, shm: 0.05f, stop: true);
+            // Super Hardmode only; the gate of one in 45 is folded in.
+            Spawn("FeralBeast", Depth.Underworld | (Depth.Surface & Time.Night), shm: 0.0222f);
+
             Spawn("FirebombHollow", HollowQuiet & GreenDungeonWalls, phm: 0.1f, stop: true);
             Spawn("FirebombHollow", HollowQuiet & EarlyBoss & Zone.Forest & !Region.Ocean & !Evil & Time.Day, phm: 0.01f, hm: 0.01f, shm: 0.01f, stop: true);
             Spawn("FirebombHollow", HollowQuiet & EarlyBoss & Zone.Forest & !Region.Ocean & !Evil & Time.Night, phm: 0.02f, hm: 0.02f, shm: 0.02f, stop: true);
@@ -1229,9 +1232,6 @@ namespace tsorcRevamp.Systems
             Spawn("MarilithSpiritTwin", Zone.Beach & Time.BloodMoon, hm: 0.000125f);
             Spawn("MarilithSpiritTwin", Depth.Sky & Time.BloodMoon, hm: 0.000125f);
 
-            // Super Hardmode only; the gate of one in 45 is folded in.
-            Spawn("Massacre", Depth.Underworld | (Depth.Surface & Time.Night), shm: 0.0222f);
-
             Spawn("MinotaurMage", AnyDesert, phm: 0.015f, hm: 0.025f, shm: 0.025f);
 
             // The old rule also excluded the very top rows of the map, which no one can reach.
@@ -1332,9 +1332,9 @@ namespace tsorcRevamp.Systems
             Spawn("RedKnight", Depth.Underworld, hm: 0.00091f, shm: 0.0033f);
 
             // Sandbox only: Adventure Mode places the Royal Knight through its own events. A rare dungeon elite, and the
-            // sky-island elite once Artorias is dead. max counts the live type, so two from any mix of rules blocks a third.
+            // sky-island elite once Khalid is dead. max counts the live type, so two from any mix of rules blocks a third.
             Spawn("RoyalKnight", Mode.Sandbox & Zone.Dungeon, shm: 0.01f, max: 2);
-            Spawn("RoyalKnight", Mode.Sandbox & Slain.Artorias & SkyIslandTop, shm: 0.2f, max: 2);
+            Spawn("RoyalKnight", Mode.Sandbox & Slain.Khalid & SkyIslandTop, shm: 0.2f, max: 2);
 
             // The lava-wall line (0.15) was meant to be the richer spot inside the underworld, but the old plain underworld line (0.1)
             // returned first and hid it; with the highest weight winning here, it now works. Hardmode adds the underground desert.

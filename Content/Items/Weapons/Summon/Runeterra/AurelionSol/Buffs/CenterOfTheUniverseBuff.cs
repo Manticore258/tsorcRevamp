@@ -18,7 +18,6 @@ namespace tsorcRevamp.Content.Items.Weapons.Summon.Runeterra.AurelionSol.Buffs
             var modPlayer = player.GetModPlayer<RuneterraGauntletPlayer>();
 
             modPlayer.RuneterraMinionHitSoundCooldown--;
-            modPlayer.TurboboostControlsCooldown--;
 
             // If the minions exist reset the buff time, otherwise remove the buff from the player
             if (player.ownedProjectileCounts[ModContent.ProjectileType<CenterOfTheUniverseStar>()] > 0)

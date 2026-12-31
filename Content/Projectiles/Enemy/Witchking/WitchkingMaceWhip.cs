@@ -13,7 +13,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
     /// The Witchking's phase-2 mace: a hostile whip on the shared <see cref="EnemyWhipProjectileBase"/> (the Dark Blood
     /// Knight's lash), drawn with the player whip's own sheet (intentional sprite sharing). 20 tiles of reach — the
     /// knight's 27 is too long for the cramped cave. Every head hit adds 15 Blight.
-    /// ai[0] = owner whoAmI. ai[1] = 1 for Morgul Lash (latch and tow on hit). ai[2] = telegraph ticks (0 = 40: the
+    /// ai[0] = owner whoAmI. ai[1] = 1 for Charnel Lash (latch and tow on hit). ai[2] = telegraph ticks (0 = 40: the
     /// opening lash; a mid-combo lash passes its 20-tick pause).
     ///
     /// Sheet (WitchkingMaceProjectile.png, 30x120, sprite faces DOWN): handle (0,0,30,36), chain link (0,48,30,18),

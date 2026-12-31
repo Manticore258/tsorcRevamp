@@ -8,7 +8,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
     /// <summary>Harmless, full-size Dark Bead held at the Purple Gem Staff tip for the final 30 ticks of its tell.</summary>
     class CinderDarkBeadPreview : ModProjectile
     {
-        public override string Texture => UsefulFunctions.RefactorableFilepath(typeof(ArtoriasDarkBead));
+        public override string Texture => UsefulFunctions.RefactorableFilepath(typeof(KhalidDarkBead));
 
         public override void SetDefaults()
         {

@@ -15,7 +15,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Chaos
     ///position IS the hitbox — it travels at the wave's leading edge, so touching it anywhere is touching
     ///the danger.
     ///Hugs the terrain (steps up/down small ledges); dies against walls taller than 3 tiles.
-    ///ai[2] >= 1 is the SHADOW variant Artorias reuses (Piercing Dash opener, Cursebreaker, Miasma Upswing): keeps the caller's
+    ///ai[2] >= 1 is the SHADOW variant Khalid reuses (Piercing Dash opener, Cursebreaker, Miasma Upswing): keeps the caller's
     ///spawn damage instead of the flat hazard damage, applies Weight of Shadow instead of staggering, and runs abyss-purple/grey smoke dust
     ///instead of shadowflame. Exactly 1 keeps the default run; a larger value is the run in px (Miasma Upswing passes 600).
     ///</summary>
@@ -23,7 +23,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy.Chaos
     {
         public override string Texture => UsefulFunctions.RefactorableFilepath(typeof(Projectiles.InvisibleNothingProj));
 
-        // Subclass levers (the Hellkite Drake's Wing Gust). Defaults are the Chaos / Artorias values.
+        // Subclass levers (the Hellkite Drake's Wing Gust). Defaults are the Chaos / Khalid values.
         protected virtual float WaveSpeed => 7f;
         protected virtual bool SpawnCloudGores => true;
         protected virtual Vector3 WaveLight => new Vector3(0.5f, 0.15f, 0.7f);

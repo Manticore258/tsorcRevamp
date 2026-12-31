@@ -47,8 +47,8 @@ Mods: {
 			[c/22dd96:Electrocute: Whenever you hit an enemy with 3 unique ranged projectiles in a span of {0} seconds,]
 			[c/22dd96:shock that enemy for the combined damage of those 3 projectiles. ({$CommonItemTooltip.Cooldown@1})]
 			[c/22dd96:Damage and size scales up to {5}x based on your proximity to the enemy. Uses highest crit chance of the 3 projectiles.]
-			[c/22dd96:Ranged damage is reduced by {2}% while Electrocute is not on cooldown.]
-			[c/22dd96:Refunds {3}-{4}% ranged damage while Electrocute is on cooldown, based on the damage it dealt.]
+			[c/22dd96:Ranged damage is reduced by {2}%, but refunds {3}-{4}% ranged damage while Electrocute is on cooldown, based on the damage it dealt.]
+			[c/22dd96: ]
 			'''
 		ArcaneSorceryExplanation:
 			'''
@@ -449,11 +449,37 @@ Mods: {
 				Miakoda: Miakoda
 				Dryad: Dryad
 				Solaire: Solaire
+				Alaudeen: Alaudeen
+				Tariq: Tariq
+				Khalid: Khalid
+				Zahir: Zahir
 			}
 
 			UI: {
 				Next: Next
 				Skip: Skip
+			}
+
+			Zahir: {
+				Dying: Finish it, Red. There is no one else.
+				SunInHands: As Zahir's body burns away, you look down at the light in your hands. You thought you would hate it. But it is beautiful.
+			}
+
+			LastPallbearer: {
+				Khalid01: I thought you would become what the gods became. I was wrong about you.
+				Khalid02: The void is still spreading through me. If I live, the Abyss will have a way back into this world.
+				Khalid03: Take my sword, Red. You will have to finish this.
+				Alaudeen: You have held that door long enough, brother.
+			}
+
+			Pallbearers: {
+				Line01: The gods lie dead, and not one was laid to rest.
+				Line02: You carry their remains like coin.
+				Line03: When Attraidies falls, the Abyss will open. We have seen what lies beyond his death.
+				Line04: You would damn this world for vengeance.
+				Line05: And so our watch must end with you.
+				TariqFell: You have carried the weight of gods, brother. Let me carry yours.
+				AlaudeenFell: I have buried a thousand gods. I never thought I would bury you.
 			}
 
 			Curse.Taunt: Red, you arrogant fool. It's been fun toying with you, but you should have listened to Araz.
@@ -469,13 +495,13 @@ Mods: {
 				Line07: ...and I told him precisely what he needed to hear so that he'd think he'd be protecting himself by giving it to you.
 				Line08: But it was not just enchanted twice, but three times.
 				Line09: Once to create the Protection Stone, which I traded for the knowledge of your father's location. Twice to tie his life to the stone.
-				Line10: And a third time, to unleash the most powerful force of destruction this world has ever seen.
-				Line11: But I needed you, Red. You see, darkness thrives on darkness.
-				Line12: The spell that contained this army remained locked by the pure spirit of your father.
-				Line13: To break the seal, a warrior of pure spirit and innocence had to be corrupted by the lust for vengeance.
-				Line14: And you played right into it. You played right into it.
-				Line15: All you needed... Red... was a little push.
-				Line16: But I'll give you a chance, Red. See if you can handle this.
+				Line10: And a third time, to raise the dead who were buried beneath the Forgotten City. You knew them as the Wall of Flesh.
+				Line11: They gave their lives to stop three machines that nearly destroyed this world. When you broke the Wall, the machines woke.
+				Line12: I needed someone strong enough to break it, and angry enough not to ask what it was.
+				Line13: And you played right into it. You played right into it.
+				Line14: All you needed... Red... was a little push.
+				Line15: This cave belongs to the Sorrow. She has felt my magic here, and she is coming to kill me.
+				Line16: But I won't be here, Red. You will.
 			}
 
 			ThroughGate: {
@@ -516,10 +542,10 @@ Mods: {
 				Line01: Araz, can you help me? Since you were captured, things have gotten so much worse.
 				Line02: Ever since I killed the snitch who gave us up to Attraidies, the world has been flooded with even more powerful beasts and demons.
 				Line03: The corruption is spreading farther and faster across the land. I don't know how I can stop it.
-				Line04: This is grave indeed, Red. I could sense something had happened. A portal was opened from another, far more hellish world.
-				Line05: I have seen this place in my dreams. Legend says demons from that world once claimed these lands, before they were banished in the great war of the Cataclysm.
-				Line06: I believe they have returned to the lands they once ruled. You have already defeated one, The Rage. But six more await.
-				Line06NoRage: I believe they have returned to the lands they once ruled. Seven of them await.
+				Line04: This is grave indeed, Red. When the Wall fell, I felt great powers wake across the whole world.
+				Line05: Some are the war machines that nearly destroyed us in the Cataclysm. Others are the Dawnborn, who are older than any tribe. I do not know why they have woken.
+				Line06: You have already defeated one, the Rage. But six more await.
+				Line06NoRage: Seven of them await.
 				Line07: The Sorrow, The Hunter, The Destroyer, The Machine, the Triad, and the forgotten Golem. You'll have to brave each of them to weaken Attraidies' power enough to kill him.
 				Line08: With a shard from each of these seven gods, you can craft a catalyst strong enough to shield you from his power.
 				Line09: Do not go to him without it, Red.
@@ -531,9 +557,30 @@ Mods: {
 				Line13NoRage: Head East to the Frozen Ocean. The Sorrow awaits... Good luck!
 			}
 
+			Endings: {
+				TheEnd: The End
+				FirstDawn:
+					'''
+					The stars have woken, every one.
+					They wait for their lord to speak.
+					'''
+				LastPallbearer:
+					'''
+					You let the souls go: the gods, the Dawnborn, Aaron, and everyone else you have killed. All the strength they gave you goes with them.
+					The Undying Sun goes out.
+					The first tribes knew that the whole world is alive, and that each living thing is only given its life for a time. When it dies, it gives that life back.
+					The gods broke that agreement. While the Undying Sun burned, bodies died but souls could not. The flesh returned to the soil, but the life that had moved it stayed locked inside the soul.
+					With every death, the world had less life to give, and it grew sick. The souls were left behind, where anyone strong enough could take them. The gods took them, then Attraidies, and then you.
+					Now a soul can die with its body again. All that it was goes back to the earth and the stars, and new life is made from it.
+					The grass will grow from the dead, the deer will eat the grass, and the wolf will eat the deer. This is how the world lived before the gods changed it. Every river, every forest and every animal was once something else that lived and died.
+					You go home to Asha. You will grow old together, and one day you will die. The earth will take you both back, and other lives will begin from yours.
+					'''
+			}
+
 			Credits: {
 				Title: The Story of Red Cloud
 				Thanks: Thank you for playing.
+				StillHolding: You are still holding the Undying Sun.
 				ReplayHint: Use to relive the ending
 			}
 
@@ -702,7 +749,7 @@ Mods: {
 			EoW: The Eater of Worlds is ready to feed!
 			EoL: The Empress of Light awakens!
 			Lunatic: You can't beat what's coming, Red.
-			LichKing: The Lich King awakens!
+			Nahdir: Nahdir awakens!
 			Hunter: The hunt begins...
 			Rage: The Rage awakens!
 			DefiledDemon: What did you expect to find here human?... Your hubris will be your undoing...
@@ -714,7 +761,7 @@ Mods: {
 			FrozenCathedralEvent: You want to be frozen like the fools before you, Red?
 			ShadowTempleEvent: A strange vision has manifested itself from your fears...
 			ShadowTempleEvent2: A paladin appears to smite you!
-			WingTrio: The Three Wings have united again, ready to fight you!
+			WingTrio: The Dawnborn have been reborn, and they remember you!
 			SandstormElementalEvent: A powerful elemental is summoned!
 			Dutchman: A flying Dutchman invades the tropics!
 			AttraidiesIllusionRemixEvent: A powerful mage from the Atraidies army confronts you!
@@ -726,23 +773,23 @@ Mods: {
 			RedKnight1: A Red Knight has invaded your world!
 			RedKnight2: A Red Knight has invaded your world!
 			JungleWyvern: You have disturbed the Ancient Wyvern of the Forgotten City!
-			SeathTheScaleless: Seath the Scaleless rises!
+			SeathTheScaleless: Varaq: You carry more souls than anyone I have met, Red. I will have them, and yours.
 			WyvernMage: You impress me Red! But this is where your journey ends...
 			SlograAndGaibon: Slogra and Gaibon have risen from the depths!
 			Serris: The Serris Triplets have been enraged!
-			Marilith: default
+			Marilith: Layla: I have watched every universe end, Red. The next one will not.
 			TheMachine: default
-			WaterFiendKraken: The Water Fiend rises!
+			Kraken: Kraken rises!
 			GwynTombVisions: default
 			AbyssPortal: default
-			Gwyn: Gwyn has awoken to bring your journey to its final end...
+			Gwyn: Zahir has awoken to bring your journey to its final end...
 			GrandOccultist: The Grand Occultist of Oolacile shall now disembowel you...
-			Witchking: The Witchking has been waiting for you...
-			Blight: The Blight surfaces from the ocean!
+			Witchking: Something has waited here for a very long time...
+			Blight: The Godswarm surfaces from the ocean!
 			Chaos: Chaos has entered this dimension!
 			WyvernMageShadow: The Wyvern Mage has been freed from its cage!
 			DarkCloud: Your shadow self has manifested from your darkest fears...
-			Artorias: Artorias, the Abysswalker arrives to tear you from this plane...
+			Khalid: Khalid: I sealed myself in the Abyss to stop the gods from taking souls. Now I find you, carrying more than any of them.
 			BlackKnight: A Black Knight appears from the shadows...
 			SorrowAttraidies: '''[c/D3D3D3:Attraidies:] "See if you can handle this."'''
 			TwinEaters: Twin Eaters surface from the depths!
@@ -760,7 +807,7 @@ Mods: {
 			EnragedQB: An angry Queen Bee appears!
 			HellkiteDragon: The village is under attack! A Hellkite Drake has come to feed...
 			RemixHellkiteDragon: A Hellkite Drake has come to feed...
-			PrimeGwyn: Prime Gwyn, the First Lord, descends to meet the first dawn!
+			PrimeGwyn: Prime Zahir, the First Lord, descends to meet the first dawn!
 			ThunderBird: The Grand Thunder Bird appears!
 			QueenJellyfish: The Queen Jellyfish has spotted you in the lake...
 			Viscount: Viscount is bloodthirsty!
@@ -775,6 +822,59 @@ Mods: {
 			SecondSlot: 2nd
 			SecondSlotHover: Press {0} to use items or shields in your 2nd Slot. Rebind in controls.
 			SecondSlotEjected: Your 2nd Slot is Souls Mode only - {0} was returned to you
+			QuickHealHover: Quick Heal: {0}
+			QuickManaHover: Quick Mana: {0}
+
+			ControllerWheel: {
+				Hint: Pick with the right stick
+				Mount: Mount
+				QuickBuff: Quick Buff
+				Storage: Storage
+				Loadout: Next Loadout
+				SmartCursor: Smart Cursor
+				MapStyle: Minimap Style
+				WolfRing: Wolf Ring / Armor Ability
+				DragoonBoots: Dragoon Boots
+				WingsOfSeath: Wings of Varaq Speed
+			}
+
+			GamepadMenus: {
+				QuickMove: Quick Move
+				ChangeTab: Change Tab
+				SearchStorage: Search Storage
+				PickMarker: Pick Marker
+			}
+
+			UndyingSunChoice: {
+				Intro: You carry the souls of everyone you have killed. With the Undying Sun, it is all Zahir needed to begin a universe where every star is alive.
+				Question: You can finish his work, or you can end it.
+				Finish: Finish the Undying Sun
+				LetGo: Let it go out
+				NotYet: Not yet
+				FinishWarning: This world and everyone in it will be gone for good, and so will every Dark Soul you are carrying. This can't be undone.
+				LetGoWarning: The Undying Sun will be gone for good, and so will every Dark Soul you are carrying. This can't be undone.
+			}
+
+			ControllerOffer: {
+				Title: Controller detected
+				Subtitle: Use the Souls-style button layout? Your current buttons are backed up.
+				Use: Use it
+				Keep: Keep mine
+				MainAttack: Main attack
+				SecondAttack: Second attack / interact
+				SecondSlot: Use 2nd Slot
+				Grapple: Grapple
+				SwitchItem: Switch hotbar item
+				Jump: Jump
+				DodgeRoll: Dodge roll
+				QuickItem: Estus / quick item
+				QuickMana: Quick Mana
+				Wheel: Map / hold for action wheel
+				Applied: Souls Controller Layout is on. You can turn it off in the mod's Controls settings.
+				Kept: Kept your buttons. Souls Controller Layout is in the mod's Controls settings if you change your mind.
+				Failed: The layout could not be applied, so your buttons are unchanged. You can try again in the mod's Controls settings.
+			}
+
 			LeftMouseClick: Left mouse click
 			RightMouseClick: Right mouse click
 			MiddleMouseClick: Middle mouse click
@@ -1029,12 +1129,12 @@ Mods: {
 			RealAttraidiesDesc: Use the Mindflayer Illusion Relic dropped by Attraidies' illusion.
 			HellkiteDragonDesc: Hunts on the open ground east of the Village in Super Hardmode.
 			OptionalMysteryDesc: Some mysteries can only be discovered through exploration.
-			WaterFiendKrakenDesc:
+			KrakenDesc:
 				'''
 				Seek out the lihzahrd gate in the Great Chasm.
 				Remix Map: Seek out the lihzahrd gate in the Mycelium Forest.
 				'''
-			EarthFiendLichDesc:
+			NahdirDesc:
 				'''
 				Find the ancient Temple west side of the Ashen Cave.
 				Remix Map: Seek out the lihzahrd gate in the Great Chasm.
@@ -1044,10 +1144,10 @@ Mods: {
 				Found in his lair deep underground, shrouded in extreme darkness.
 				Remix Map: Find the ancient ship hidden in the Shadow Temple.
 				'''
-			ArtoriasDesc:
+			KhalidDesc:
 				'''
-				The Abyss pervades the tunnels east of the Forgotten City.
-				Remix Map: Find the forgotten path to Artorias in the Great Foundry somewhere in the Jungle.
+				The Abyss pervades the Lost Ruins of Khalid, deep below the Forgotten City.
+				Remix Map: Find the forgotten path to Khalid in the Great Foundry somewhere in the Jungle.
 				'''
 			SeathTheScalelessDesc: Seek out the lihzahrd gate below the Eastern Ocean.
 			AbysmalOolacileSorcererDesc:
@@ -1060,7 +1160,7 @@ Mods: {
 				Seek out the lihzahrd gate in the Western Desert.
 				Remix Map: Find the ancient ship hidden in the Fire Temple.
 				'''
-			BlightName: Blight
+			BlightName: The Godswarm
 			BlightDesc: The fissure on the Frozen Ocean churns with the energy of the abyss.
 			WyvernMageShadowDesc: Find the Glass Prison, high above the fortress on the mountain.
 			ChaosDesc:
@@ -1076,7 +1176,7 @@ Mods: {
 				'''
 			MarikName: Marik of the Smoldering Bog
 			MarikDesc: A fading champion awaits. In sandbox worlds, use the Soul of Marik spawner.
-			GwynName: Gwyn, Lord of the First Dawn
+			GwynName: Zahir, Lord of the First Dawn
 			GwynDesc: Seek the tomb below the Western Ocean.
 		}
 
@@ -1713,10 +1813,10 @@ Mods: {
 				Tooltip:
 					'''
 					To close the seal to the Abyss, you must defeat 6 lords of The Abyss:
-					Water Fiend Kraken, Earth Fiend Lich, Fire Fiend Marilith, Artorias, The Wyvern Mage Shadow, and Seath the Scaleless.
-					Combine 1 Kraken Flesh, 1 Lich Bone, 1 Fiery Scale, 1 Soul of the Ghost Wyvern,
-					1 Soul of Artorias, and 1 Bequeathed Lord Soul Shard at a Demon Altar to craft the Lost Scroll of Gwyn.
-					Use the scroll to summon Gwyn, Lord of the First Dawn.
+					Kraken, Nahdir, Layla, the Godswarm, the Wyvern Mage Shadow, and Varaq, the Sleepless Scholar.
+					Combine 1 Kraken Flesh, 1 Lich Bone, 1 Fragment of the Undying Sun, 1 Soul of the Ghost Wyvern,
+					1 Soul of the Godswarm, and 1 Sunlit Crystal Shard at a Demon Altar to craft the Lost Scroll of Zahir.
+					Use the scroll to summon Zahir, Lord of the First Dawn.
 					To craft the summoning item for each lord, you will need to return to seven familiar places
 					and collect a unique item dropped from an enemy you will find there: The Western Ocean, the Underground,
 					the Corruption, the Jungle, the Dungeon, the Underworld and the Eastern Ocean.
@@ -1870,8 +1970,8 @@ Mods: {
 					'''
 			}
 
-			CovenantOfArtoriasItem: {
-				DisplayName: Covenant of Artorias
+			CovenantOfKhalidItem: {
+				DisplayName: Covenant of Khalid
 				Tooltip: '''[c/ffbf00:Grants protection from the harmful effects of The Abyss when equipped.]					'''
 			}
 
@@ -1985,7 +2085,7 @@ Mods: {
 				DisplayName: Wolf Ring
 				Tooltip:
 					'''
-					One of the special rings granted to the four knights of Gwyn.
+					One of the special rings granted to the four knights of Zahir.
 					Press Wolf Ring to massively increase life regen and damage taken temporarily
 					Removes the life regen if hit during the effect and puts it on a long cooldown
 					Immunity to Blackout, Obstructed, Freezing and Acid Venom
@@ -2236,16 +2336,16 @@ Mods: {
 					'''
 					Your full potential trancends even space and time
 					[c/ffbf00:Gain the ability to dodge even mid-weapon use]
-					Double tap any direction or press the hotkey to [c/9803fc:shift]
+					Double tap any direction to [c/9803fc:shift]
 					While shifting you are [c/9803fc:completely intangable] for a brief moment
 					'''
 			}
 
-			RingofArtorias: {
-				DisplayName: Ring of Artorias
+			RingofKhalid: {
+				DisplayName: Ring of Khalid
 				Tooltip:
 					'''
-					The great Ring of Artorias.
+					The great Ring of Khalid.
 					Once held strength too great for this world to bear.
 					{$CommonItemTooltip.PercentIncreasedDamage} and {$CommonItemTooltip.ArmorPen@1}
 					[c/ffbf00:Increases the positive stats gained after being cursed by {2}%]
@@ -2274,10 +2374,10 @@ Mods: {
 			}
 
 			WingsOfSeath: {
-				DisplayName: Wings of Seath
+				DisplayName: Wings of Varaq
 				Tooltip:
 					'''
-					The wings of Seath the Scaleless
+					The wings of Varaq, the Sleepless Scholar
 					Allow for superior control of movement in the air, including walking on air
 					Walking on air follows hovering controls
 					{$Items.WingsOfSeath.Keybind1}{$Keybinds.Wings of Seath speed toggle.DisplayName}{$Items.WingsOfSeath.Keybind2}
@@ -2701,11 +2801,11 @@ Mods: {
 					'''
 			}
 
-			ArtoriasHelmet: {
-				DisplayName: Artorias Helmet
+			KhalidHelmet: {
+				DisplayName: Khalid's Helmet
 				Tooltip:
 					'''
-					Enchanted helmet of Artorias.
+					Enchanted helmet of Khalid.
 					{$CommonItemTooltip.PercentIncreasedMeleeCritChance}
 					'''
 				TooltipSetBonus:
@@ -2717,20 +2817,20 @@ Mods: {
 					'''
 			}
 
-			ArtoriasArmor: {
-				DisplayName: Artorias Armor
+			KhalidArmor: {
+				DisplayName: Khalid's Armor
 				Tooltip:
 					'''
-					Enchanted armor of Artorias of the Abyss.
+					Enchanted armor of Khalid.
 					{$CommonItemTooltip.PercentIncreasedMeleeDamage}
 					'''
 			}
 
-			ArtoriasGreaves: {
-				DisplayName: Artorias Greaves
+			KhalidGreaves: {
+				DisplayName: Khalid's Greaves
 				Tooltip:
 					'''
-					Enchanted armor of Artorias.
+					Enchanted armor of Khalid.
 					{$CommonItemTooltip.PercentIncreasedMeleeSpeed}
 					{$CommonItemTooltip.PercentIncreasedMovementSpeed@1}
 					'''
@@ -3334,8 +3434,8 @@ Mods: {
 					'''
 			}
 
-			ArtoriasOfTheAbyssArmor: {
-				DisplayName: Abysswalker Armor
+			KhalidOfTheAbyssArmor: {
+				DisplayName: Nightbearer Armor
 				Tooltip:
 					'''
 					Increases melee critical strike chance chance by {0}%
@@ -3345,8 +3445,8 @@ Mods: {
 					'''
 			}
 
-			ArtoriasOfTheAbyssGreaves: {
-				DisplayName: Abysswalker Greaves
+			KhalidOfTheAbyssGreaves: {
+				DisplayName: Nightbearer Greaves
 				Tooltip:
 					'''
 					Increases movement speed by {0}%
@@ -3356,8 +3456,8 @@ Mods: {
 					'''
 			}
 
-			ArtoriasOfTheAbyssHelm: {
-				DisplayName: Abysswalker Helm
+			KhalidOfTheAbyssHelm: {
+				DisplayName: Nightbearer Helm
 				Tooltip:
 					'''
 					Increases melee damage by {0}%
@@ -3734,8 +3834,8 @@ Mods: {
 					'''
 			}
 
-			SmoughArmor: {
-				DisplayName: Smough's Armor
+			GravebearerArmor: {
+				DisplayName: Gravebearer Plate
 				Tooltip:
 					'''
 					Increases maximum life by {2}
@@ -3745,11 +3845,12 @@ Mods: {
 					Critical strike damage is reduced by {1}%
 					Also increases mana costs by {0}%
 					Every {4}th hit on the same enemy is a Crushing Blow, dealing {5}% more poise damage
+					Built for a weight no one should carry alone.
 					'''
 			}
 
-			SmoughGreaves: {
-				DisplayName: Smough's Greaves
+			GravebearerGreaves: {
+				DisplayName: Gravebearer Greaves
 				Tooltip:
 					'''
 					{$CommonItemTooltip.NoKnockback}
@@ -3757,8 +3858,8 @@ Mods: {
 					'''
 			}
 
-			SmoughHelmet: {
-				DisplayName: Smough's Helmet
+			GravebearerHelmet: {
+				DisplayName: Gravebearer Helm
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedDamage}
@@ -3981,7 +4082,7 @@ Mods: {
 			}
 
 			WitchkingPants: {
-				DisplayName: Witchking Pants
+				DisplayName: Mihran's Greaves
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -3992,7 +4093,7 @@ Mods: {
 			}
 
 			WitchkingHelmet: {
-				DisplayName: Witchking Helmet
+				DisplayName: Mihran's Helm
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4003,7 +4104,7 @@ Mods: {
 			}
 
 			WitchkingRobe: {
-				DisplayName: Witchking Robe
+				DisplayName: Mihran's Robe
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedSummonDamage}
@@ -4047,13 +4148,13 @@ Mods: {
 			}
 
 			BequeathedSoul: {
-				DisplayName: Bequeathed Lord Soul Shard
+				DisplayName: Sunlit Crystal Shard
 				Tooltip:
 					'''
-					'The essence of the albino Seath the Scaleless'
-					A fragment of a Lord Soul discovered at the dawn of the Age of Fire.
-					Seath allied with Lord Gwyn and turned upon the dragons, and for this he was
-					awarded dukedom, embraced by the royalty, and given a fragment of a great soul.
+					A piece of the great crystal that Varaq, the Sleepless Scholar, used to study the sun.
+					Light carries the pattern of whatever made it. Zahir's light passed through this crystal
+					for ages, and it slowly grew to match his soul.
+					Every shard still holds that pattern.
 					'''
 			}
 
@@ -4083,8 +4184,8 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			ArtoriasBag: {
-				DisplayName: Treasure Bag (Artorias)
+			KhalidBag: {
+				DisplayName: Treasure Bag (Khalid)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4099,7 +4200,7 @@ Mods: {
 			}
 
 			BlightBag: {
-				DisplayName: Treasure Bag (Blight)
+				DisplayName: Treasure Bag (The Godswarm)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4124,12 +4225,12 @@ Mods: {
 			}
 
 			GwynBag: {
-				DisplayName: Treasure Bag (Gwyn, Lord of the First Dawn)
+				DisplayName: Treasure Bag (Zahir, Lord of the First Dawn)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			OrnsmoughBag: {
-				DisplayName: Treasure Bag (Ornstein & Smough)
+			PallbearersBag: {
+				DisplayName: Treasure Bag (The Pallbearers)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4164,17 +4265,17 @@ Mods: {
 			}
 
 			KrakenBag: {
-				DisplayName: Treasure Bag (Water Fiend Kraken)
+				DisplayName: Treasure Bag (Kraken)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
 			LichBag: {
-				DisplayName: Treasure Bag (Earth Fiend Lich)
+				DisplayName: Treasure Bag (Nahdir)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
 			MarilithBag: {
-				DisplayName: Treasure Bag (Fire Fiend Marilith)
+				DisplayName: Treasure Bag (Layla)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4194,7 +4295,7 @@ Mods: {
 			}
 
 			SeathBag: {
-				DisplayName: Treasure Bag (Seath the Scaleless)
+				DisplayName: Treasure Bag (Varaq, the Sleepless Scholar)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4229,7 +4330,7 @@ Mods: {
 			}
 
 			WitchkingBag: {
-				DisplayName: Treasure Bag (Witchking)
+				DisplayName: Treasure Bag (Mihran, the Willing Exile)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -4265,10 +4366,10 @@ Mods: {
 			}
 
 			BlightStone: {
-				DisplayName: Blight Stone
+				DisplayName: Godswarm Stone
 				Tooltip:
 					'''
-					Summons The Blight, a guardian of the Abyss.
+					Summons the Godswarm, a weapon of the gods.
 					Must be used on the surface, outside a Blood Moon.
 					'''
 				Angery: '''"You will be destroyed"'''
@@ -4343,10 +4444,10 @@ Mods: {
 				Tooltip:
 					'''
 					The fading Crystal of Earth. 
-					Will summon Lich. 
+					Will summon Nahdir.
 					Item is non-consumable
 					'''
-				Summon: Earth Fiend Lich ascends from the ground!
+				Summon: Nahdir ascends from the ground!
 			}
 
 			DyingFireCrystal: {
@@ -4354,10 +4455,10 @@ Mods: {
 				Tooltip:
 					'''
 					The fading Crystal of Fire. 
-					Will summon Marilith. 
+					Summons Layla, Mother of the Undying Sun.
 					Item is non-consumable
 					'''
-				Summon: Fire Fiend Maralith erupts from a pillar of dark flame!
+				Summon: Layla: I have watched every universe end, Red. The next one will not.
 			}
 
 			DyingWaterCrystal: {
@@ -4368,7 +4469,7 @@ Mods: {
 					Will summon Kraken. 
 					Item is non-consumable
 					'''
-				Summon: Water Fiend Kraken emerges from the depths!
+				Summon: Kraken emerges from the depths!
 			}
 
 			DyingDarkCrystal: {
@@ -4520,29 +4621,29 @@ Mods: {
 				DisplayName: Ember of the First Dawn
 				Tooltip:
 					'''
-					A Stone older than the Flame, still warm from a morning no living thing has seen.
-					Use to return the world to its primordial form and bring forth the first dawn once more.					
+					The heart of the Undying Sun, still burning.
+					Use it to choose what becomes of it.
 					'''
 				Warning: This cannot be undone.
 				AlreadyReturned: The age of the first dawn has already returned.
 				AgeBegins: The world returns to its primordial age.
-				Summon: Prime Gwyn rises to meet the first dawn!
-				TooFar: The Ember will only call its lord where Gwyn was fought.
-				Confirm: The Ember burns hotter in your hand. Use it again to let it go.
+				Summon: Prime Zahir rises to meet the first dawn!
+				TooFar: The Ember will only call its lord where Zahir was fought.
+				GoneOut: The Undying Sun has gone out.
 				Return: The Ember carries you back to the first dawn.
 				NoReturnPoint: The Ember finds no dawn to return you to here.
 			}
 
 			LostScrollOfGwyn: {
-				DisplayName: Lost Scroll of Gwyn
+				DisplayName: Lost Scroll of Zahir
 				Tooltip:
 					'''
-					Used to summon Gwyn, Lord of the First Dawn.
-					Gwyn may prove impossible to defeat unless you have defeated 6 guardians of the Abyss:
-					Water Fiend Kraken, Earth Fiend Lich, Fire Fiend Marilith, Artorias, the Wyvern Mage Shadow, and Seath the Scaleless.
+					Used to summon Zahir, Lord of the First Dawn.
+					Zahir may prove impossible to defeat unless you have defeated 6 guardians of the Abyss:
+					Kraken, Nahdir, Layla, the Godswarm, the Wyvern Mage Shadow, and Varaq, the Sleepless Scholar.
 					Only the true warrior of the age will survive this fight. 
 					'''
-				Summon: "Defeat me, and you shall inherit the fire of this world... "
+				Summon: I gave life to one small world, Red. I will give it to every star.
 			}
 
 			MindCube: {
@@ -4589,24 +4690,22 @@ Mods: {
 			}
 
 			StoneOfSeath: {
-				DisplayName: Stone of Seath
+				DisplayName: Stone of Varaq
 				Tooltip:
 					'''
-					Summons Seath the Scaleless, a great dragon granted the title of Duke by Lord Gwyn for his 
-					assistance in defeating the Everlasting Dragons and given a fragment of a Lord Soul. Seath 
-					was driven insane during his research on the Scales of Immortality, which he could never 
-					obtain. Ironically, he is now an immortal himself, a true Undead by means of his research 
-					into the Primordial Crystal, which he stole from the dragons when he defected.
+					Summons Varaq, the Sleepless Scholar, god of crystal.
+					When a person dies, everything they knew is lost. Varaq could not accept this,
+					so he stored the souls of the dead in the Reliquary Crystals.
 					'''
-				Summon: "Thy death will only fuel my immortality, Red... "
+				Summon: Varaq: You carry more souls than anyone I have met, Red. I will have them, and yours.
 			}
 
 			MasterRing: {
-				DisplayName: Master Ring
+				DisplayName: Exile's Ring
 				Tooltip:
 					'''
-					This ring leads to damnation for those tempted by its treacherous and evil power.
-					Summons the Witchking who will answer the call of the ring.
+					It bears the seal of a kingdom destroyed from within.
+					Summons Mihran.
 					'''
 			}
 
@@ -4715,19 +4814,19 @@ Mods: {
 				//   24  [HM]  The Machine (PrimeV2)  (Bosses/PrimeV2/TheMachine)          — modded
 				//   25  [HM]  Cataluminance / Triad  (Bosses/Triad/Cataluminance)         — modded
 				//   26  [HM]  Plantera               (VanillaChanges.cs)                  — vanilla
-				//   27  [HM]  Ornstein & Smough      (Bosses/Ornsmough; GolemHeadFree in VanillaChanges.cs)
+				//   27  [HM]  Alaudeen & Tariq      (Bosses/Pallbearers; GolemHeadFree in VanillaChanges.cs)
 				//   28  [HM]  Empress of Light       (VanillaChanges.cs, HallowBoss)      — vanilla
 				//   29  [HM]  Attraidies hidden phases (not shown as their own Tome entry)
 				//   30  [HM]  Attraidies (Real)      (Bosses/Okiku/FinalForm/Attraidies)  — modded
 				//   31  [SHM] Hellkite Drake         (Bosses/SuperHardMode/HellkiteDrake/HellkiteDrake) — modded
 				//   32  [SHM] Witchking              (Bosses/SuperHardMode/Witchking)     — modded
 				//   33  [SHM] Moon Lord              (VanillaChanges.cs, MoonLordFreeEye) — vanilla
-				//   34  [SHM] Water Fiend Kraken     (Bosses/SuperHardMode/Fiends/WaterFiendKraken)   — modded
-				//   35  [SHM] Earth Fiend Lich       (Bosses/SuperHardMode/Fiends/EarthFiendLich)     — modded
-				//   36  [SHM] Fire Fiend Marilith    (Bosses/SuperHardMode/Fiends/FireFiendMarilith)  — modded
-				//   37  [SHM] Blight                 (Bosses/SuperHardMode/Blight)        — modded
+				//   34  [SHM] Kraken     (Bosses/SuperHardMode/Kraken/Kraken)   — modded
+				//   35  [SHM] Nahdir       (Bosses/SuperHardMode/Nahdir/Nahdir)     — modded
+				//   36  [SHM] Layla (Marilith)    (Bosses/SuperHardMode/Fiends/FireFiendMarilith)  — modded
+				//   37  [SHM] Godswarm (Blight)      (Bosses/SuperHardMode/Blight)        — modded
 				//   38  [SHM] Abysmal Oolacile Sorc. (Bosses/SuperHardMode/AbysmalOolacileSorcerer)   — modded
-				//   39  [SHM] Artorias               (Bosses/SuperHardMode/Artorias)      — modded
+				//   39  [SHM] Khalid               (Bosses/SuperHardMode/Khalid)      — modded
 				//   40  [SHM] Seath the Scaleless    (Bosses/SuperHardMode/Seath/SeathTheScalelessHead) — modded
 				//   41  [SHM] Wyvern Mage Shadow     (Bosses/SuperHardMode/GhostWyvernMage/WyvernMageShadow) — modded
 				//   42  [SHM] Chaos                  (Bosses/SuperHardMode/Chaos)         — modded (currently has no rarity set; defaults to 0 — fix in its SetDefaults)
@@ -4787,12 +4886,12 @@ Mods: {
 					Solve the puzzle of Three stone pillars on the West side of the Ashen Cave.
 					Remix Map: Confront the four celestial pillars and search for an ancient alien structure in the sky.
 					'''
-				34: "{$BossChecklist.WaterFiendKrakenDesc}"
-				35: "{$BossChecklist.EarthFiendLichDesc}"
+				34: "{$BossChecklist.KrakenDesc}"
+				35: "{$BossChecklist.NahdirDesc}"
 				36: "{$BossChecklist.FireFiendMarilithDesc}"
 				37: "{$BossChecklist.BlightDesc}"
 				38: "{$BossChecklist.AbysmalOolacileSorcererDesc}"
-				39: "{$BossChecklist.ArtoriasDesc}"
+				39: "{$BossChecklist.KhalidDesc}"
 				40: "{$BossChecklist.SeathTheScalelessDesc}"
 				41: "{$BossChecklist.WyvernMageShadowDesc}"
 				42: "{$BossChecklist.ChaosDesc}"
@@ -5094,11 +5193,14 @@ Mods: {
 					Recommended Controls rebinds several keys at once to a layout built for this mod:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					The dodge roll and other mod-specific actions can be rebound via Settings: Controls.
 					'''
 				Heading4: The 2nd Slot
@@ -5276,13 +5378,13 @@ Mods: {
 				Tooltip: This item is from the future, and its text is obscured. You will have to progress further in your adventure to reveal it...
 				Obscured:
 					'''
-					[c/ffbf00:Congratulations! You have unlocked the true ending of the game!]
-					Having defeated Gwyn, the portal that Attraidies opened at the moment of his death has closed.
-					At last, you can finally feel the energies of the corruption losing their hold on the world,
-					the darkness receding back into the earth, growing in harmony with the light once again.
-					You think of Asha, waiting for you, and rejoice upon the thought of your return home.
-					You take a moment to think about all that you have been through... Forever you shall be known
-					as the hero of the age. Centuries from now, elders will be telling your story. The story of Red Cloud.
+					[c/ffbf00:Congratulations! You have defeated Zahir!]
+					Zahir is dead. The darkness recedes back into the Abyss, and the portal that Attraidies opened
+					at the moment of his death closes behind it.
+					The sun rises for the first time since Attraidies fell, and you can feel the corruption losing its hold on the world.
+					You think of Asha and Bodhi, waiting for you in the village, and rejoice at the thought of going home.
+					You take a moment to think about all that you have been through...
+					Centuries from now, elders will still be telling your story. The story of Red Cloud.
 					'''
 			}
 
@@ -5657,11 +5759,14 @@ Mods: {
 					Enabling it saves your current controls, then applies:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					Disabling it restores the controls you previously saved
 					'''
 				Enabled: Recommended Controls enabled. Your previous controls have been saved.
@@ -6272,19 +6377,39 @@ Mods: {
 					'''
 			}
 
-			SoulOfArtorias: {
-				DisplayName: Soul of Artorias
-				Tooltip: "'The essence of Artorias of the Abyss'"
+			SoulOfKhalid: {
+				DisplayName: Soul of Khalid
+				Tooltip:
+					'''
+					I sealed the door behind me. There was no other way to close it.
+					Nothing dies here. The void has taken my arm, and it is still spreading.
+					Brothers, if the door ever opens, do not welcome me home. Bring the spear.
+					'''
 			}
 
-			SoulOfOrnstein: {
-				DisplayName: Soul of Ornstein
-				Tooltip: "'The essence of Ornstein the Dragonslayer'"
+			SoulOfAlaudeen: {
+				DisplayName: Soul of Alaudeen
+				Tooltip:
+					'''
+					[c/ffbf00:The Pallbearers' Oath]
+					All that lives has a spirit, and every spirit must one day be let go.
+					We sat with the river when it ran dry. We buried the mountain when it forgot its name.
+					Then the Abyss came. It did not kill the gods. It would not let them die.
+					So we swore: no god shall be denied its grave, and that door shall never open again.
+					It takes six to carry a god. Two of us still do.
+					'''
 			}
 
-			SoulOfSmough: {
-				DisplayName: Soul of Smough
-				Tooltip: "'The essence of Smough the Executioner'"
+			SoulOfTariq: {
+				DisplayName: Soul of Tariq
+				Tooltip:
+					'''
+					[c/ffbf00:The Third Bearer]
+					There were three of us at the end. Khalid was the best of us.
+					When the door would not hold, he went through, to close it from the other side.
+					It closed. We all knew it could not be opened for him.
+					I dug his grave myself. I have never had the heart to fill it.
+					'''
 			}
 
 			SoulOfCinder: {
@@ -6302,7 +6427,7 @@ Mods: {
 			}
 
 			SoulOfBlight: {
-				DisplayName: Soul of Blight
+				DisplayName: Soul of the Godswarm
 				Tooltip: "'The essence of destruction'"
 			}
 
@@ -6312,8 +6437,8 @@ Mods: {
 			}
 
 			MarilithSoul: {
-				DisplayName: Marilith Soul
-				Tooltip: "'The essence of Fire Fiend Marilith'"
+				DisplayName: Soul of Layla
+				Tooltip: "'The soul of the void. She saw countless universes burn out, and wanted to make one that would last.'"
 			}
 
 			SoulOfLife: {
@@ -6902,12 +7027,12 @@ Mods: {
 			}
 
 			LordGwynHelm: {
-				DisplayName: Crown of the Lord of Cinder
-				Tooltip: Worn by he who linked the First Flame
+				DisplayName: Crown of the First Dawn
+				Tooltip: Worn by Zahir when he made the first living things.
 				SetBonus:
 					'''
-					Lord of Cinder: melee hits kindle Cinder; at {0} stacks restore {1} mana.
-					Above 50% mana, gain flame power and empower the Sword of Lord Gwyn.
+					Lord of the First Dawn: melee hits kindle Cinder; at {0} stacks restore {1} mana.
+					Above 50% mana, gain flame power and empower the Sword of Lord Zahir.
 					Dodge through attacks to arm a sunlight strike.
 					Burning kills restore mana and stamina.
 					Above 50% mana, lethal damage triggers Last Cinder.
@@ -6915,13 +7040,13 @@ Mods: {
 			}
 
 			LordGwynArmor: {
-				DisplayName: Cuirass of the Lord of Cinder
-				Tooltip: Worn by he who linked the First Flame
+				DisplayName: Cuirass of the First Dawn
+				Tooltip: Worn by Zahir when he made the first living things.
 			}
 
 			LordGwynLeggings: {
-				DisplayName: Greaves of the Lord of Cinder
-				Tooltip: Worn by he who linked the First Flame
+				DisplayName: Greaves of the First Dawn
+				Tooltip: Worn by Zahir when he made the first living things.
 			}
 
 			EnemySwordOfGwyn: {
@@ -7193,8 +7318,8 @@ Mods: {
 				Tooltip:
 					'''
 					An earthbound blade, breaking the earth and capable of breaking some magical protections
-					Deals 25% more damage and reduces the enemy's defense while on the ground, 50% more damage against Witchking
-					[c/ffbf00:Dispels the defensive shield of the Witchking]
+					Deals 25% more damage and reduces the enemy's defense while on the ground, 50% more damage against Mihran
+					[c/ffbf00:Dispels the defensive shield of Mihran]
 					'''
 			}
 
@@ -7323,8 +7448,12 @@ Mods: {
 			}
 
 			WitchkingsSword: {
-				DisplayName: Witchking's Sword
-				Tooltip: Inflicts 1-2 random debuffs on-hit
+				DisplayName: Sword of the Willing Exile
+				Tooltip:
+					'''
+					Inflicts 1-2 random debuffs on-hit
+					A gift from Zahir.
+					'''
 			}
 
 			AbyssalFang: {
@@ -7475,11 +7604,11 @@ Mods: {
 			}
 
 			BarrowBlade: {
-				DisplayName: Barrow Blade
+				DisplayName: Cairn Blade
 				Tooltip:
 					'''
-					An invisible blade wrought with spells of a fierce power.
-					[c/ffbf00:Dispels the defensive shield of the Witchking]
+					Made to kill Mihran, by a city that had heard he was coming.
+					[c/ffbf00:Dispels the defensive shield of Mihran]
 					The night reveals its connection to the Abyss...
 					Has a chance to spread Ichor to those it pierces
 					'''
@@ -8471,7 +8600,7 @@ Mods: {
 					Current [c/708090:thrust Cooldown]: {0} seconds
 					[c/708090:Thrusts] and [c/708090:tornadoes] deal double damage
 					'''
-				SmoughBalance: Critical strike chance gained from Smough's armor is not doubled
+				GravebearerBalance: Critical strike chance gained from Gravebearer armor is not doubled
 			}
 
 			PlasmaWhirlwind: {
@@ -8515,7 +8644,7 @@ Mods: {
 					{$Items.Nightbringer.Keybind1}Special Ability{$Items.Nightbringer.Keybind2}
 					[c/ff4500:'Harmony is a lie told to force Obedience']
 					'''
-				Keybind1: "Press Left/Right Alt + "
+				Keybind1: "With no enemy under your cursor, press "
 				Keybind2: " to create a stationary [c/ff4500:Firewall]"
 				Details:
 					'''
@@ -8605,7 +8734,7 @@ Mods: {
 					{$Items.OmegaSquadRifle.Keybind1}Special Ability{$Items.OmegaSquadRifle.Keybind2}
 					[c/adff2f:'There's a mushroom out there with your name on it']
 					'''
-				Keybind1: "Press Left/Right Alt + "
+				Keybind1: "While activated [c/ba55d3:Scouts Boost] is running or on cooldown, press "
 				Keybind2: " to drop a [c/adff2f:Nuclear Mushroom]"
 				Details:
 					'''
@@ -8691,9 +8820,9 @@ Mods: {
 				Keybind2: " to [c/ff00ff:dash towards the cursor], casting an [c/87cefa:empowered homing flame] along the way"
 				Details:
 					'''
-					Using [c/ff00ff:Special Ability] grants you a buff({$CommonItemTooltip.SecondDuration@9}),
+					Using [c/ff00ff:Weapon Ability] grants you a buff({$CommonItemTooltip.SecondDuration@9}),
 					which will allow you to [c/ff00ff:dash up to 3 times]({$CommonItemTooltip.Cooldown@10})
-					[c/87cefa:Homing flames] [c/ff00ff:spawned by dashing have infinite pierce, Special Ability costs {11} mana to cast]
+					[c/87cefa:Homing flames] [c/ff00ff:spawned by dashing have infinite pierce, Weapon Ability costs {11} mana to cast]
 					[c/ff7f50:Charm] deals {4}x damage({$CommonItemTooltip.Cooldown@5}) and {6}% max health damage on-hit, up to {7}
 					[c/ff7f50:Sunder] increases magic damage taken by {8}%({$CommonItemTooltip.SecondDuration@12})
 					[c/87cefa:Homing flames] will prioritize [c/ff7f50:sundered] targets
@@ -8712,12 +8841,11 @@ Mods: {
 					'''
 					Summons an [c/b22222:ashen dragon] which will chase after your cursor and [c/b22222:breathe fire] at nearby enemies
 					Summons [c/b22222:fireballs] which rotate around you and damage enemies in their way
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					The [c/b22222:fireballs] scale with {0}% Tag Damage, but the [c/b22222:ashen dragon] only with {1}% Tag Damage
 					[c/b22222:'By the Ashen Lord of Runeterra!']
 					'''
-				Keybind1: "Press Left/Right Alt + "
-				Keybind2: " to increase or shrink [c/b22222:their radius], depending on where the player is facing"
+				CircleSize: Hold this weapon and move your cursor closer or farther to shrink or grow [c/b22222:their circle]
 				Details:
 					'''
 					The [c/b22222:ashen dragon] itself uses half a minion slot and scales with the amount of [c/b22222:fireballs] summoned
@@ -8734,7 +8862,7 @@ Mods: {
 					'''
 					Summons an [c/b22222:interstellar vessel] which will chase after your cursor and [c/b22222:breathe fire] at nearby enemies
 					Summons [c/b22222:spaceships] which rotate around you and damage enemies in their way
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					The [c/b22222:spaceships] scale with {0}% Tag Damage, but the [c/b22222:vessel] only with {1}% Tag Damage
 					{$Items.InterstellarVesselGauntlet.Keybind1}Special Ability{$Items.InterstellarVesselGauntlet.Keybind2}
 					[c/7fffd4:'Adjusting trajectory for ASOL-13!']
@@ -8760,7 +8888,7 @@ Mods: {
 					'''
 					Summons the [c/b22222:Star Forger] which will chase after your cursor and [c/b22222:breathe fire] at nearby enemies
 					Summons [c/b22222:stars] which rotate around you and damage enemies in their way
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					The [c/b22222:stars] scale with {0}% Tag Damage, but the [c/b22222:Star Forger] only with {1}% Tag Damage
 					{$Items.CenterOfTheUniverse.Keybind1}Special Ability{$Items.CenterOfTheUniverse.Keybind2}
 					Gain [c/493dff:Stardust] every time you detonate a [c/b22222:mark]
@@ -8972,13 +9100,14 @@ Mods: {
 			}
 
 			MorgulBlade: {
-				DisplayName: Morgul Blade
+				DisplayName: Charnel Blade
 				Tooltip:
 					'''
 					Doubles your maximum amount of minions and sentries
-					Whips inflict Morgul poisoning
+					Whips inflict Charnel Rot
 					{$CommonItemTooltip.Summon.BadDmgMult}
 					{$CommonItemTooltip.Summon.BadTagStrengthMult@1}
+					Mihran used it when there were too many for the mace.
 					'''
 			}
 
@@ -9035,8 +9164,8 @@ Mods: {
 				DisplayName: Dark Magic Ring
 				Tooltip:
 					'''
-					A dark magic ring that Miakoda tells you will summon Artorias, the Abysswalker.
-					One of Gwyn's Four Knights, Artorias is a holy warrior with an unbendable will of steel.
+					A dark magic ring that Miakoda tells you will summon Khalid, the Nightbearer.
+					The third Pallbearer, Khalid was a holy warrior with an unbendable will of steel. He sealed the Abyss from the inside, and gave up the world to do it.
 					'''
 			}
 
@@ -9093,7 +9222,7 @@ Mods: {
 				DisplayName: Bewitched Titanite
 				Tooltip:
 					'''
-					A form of titanite corrupted by morgul magic
+					Titanite left too long in the dark at the bottom of the world.
 					Reflecting the spirit, it emanates a strange shadow
 					'''
 			}
@@ -9401,8 +9530,8 @@ Mods: {
 			}
 
 			FieryScale: {
-				DisplayName: Fiery Scale
-				Tooltip: "'Thick, incandescent scale of a half-serpent that burns on contact'"
+				DisplayName: Fragment of the Undying Sun
+				Tooltip: "'It burns without anything to feed it.'"
 			}
 
 			LightningBolt: {
@@ -9439,11 +9568,12 @@ Mods: {
 			}
 
 			WitchkingMace: {
-				DisplayName: Witchking Mace
+				DisplayName: Mihran's Mace
 				Tooltip:
 					'''
 					{$CommonItemTooltip.Whips}
 					Inflicts 1 random whip debuff each hit
+					His sons were the first to die by it.
 					'''
 			}
 
@@ -10021,8 +10151,8 @@ Mods: {
 				Tooltip: ""
 			}
 
-			OrnsteinHead: {
-				DisplayName: Ornstein's Lion Helm
+			LastRiteHead: {
+				DisplayName: Last Rite Lion Helm
 				Tooltip:
 					'''
 					Increases melee and magic critical strike chance by {0}%
@@ -10030,8 +10160,8 @@ Mods: {
 					'''
 			}
 
-			OrnsteinBody: {
-				DisplayName: Ornstein's Armor
+			LastRiteBody: {
+				DisplayName: Last Rite Mantle
 				Tooltip:
 					'''
 					Increases melee and magic damage by {0}%
@@ -10043,11 +10173,12 @@ Mods: {
 					Magic hits grant Charged Edge for {7} seconds: your next melee hit fires a lightning bolt for {8}% of its damage
 					Taking a hit clears Static and Charged Edge
 					Your dodge roll becomes a dash. With {9} mana it becomes a Lightning Dash, dealing {10} damage and building Static
+					Worn at the bedside of dying gods.
 					'''
 			}
 
-			OrnsteinLegs: {
-				DisplayName: Ornstein's Leggings
+			LastRiteLegs: {
+				DisplayName: Last Rite Greaves
 				Tooltip:
 					'''
 					Increases movement speed by {0}%
@@ -10077,17 +10208,17 @@ Mods: {
 
 			BarrowWightPhantomHelm: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Phantom Helm
+				DisplayName: Cairn Phantom Helm
 			}
 
 			BarrowWightPhantomArmor: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Phantom Armor
+				DisplayName: Cairn Phantom Armor
 			}
 
 			BarrowWightPhantomShroud: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Phantom Shroud
+				DisplayName: Cairn Phantom Shroud
 			}
 
 			ForgottenWarriorHelm: {
@@ -10232,8 +10363,8 @@ Mods: {
 				Tooltip: ""
 			}
 
-			EnemyArtoriasGreatsword: {
-				DisplayName: Enemy Artorias Greatsword
+			EnemyVigil: {
+				DisplayName: Enemy Vigil
 				Tooltip: ""
 			}
 
@@ -10242,8 +10373,8 @@ Mods: {
 				Tooltip: ""
 			}
 
-			ArtoriasGreatsword: {
-				DisplayName: Artorias Greatsword
+			Vigil: {
+				DisplayName: Vigil, Greatsword of Khalid
 				Tooltip:
 					'''
 					Tap: alternating overhead and rising cuts, opening opposite your last swing; each cut throws an abyss crescent for {0} mana
@@ -10251,6 +10382,7 @@ Mods: {
 					The combo ends in a slam for {3}x damage
 					Hold: forward-flip leap toward the cursor (up to {4} tiles) that slams for {6}x damage
 					and sends a wall of abyss smoke {5} tiles along the ground each way
+					Khalid fought the gods with this sword for thousands of years in the Abyss. The edge is worn almost smooth.
 					'''
 			}
 
@@ -10260,10 +10392,10 @@ Mods: {
 			}
 
 			SwordOfLordGwyn: {
-				DisplayName: Sword Of Lord Gwyn
+				DisplayName: Sword Of Lord Zahir
 				Tooltip:
 					'''
-					Tap left click: a First Flame combo of alternating cuts whose final slam calls down lightning
+					Tap left click: a First Dawn combo of alternating cuts whose final slam calls down lightning
 					Hold left click: spend {0} mana on a Sunlight Spear
 					Tap right click: spend {1} mana on a rising flame dash
 					Hold right click: spend {2} mana on Cinder Nova
@@ -10272,7 +10404,7 @@ Mods: {
 				AdvancedTooltip:
 					'''
 					Aim at or above a point 3 tiles below your feet:
-					Tap left click: a First Flame combo of alternating cuts whose final slam calls down lightning
+					Tap left click: a First Dawn combo of alternating cuts whose final slam calls down lightning
 					Hold left click: spend {0} mana on a Sunlight Spear
 					Aim more than 3 tiles below your feet:
 					Tap left click: spend {1} mana on a rising flame dash
@@ -10325,14 +10457,22 @@ Mods: {
 				DisplayName: Great Royal Halberd
 			}
 
-			OrnsteinSpearItem: {
-				DisplayName: Ornstein's Spear
-				Tooltip: Hold right-click to charge Dragonslayer's Lunge and release to thrust toward the cursor. At full charge, the first enemy hit conducts a bolt down the thrust line.
+			Valediction: {
+				DisplayName: Valediction, Divine Spear of Alaudeen
+				Tooltip:
+					'''
+					Hold right-click to charge Severing Rite and release to thrust toward the cursor. At full charge, the first enemy hit conducts a bolt down the thrust line.
+					It does not wound the flesh. It reminds the soul that it may leave.
+					'''
 			}
 
-			SmoughGreatHammer: {
-				DisplayName: Smough's Great Hammer
-				Tooltip: Hold right-click to raise the hammer for Executioner's Quake and release to hop into a slam, or plunge from midair. Hold for 2 seconds to arm it: the slam hits far harder and sends shockwaves along the floor.
+			Vesselbreaker: {
+				DisplayName: Vesselbreaker, Burial Hammer of Tariq
+				Tooltip:
+					'''
+					Hold right-click to raise the hammer for Burial Rite and release to hop into a slam, or plunge from midair. Hold for 2 seconds to arm it: the slam hits far harder and sends shockwaves along the floor.
+					What the spear sets free, the hammer lays to rest.
+					'''
 			}
 
 			EnemyBeastClaw: {
@@ -10342,7 +10482,7 @@ Mods: {
 
 			EnemyBarrowWightSword: {
 				Tooltip: ""
-				DisplayName: Barrow Wight Sword
+				DisplayName: Cairn Wight Sword
 			}
 
 			EnemyDarkrootHalberd: {
@@ -10824,8 +10964,8 @@ Mods: {
 			}
 
 			WitchkingsGrasp: {
-				DisplayName: The Witchking's Grasp
-				Description: You will not escape.
+				DisplayName: Mihran's Grasp
+				Description: You will live again.
 			}
 
 			WeightOfShadow: {
@@ -11231,8 +11371,8 @@ Mods: {
 			}
 
 			BarrowWightBuff: {
-				DisplayName: Barrow Wight
-				Description: The Barrow Wight will fight for you
+				DisplayName: Cairn Wight
+				Description: The Cairn Wight will fight for you
 			}
 
 			CrystalShield: {
@@ -11471,22 +11611,22 @@ Mods: {
 				Description: You cannot blink again until this runs out
 			}
 
-			ArtoriasAbysswalkerPoise: {
+			KhalidAbysswalkerPoise: {
 				DisplayName: Abyssal Poise
 				Description: Your next melee or magic hit releases an abyss counterattack
 			}
 
-			OrnsteinStatic: {
+			LastRiteStatic: {
 				DisplayName: Static
 				Description: "{0} stacks: your next magic cast deals {1}% more damage and fires lightning arcs"
 			}
 
-			OrnsteinChargedEdge: {
+			LastRiteChargedEdge: {
 				DisplayName: Charged Edge
 				Description: Your next melee hit fires a lightning bolt
 			}
 
-			ArtoriasAbysswalkerPoiseCooldown: {
+			KhalidAbysswalkerPoiseCooldown: {
 				DisplayName: Abyssal Poise Cooldown
 				Description: Dodge through danger again after this runs out
 			}
@@ -11686,7 +11826,7 @@ Mods: {
 
 			MorgulPoisoning: {
 				Description: ""
-				DisplayName: Morgul Poisoning
+				DisplayName: Charnel Rot
 			}
 
 			DefenseCrush: {
@@ -11696,12 +11836,12 @@ Mods: {
 
 			WitchkingMaceDebuff: {
 				Description: Mods.tsorcRevamp.Buffs.WitchkingMaceDebuff.Description
-				DisplayName: Witchking Mace Debuff
+				DisplayName: Mihran's Mace Debuff
 			}
 
 			WitchkingCurse: {
 				Description: Mods.tsorcRevamp.Buffs.WitchkingCurse.Description
-				DisplayName: Witchking Curse
+				DisplayName: Mihran's Curse
 			}
 
 			PilgrimSpontoonBuff: {
@@ -11740,7 +11880,7 @@ Mods: {
 			}
 
 			WitchkingScreamCooldown: {
-				DisplayName: Witchking Scream Cooldown
+				DisplayName: Mihran's Scream Cooldown
 				Description: You cannot scream again until this runs out
 			}
 
@@ -11930,7 +12070,7 @@ Mods: {
 		}
 
 		Projectiles: {
-			OrnsteinLightning.DisplayName: Ornstein Lightning
+			LastRiteLightning.DisplayName: Last Rite Lightning
 			DworcFlask.DisplayName: Dworc Flask
 			DworcFireFlame.DisplayName: Lingering Fire
 			DworcStormRing.DisplayName: Abyss Storm
@@ -11955,8 +12095,8 @@ Mods: {
 			WitchkingVoidFlame.DisplayName: Void Flame
 			WitchkingFireWall.DisplayName: Hellfire Wall
 			WitchkingDeathSkull.DisplayName: Unmaking Skull
-			WitchkingMaceWhip.DisplayName: Witchking's Mace
-			WitchkingGrondMace.DisplayName: Grond's Toll
+			WitchkingMaceWhip.DisplayName: Mihran's Mace
+			WitchkingGrondMace.DisplayName: The King's Toll
 			WitchkingVoidShockwave.DisplayName: Void Shockwave
 			WitchkingBlightMire.DisplayName: Blight Mire
 			BloodKnightRainArrow.DisplayName: Blood Rain Arrow
@@ -12014,8 +12154,8 @@ Mods: {
 			EnchantedThrowingSpear.DisplayName: Enchanted Throwing Spear
 			AntiGravityBlast.DisplayName: Anti Gravity Blast
 			ArcherBolt.DisplayName: Archer Bolt
-			ArtoriasDarkBead.DisplayName: Artorias Dark Bead
-			ArtoriasGreatsword.DisplayName: Artorias Greatsword
+			KhalidDarkBead.DisplayName: Khalid Dark Bead
+			KhalidGreatsword.DisplayName: Khalid Greatsword
 			BlackBreath.DisplayName: Black Breath
 			BlackKnightGhostSpear.DisplayName: Black Knight Ghost Spear
 			BlackKnightSpear.DisplayName: Black Knight Spear
@@ -12063,7 +12203,7 @@ Mods: {
 			EnemyLingeringLaser.DisplayName: DefaultLaserName
 			EnemyMeteor.DisplayName: Enemy Meteor
 			EnemyPlasmaOrb.DisplayName: Omega Blast
-			EnemyRedirectingShark.DisplayName: Pulsing Water Fiend Virus
+			EnemyRedirectingShark.DisplayName: Pulsing Kraken Virus
 			EnemyRedLaser.DisplayName: DefaultLaserName
 			EnemySmokebomb.DisplayName: Enemy Smokebomb
 			EnemySpellAbyssPoisonStrike.DisplayName: Enemy Spell Abyss Poison Strike
@@ -12157,9 +12297,9 @@ Mods: {
 			FarronHailSpawner.DisplayName: Farron Hail Spawner
 			GreatFarronDart.DisplayName: Great Farron Dart
 			GreatFarronDartSpawner.DisplayName: Great Farron Dart Spawner
-			SwordOfLordGwyn.DisplayName: Sword of Lord Gwyn
+			SwordOfLordGwyn.DisplayName: Sword of Lord Zahir
 			SwordOfCinder.DisplayName: Severing Dusk
-			TackleProjectile.DisplayName: Gwyn
+			TackleProjectile.DisplayName: Zahir
 			Hellwing.DisplayName: Hellwing
 			HerosArrow.DisplayName: Heros Arrow
 			HeroPotionBomb.DisplayName: Potion Bomb
@@ -12175,8 +12315,8 @@ Mods: {
 			MarilithCataclysm.DisplayName: Cataclysmic Detonator
 			MarilithFireball.DisplayName: Pyroclastic Detonator
 			MarilithFirestorm.DisplayName: Pyroclastic Detonation
-			MarilithFirewall.DisplayName: Marilith Firewall
-			MarilithHoldBall.DisplayName: Marilith Hold Ball
+			MarilithFirewall.DisplayName: Undying Firewall
+			MarilithHoldBall.DisplayName: Undying Orb
 			MarilithLightning.DisplayName: Laser
 			MediumWeaponSlash.DisplayName: Medium Weapon Slash
 			MediumWeaponSlashCrimson.DisplayName: Crimson Medium Weapon Slash
@@ -12439,7 +12579,7 @@ Mods: {
 			ShatteredMoonlight.DisplayName: Shattered Moonlight
 			Shockwave.DisplayName: Shockwave
 			BarbarousThornBladeProjectile.DisplayName: Barbarous Thorn
-			BarrowBladeProjectile.DisplayName: Barrow Blade
+			BarrowBladeProjectile.DisplayName: Cairn Blade
 			ClaiomhSolaisProjectile.DisplayName: Claiomh Solais
 			LaevateinnProjectile.DisplayName: Laevateinn
 			WyrmkillerProjectile.DisplayName: Wyrmkiller
@@ -12463,9 +12603,9 @@ Mods: {
 			FetidExhaust.DisplayName: Noxious Jet
 			ForgottenPearlSpearProj.DisplayName: Forgotten Pearl Spear
 			PilgrimSpontoonProj.DisplayName: Forgotten Polearm
-			OrnsteinSpearProj.DisplayName: Ornstein's Spear
-			OrnsteinSpearLunge.DisplayName: Dragonslayer's Lunge
-			SmoughHammerSlam.DisplayName: Executioner's Quake
+			ValedictionProj.DisplayName: Valediction
+			ValedictionLunge.DisplayName: Severing Rite
+			VesselbreakerSlam.DisplayName: Burial Rite
 			ForgottenRadiantLanceProj.DisplayName: Forgotten Radiant Lance
 			GaeBolgProj.DisplayName: Gae Bolg
 			HiRyuuSpearProj.DisplayName: Hi Ryuu Spear
@@ -12495,7 +12635,7 @@ Mods: {
 			SamuraiBeetle.DisplayName: Samurai Beetle
 			GaleForceProjectile.DisplayName: Galeforce
 			ShatteredReflectionProjectile.DisplayName: Shattered Reflection
-			BarrowWightMinion.DisplayName: Barrow Wight Minion
+			BarrowWightMinion.DisplayName: Cairn Wight Minion
 			NullSpriteBeam.DisplayName: Null Beam
 			PhoenixBoom.DisplayName: Phoenix Boom
 			PhoenixBoomCrit.DisplayName: Phoenix Boom Crit
@@ -12684,7 +12824,7 @@ Mods: {
 			AbyssBulletProjectile.DisplayName: Abyss Bullet Projectile
 			RealityBomb.DisplayName: Reality Bomb
 			RealityFracture.DisplayName: Reality Fracture
-			BlightCataclysm.DisplayName: Blight Cataclysm
+			BlightCataclysm.DisplayName: Godswarm Cataclysm
 			FreezeBolt3.DisplayName: Freeze Bolt3
 			StarstormProjectile.DisplayName: Starstorm Projectile
 			DominatrixThorn.DisplayName: Dominatrix Thorn
@@ -12712,7 +12852,7 @@ Mods: {
 			DrakarthusProjectile.DisplayName: Drakarthus Projectile
 			HostileFreezeBolt.DisplayName: Hostile Freeze Bolt
 			DivineBoltProjectile.DisplayName: Divine Bolt Projectile
-			WitchkingMaceProjectile.DisplayName: Witchking Mace Projectile
+			WitchkingMaceProjectile.DisplayName: Mihran's Mace Projectile
 			SpearOfMage.DisplayName: Spear Of Mage
 			RedLightning.DisplayName: Red Lightning
 			PurpleMagicProj.DisplayName: Purple Magic Proj
@@ -12726,7 +12866,7 @@ Mods: {
 			NecromanticSerpentBody.DisplayName: Necromantic Serpent Body
 			NecromanticSerpentHead.DisplayName: Necromantic Serpent Head
 			NecromanticSerpentTail.DisplayName: Necromantic Serpent Tail
-			GwynAura.DisplayName: Gwyn Aura
+			GwynAura.DisplayName: Zahir Aura
 			BlackArrow.DisplayName: Black Arrow
 			WingedSpearProj.DisplayName: Winged Spear Proj
 			WingedSpearAirwave.DisplayName: Winged Spear Airwave
@@ -12851,22 +12991,22 @@ Mods: {
 			AbyssTeleportBlast.DisplayName: Abyss Teleport Blast
 			AbyssTeleportMistLinger.DisplayName: Abyss Teleport Mist Linger
 			AbyssSlash.DisplayName: Abyss Slash
-			ArtoriasAbyssBlast.DisplayName: Artorias Abyss Blast
-			ArtoriasAbyssBlaze.DisplayName: Artorias Abyss Blaze
-			ArtoriasAbyssPillar.DisplayName: Artorias Abyss Pillar
-			ArtoriasFlameOrb.DisplayName: Artorias Flame Orb
-			ArtoriasImpalingSword.DisplayName: Artorias Impaling Sword
+			KhalidAbyssBlast.DisplayName: Khalid Abyss Blast
+			KhalidAbyssBlaze.DisplayName: Khalid Abyss Blaze
+			KhalidAbyssPillar.DisplayName: Khalid Abyss Pillar
+			KhalidFlameOrb.DisplayName: Khalid Flame Orb
+			KhalidImpalingSword.DisplayName: Khalid Impaling Sword
 			GhostBubbleBolt.DisplayName: Ghost Bubble Bolt
-			ArtoriasAbyssShockwave.DisplayName: Artorias Abyss Shockwave
-			ArtoriasAbyssSlash.DisplayName: Artorias Abyss Slash
+			KhalidAbyssShockwave.DisplayName: Khalid Abyss Shockwave
+			KhalidAbyssSlash.DisplayName: Khalid Abyss Slash
 			GreatBlackKnightFlail.DisplayName: Great Black Knight Flail
 			GreatBlackKnightFlailEmber.DisplayName: Great Black Knight Flail Ember
 			GreatBlackKnightFlailEmberLingering.DisplayName: Great Black Knight Flail Ember Lingering
 			GreatBlackKnightFlailPulse.DisplayName: Great Black Knight Flail Pulse
 			GreatBlackKnightSkyfallBurst.DisplayName: Great Black Knight Skyfall Burst
-			ArtoriasAbyssTendril.DisplayName: Artorias Abyss Tendril
+			KhalidAbyssTendril.DisplayName: Khalid Abyss Tendril
 			HomingAbyssOrb.DisplayName: Homing Abyss Orb
-			ArtoriasChargeNova.DisplayName: Artorias Charge Nova
+			KhalidChargeNova.DisplayName: Khalid Charge Nova
 			AbyssShard.DisplayName: Abyss Shard
 			EnemyGreatFireAxeFireball.DisplayName: Enemy Great Fire Axe Fireball
 			ConsecratedLightning.DisplayName: Consecrated Lightning
@@ -12880,13 +13020,13 @@ Mods: {
 			StickySpitCloud.DisplayName: Sticky Spit Cloud
 			ToxicGasNovaFog.DisplayName: Toxic Gas Nova Fog
 			ToxicGasNovaGlow.DisplayName: Toxic Gas Nova Glow
-			SwordOfLordGwynSunlightSpear.DisplayName: Sword Of Lord Gwyn Sunlight Spear
-			SwordOfLordGwynSlash.DisplayName: Sword Of Lord Gwyn Slash
-			SwordOfLordGwynController.DisplayName: Sword Of Lord Gwyn Controller
-			SwordOfLordGwynCinderTrail.DisplayName: Sword Of Lord Gwyn Cinder Trail
-			SwordOfLordGwynCinderNova.DisplayName: Sword Of Lord Gwyn Cinder Nova
-			LordGwynSunlightStrike.DisplayName: Lord Gwyn Sunlight Strike
-			LordGwynShortFlame.DisplayName: Lord Gwyn Short Flame
+			SwordOfLordGwynSunlightSpear.DisplayName: Sword Of Lord Zahir Sunlight Spear
+			SwordOfLordGwynSlash.DisplayName: Sword Of Lord Zahir Slash
+			SwordOfLordGwynController.DisplayName: Sword Of Lord Zahir Controller
+			SwordOfLordGwynCinderTrail.DisplayName: Sword Of Lord Zahir Cinder Trail
+			SwordOfLordGwynCinderNova.DisplayName: Sword Of Lord Zahir Cinder Nova
+			LordGwynSunlightStrike.DisplayName: Lord Zahir Sunlight Strike
+			LordGwynShortFlame.DisplayName: Lord Zahir Short Flame
 			GravemawController.DisplayName: Gravemaw Controller
 			GravemawMaw.DisplayName: Gravemaw Maw
 			GravemawNova.DisplayName: Gravemaw Nova
@@ -12895,7 +13035,7 @@ Mods: {
 			LesserVessel.DisplayName: Lesser Vessel
 			LesserVesselSkull.DisplayName: Lesser Vessel Skull
 			TeleportIllusionDissolve.DisplayName: Teleport Illusion Dissolve
-			ArtoriasSurgeAura.DisplayName: Artorias Surge Aura
+			KhalidSurgeAura.DisplayName: Khalid Surge Aura
 			PuppetGroundDustWave.DisplayName: Puppet Ground Dust Wave
 			PuppetSnareBolt.DisplayName: Puppet Snare Bolt
 			PuppetSnareNet.DisplayName: Puppet Snare Net
@@ -12912,14 +13052,14 @@ Mods: {
 			KhaiosSeraphEcho.DisplayName: Seraphic Echo
 			KhaiosShieldLightBeam.DisplayName: Consecrated Light
 			PuppetFirefallPillar.DisplayName: Puppet Firefall Pillar
-			GwynDescentColumn.DisplayName: Gwyn Descent Column
+			GwynDescentColumn.DisplayName: Zahir Descent Column
 			HumanoidMeleeHitbox.DisplayName: Humanoid Melee Hitbox
-			GwynCinderNovaTelegraph.DisplayName: Gwyn Cinder Nova Telegraph
-			GwynGroundFireWave.DisplayName: Gwyn Ground Fire Wave
-			ArtoriasBoundaryVFX.DisplayName: Artorias Boundary V F X
-			ArtoriasLandingImpactVFX.DisplayName: Artorias Landing Impact V F X
+			GwynCinderNovaTelegraph.DisplayName: Zahir Cinder Nova Telegraph
+			GwynGroundFireWave.DisplayName: Zahir Ground Fire Wave
+			KhalidBoundaryVFX.DisplayName: Khalid Boundary V F X
+			KhalidLandingImpactVFX.DisplayName: Khalid Landing Impact V F X
 			VesselSoulRuptureVFX.DisplayName: Vessel Soul Rupture V F X
-			SwordOfLordGwynImpactLightning.DisplayName: Sword Of Lord Gwyn Impact Lightning
+			SwordOfLordGwynImpactLightning.DisplayName: Sword Of Lord Zahir Impact Lightning
 			BlackKnightGravefallTelegraph.DisplayName: Black Knight Gravefall Telegraph
 			EnemyShaderBurst.DisplayName: Enemy Shader Burst
 			CrimsonDominionController.DisplayName: Crimson Dominion Controller
@@ -12929,8 +13069,8 @@ Mods: {
 			RedKnightLungeHitbox.DisplayName: Red Knight Lunge Hitbox
 			RedKnightStandard.DisplayName: Red Knight Standard
 			RedKnightVFXBurst.DisplayName: Red Knight V F X Burst
-			ArtoriasSwordSlashTrail.DisplayName: Artorias Sword Slash Trail
-			ArtoriasFanSourceVFX.DisplayName: Artorias Fan Source V F X
+			KhalidSwordSlashTrail.DisplayName: Khalid Sword Slash Trail
+			KhalidFanSourceVFX.DisplayName: Khalid Fan Source V F X
 			CrimsonDominionExecutionLane.DisplayName: Crimson Dominion Execution Lane
 			EvilEyeTeleportBlast.DisplayName: Evil Eye Teleport Blast
 			ElandVenomSplash.DisplayName: Eland Venom Splash
@@ -12984,7 +13124,7 @@ Mods: {
 			CinderDarkBeadPreview.DisplayName: Cinder Dark Bead Preview
 			CinderBlueWisp.DisplayName: Cinder Blue Wisp
 			CinderRemoteFlame.DisplayName: Cinder Remote Flame
-			GwynEmbraceOrb.DisplayName: Gwyn Embrace Orb
+			GwynEmbraceOrb.DisplayName: Zahir Embrace Orb
 			CinderWispTelegraph.DisplayName: Cinder Wisp Telegraph
 			InvisibleNothingProj.DisplayName: Invisible Nothing Proj
 			OccultistAxeImpactField.DisplayName: Occultist Axe Impact Field
@@ -13054,7 +13194,7 @@ Mods: {
 			ShadowSmokeCaltrop.DisplayName: Smoke Caltrop
 			ShadowSmokeCloud.DisplayName: Smoke Cloud
 			ShadowNinjaStarProj.DisplayName: Shadow Ninja Star Proj
-			ArtoriasCurseCloud.DisplayName: Artorias Curse Cloud
+			KhalidCurseCloud.DisplayName: Khalid Curse Cloud
 			MiasmaBreathPuff.DisplayName: Miasma Breath Puff
 			EaterToxicOoze.DisplayName: Eater Toxic Ooze
 			MinotaurFloorFlame.DisplayName: Minotaur Floor Flame
@@ -13062,6 +13202,7 @@ Mods: {
 			DarkrootImpAcidPool.DisplayName: Darkroot Imp Acid Pool
 			DarkrootImpBreath.DisplayName: Darkroot Imp Breath
 			DemonBreath.DisplayName: Demon Breath
+			HydraBiteHitbox.DisplayName: Hydra Bite
 			DemonFireball.DisplayName: Demon Fireball
 			DemonSpiritSkull.DisplayName: Demon Spirit Skull
 			DemonThrownWeapon.DisplayName: Demon Thrown Weapon
@@ -13070,8 +13211,8 @@ Mods: {
 			PinwheelBallOfFire.DisplayName: Pinwheel Ball Of Fire
 			AshenLordDragon.DisplayName: Ashen Lord Dragon
 			ASOL13Dragon.DisplayName: A S O L13 Dragon
-			BarrowWightBreath.DisplayName: Barrow Wight Breath
-			BarrowWightStrike.DisplayName: Barrow Wight Strike
+			BarrowWightBreath.DisplayName: Cairn Wight Breath
+			BarrowWightStrike.DisplayName: Cairn Wight Strike
 			CursedDragonPoisonFlask.DisplayName: Cursed Dragon Poison Flask
 			ForgottenKnightSpear.DisplayName: Forgotten Knight Spear
 			ForgottenWarriorRecallAxe.DisplayName: Forgotten Warrior Recall Axe
@@ -13081,12 +13222,12 @@ Mods: {
 			AbyssalNinjaStar.DisplayName: Abyssal Ninja Star
 			DarkrootHalberdHeld.DisplayName: Darkroot Halberd Held
 			GreatswordSwing.DisplayName: Greatsword Swing
-			ArtoriasGreatswordLeap.DisplayName: Artorias Greatsword Leap
-			ArtoriasGreatswordSlash.DisplayName: Artorias Greatsword Slash
-			ArtoriasGreatswordSmokeWave.DisplayName: Artorias Greatsword Smoke Wave
-			SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Gwyn Slam Lightning
+			VigilLeap.DisplayName: Vigil Leap
+			VigilSlash.DisplayName: Vigil Slash
+			VigilSmokeWave.DisplayName: Vigil Smoke Wave
+			SwordOfLordGwynSlamLightning.DisplayName: Sword Of Lord Zahir Slam Lightning
 			DarkrootHalberdRoot.DisplayName: Darkroot Halberd Root
-			ArtoriasBladeSlash.DisplayName: Artorias Blade Slash
+			KhalidBladeSlash.DisplayName: Khalid Blade Slash
 			DarkmoonDeathCloud.DisplayName: Darkmoon Death Cloud
 			IceGigasHalberdHitbox.DisplayName: Ice Gigas Halberd Hitbox
 			HellkiteDrakeAttack.DisplayName: Hellkite Drake Attack
@@ -13098,7 +13239,7 @@ Mods: {
 			HellkiteDrakeLongFlame.DisplayName: Hellkite Drake Flame
 			TibianAmazonKnife.DisplayName: Tibian Amazon Knife
 			TibianValkyrieJavelin.DisplayName: Tibian Valkyrie Javelin
-			WitchkingHellfireFlame.DisplayName: Witchking Hellfire Flame
+			WitchkingHellfireFlame.DisplayName: Mihran's Hellfire Flame
 			KnightDebuffPulseWave.DisplayName: Knight Debuff Pulse Wave
 			BasiliskBiteHitbox.DisplayName: Basilisk Bite Hitbox
 			LurkerClawStrike.DisplayName: Lurker Claw Strike
@@ -13125,7 +13266,7 @@ Mods: {
 			WarlockWallPrism.DisplayName: Warlock Wall Prism
 			WarlockWardRing.DisplayName: Warlock Ward Ring
 			ManHunterLobArrow.DisplayName: Man Hunter Lob Arrow
-			GwynLordsVerdictBlade.DisplayName: Gwyn Lords Verdict Blade
+			GwynLordsVerdictBlade.DisplayName: Zahir Lords Verdict Blade
 			GrandOolacileAxeController.DisplayName: Grand Oolacile Axe Controller
 			GrandOolacileDarkBolt.DisplayName: Grand Oolacile Dark Bolt
 			GrandOolacileDestinedBurst.DisplayName: Grand Oolacile Destined Burst
@@ -13138,7 +13279,7 @@ Mods: {
 			ElementalFireball.DisplayName: Elemental Fireball
 			LethalTempoBolt.DisplayName: Lethal Tempo Bolt
 			NitoSlamCloud.DisplayName: Ossric's Slam Cloud
-			WitchkingMaceFlail.DisplayName: Witchking Mace Flail
+			WitchkingMaceFlail.DisplayName: Mihran's Mace Flail
 			EaterToxicGlob.DisplayName: Eater Toxic Glob
 			CausticMawAcidPoolProj.DisplayName: Caustic Maw Acid Pool Proj
 			CausticMawProj.DisplayName: Caustic Maw Proj
@@ -13297,29 +13438,30 @@ Mods: {
 			}
 
 			FireFiendMarilith: {
-				DisplayName: Fire Fiend Marilith
-				DespawnHandler: Fire Fiend Marilith descends to the underworld...
-				Abyss: The abyss permiates the arena, without protection you will not survive...
+				DisplayName: Layla, Mother of the Undying Sun
+				DespawnHandler: Layla takes your soul into the Undying Sun...
+				Abyss: The Abyss permeates the arena. Without protection, you will not survive...
+				Defeated: Layla: Then this universe will end like all the others, and nothing will be left of it.
 			}
 
-			MarilithDeath.DisplayName: Fire Fiend Marilith
+			MarilithDeath.DisplayName: Layla, Mother of the Undying Sun
 			MarilithIntro.DisplayName: ?????
-			EarthFiendLichOld.DisplayName: Earth king Lich OLD
+			NahdirOld.DisplayName: Nahdir (Legacy)
 			AncientCentipede.DisplayName: Ancient Centipede
 			AncientCentipedeHurtbox.DisplayName: Ancient Centipede
 
-			EarthFiendLich: {
-				DisplayName: Earth Fiend Lich
-				DespawnHandler: Earth Fiend Lich returns to the ground...
+			Nahdir: {
+				DisplayName: Nahdir
+				DespawnHandler: Nahdir returns to the ground...
 			}
 
-			LichKingSerpentBody.DisplayName: Lich King Serpent
-			LichKingSerpentHead.DisplayName: Lich King Serpent
-			LichKingSerpentTail.DisplayName: Lich King Serpent
+			NahdirSerpentBody.DisplayName: Nahdir's Serpent
+			NahdirSerpentHead.DisplayName: Nahdir's Serpent
+			NahdirSerpentTail.DisplayName: Nahdir's Serpent
 
-			WaterFiendKraken: {
-				DisplayName: Water Fiend Kraken
-				DespawnHandler: Water Fiend Kraken submerges into the depths...
+			Kraken: {
+				DisplayName: Kraken
+				DespawnHandler: Kraken submerges into the depths...
 			}
 
 			Gaibon: {
@@ -13441,20 +13583,21 @@ Mods: {
 				Defeated: A darkness has been lifted from the world...
 			}
 
-			Artorias: {
-				DisplayName: Artorias
-				DespawnHandler: Artorias, the Abysswalker stands victorious...
-				Open: Artorias opens the abyss!
+			Khalid: {
+				DisplayName: Khalid, the Nightbearer
+				DespawnHandler: Khalid lays you to rest...
+				Open: Khalid calls upon the darkness of the Abyss!
 				Immune: Immune!
+				Defeated: The third Pallbearer may rest. His grave has waited long enough.
 			}
 
-			ArtoriasPhantom.DisplayName: Spectral Artorias
+			KhalidPhantom.DisplayName: Spectral Khalid
 
 			Blight: {
-				DisplayName: Blight
+				DisplayName: The Godswarm
 				DespawnHandler: Inevitable
-				OutOfRange: Blight encloses itself in impenetrable light -- you're too far away!
-				CataclysmWarning: Blight's instability begins tearing the barrier between the world and the Abyss
+				OutOfRange: The Godswarm encloses itself in impenetrable light -- you're too far away!
+				CataclysmWarning: The Godswarm's instability begins tearing the barrier between the world and the Abyss
 				Cataclysm: The barrier is shattered!! Nothing but darkness remains...
 			}
 
@@ -13509,22 +13652,22 @@ Mods: {
 			}
 
 			PrimeGwyn: {
-				DisplayName: Prime Gwyn, the First Lord
-				SecondPhase: The First Flame answers its lord!
+				DisplayName: Prime Zahir, the First Lord
+				DespawnHandler: You have fallen before the Lord of the First Dawn...
+				SecondPhase: The First Dawn answers its lord!
 				FirstDawn: The first dawn breaks over a world without life!
 			}
 
 			Gwyn: {
-				DisplayName: Gwyn, Lord of the First Dawn
-				DespawnHandler: You have fallen before the Lord of the First Dawn...
-				SwordShattered: Gwyn's sword has shattered! Gwyn's defenses have been weakened!
-				RainOfDeath: Gwyn's rain of death has strengthened!
-				Fury: Gwyn's fury increases!
-				Protected: Gwyn is protected by Marik: You're too far away!
-				RainsDeath: Gwyn rains down death!
-				TidalWave: Gwyn summons a tidal wave of death!
-				Challenge: Face me!
-				GiveUp: Just let go, Red. Submit to your fate!
+				DisplayName: Zahir, Lord of the First Dawn
+				DespawnHandler: Zahir takes the souls you carried, and the Undying Sun grows brighter...
+				SwordShattered: Zahir's sword has shattered! Zahir's defenses have been weakened!
+				RainOfDeath: Zahir's rain of death has strengthened!
+				Fury: Zahir's fury increases!
+				Protected: Zahir is protected by Marik: You're too far away!
+				RainsDeath: Zahir rains down death!
+				TidalWave: Zahir summons a tidal wave of death!
+				DawnbornSlain: Zahir: The Dawnborn were the first lives I made. You killed all three.
 				Coward: Marik burns the flesh of cowards: You're too far away!
 			}
 
@@ -13533,7 +13676,7 @@ Mods: {
 				BulletHell: The fire links itself once more.
 			}
 
-			SwordOfLordGwyn.DisplayName: Sword of Lord Gwyn
+			SwordOfLordGwyn.DisplayName: Sword of Lord Zahir
 			HellkiteDragonBody.DisplayName: Hellkite Dragon
 			HellkiteDragonBody2.DisplayName: Hellkite Dragon
 			HellkiteDragonBody3.DisplayName: Hellkite Dragon
@@ -13556,31 +13699,33 @@ Mods: {
 				DespawnHandler: The Great Serpent slithers away into the dark...
 			}
 
-			PrimordialCrystal.DisplayName: Primordial Crystal
-			SeathTheScalelessBody.DisplayName: Seath the Scaleless
-			SeathTheScalelessBody2.DisplayName: Seath the Scaleless
-			SeathTheScalelessBody3.DisplayName: Seath the Scaleless
+			PrimordialCrystal.DisplayName: Reliquary Crystal
+			SeathTheScalelessBody.DisplayName: Varaq, the Sleepless Scholar
+			SeathTheScalelessBody2.DisplayName: Varaq, the Sleepless Scholar
+			SeathTheScalelessBody3.DisplayName: Varaq, the Sleepless Scholar
 
 			SeathTheScalelessHead: {
-				DisplayName: Seath the Scaleless
-				DespawnHandler: Seath consumes your soul...
+				DisplayName: Varaq, the Sleepless Scholar
+				DespawnHandler: Varaq seals your soul in crystal...
 				Spawn:
 					'''
 					The village is under attack!
-					Seath the Scaleless has come to destroy all...
+					Varaq, the Sleepless Scholar, has come to destroy all...
 					'''
-				Crystal: Seath calls upon a Primordial Crystal...
-				FinalCrystal: Seath calls upon his final Primordial Crystals...
+				Crystal: Varaq calls upon a Reliquary Crystal. Nothing can harm him while it stands...
+				FinalCrystal: Varaq calls upon the last of the Reliquary Crystals...
 			}
 
-			SeathTheScalelessLegs.DisplayName: Seath the Scaleless
-			SeathTheScalelessTail.DisplayName: Seath the Scaleless
+			SeathTheScalelessLegs.DisplayName: Varaq, the Sleepless Scholar
+			SeathTheScalelessTail.DisplayName: Varaq, the Sleepless Scholar
 
 			Witchking: {
-				DisplayName: Witchking
-				DespawnHandler: The Witchking claims another victim...
+				DisplayName: Mihran, the Willing Exile
+				DespawnHandler: Mihran keeps your soul with the others...
 				Immune: Immune!
-				Restore: With a desperate scream the Witchking restores his shields, taking his final stand!
+				Restore: Mihran screams, and the dead close around him once more.
+				Intro: Mihran: I gave them my wife, my sons, and every soul in my kingdom. They will all live again. So will you.
+				Defeated: Mihran: Are they awake yet?
 			}
 
 			TestBoss: {
@@ -13646,7 +13791,7 @@ Mods: {
 			StoryElijahActor.DisplayName: Elijah
 			StoryMiakodaActor.DisplayName: Miakoda
 			Faraam.DisplayName: Faraam
-			GwynBossVision.DisplayName: Gwyn Boss Vision
+			GwynBossVision.DisplayName: Zahir Boss Vision
 			LeonhardPhase1.DisplayName: ???
 			IchorGlob.DisplayName: Ichor Glob
 			IchorMissile.DisplayName: Ichor Missile
@@ -13680,7 +13825,7 @@ Mods: {
 				Death: The Attraidies Illusion has been defeated...
 			}
 
-			BarrowWight.DisplayName: Barrow Wight
+			BarrowWight.DisplayName: Cairn Wight
 			BasiliskShifter.DisplayName: Basilisk Shifter
 			BasiliskWalker.DisplayName: Basilisk Walker
 			BlackKnight.DisplayName: Black Knight
@@ -13741,8 +13886,8 @@ Mods: {
 				BestiaryDescription: Temple sentries clad in volcanic glass. Their patient bowstrings fall silent only when an intruder comes within spear's reach.
 			}
 
-			MarilithSeeker.DisplayName: Marilith Seeker
-			MarilithSpiritTwin.DisplayName: Marilith Spirit Twin
+			MarilithSeeker.DisplayName: Void Seeker
+			MarilithSpiritTwin.DisplayName: Void Twin
 			MutantToad.DisplayName: Mutant Toad
 			Necromancer.DisplayName: Necromancer
 			BoneChaplain.DisplayName: Bone Chaplain
@@ -13772,8 +13917,8 @@ Mods: {
 				DespawnHandler: A demon of the abyss has absorbed you into its flesh ...
 			}
 
-			BarrowWightNemesis.DisplayName: Barrow Wight Nemesis
-			BarrowWightPhantom.DisplayName: Barrow Wight Phantom
+			BarrowWightNemesis.DisplayName: Cairn Nemesis
+			BarrowWightPhantom.DisplayName: Cairn Phantom
 			BasiliskHunter.DisplayName: Basilisk Hunter
 			CorruptedElemental.DisplayName: Abyss Elemental
 			CorruptedHornet.DisplayName: Defiled Hornet
@@ -13792,7 +13937,7 @@ Mods: {
 
 			Elemental.DisplayName: Elemental
 			ElementalNecromancer.DisplayName: Elemental Necromancer
-			IceSkeleton.DisplayName: Adept of Seath
+			IceSkeleton.DisplayName: Adept of Varaq
 			SkeletonWarrior.DisplayName: Skeleton Warrior
 
 			RoyalKnight: {
@@ -13800,14 +13945,15 @@ Mods: {
 				DespawnHandler: The Royal Knight stands victorious...
 			}
 
-			Ornstein: {
-				DisplayName: Dragon Slayer Ornstein
-				DespawnHandler: Ornstein returns to his watch...
+			Alaudeen: {
+				DisplayName: Alaudeen, the Divine Spear
+				DespawnHandler: Alaudeen: Rest.
 			}
 
-			Smough: {
-				DisplayName: Executioner Smough
-				DespawnHandler: Smough drags his hammer back into the dark...
+			Tariq: {
+				DisplayName: Tariq, the Gravemaker
+				DespawnHandler: Tariq: We will carry you from here.
+				Defeated: The last of the Pallbearers has fallen. There are none left to bury the gods.
 			}
 
 			ManOfWar.DisplayName: Man of War
@@ -14122,8 +14268,8 @@ Mods: {
 					'''
 				WallofFleshBiomeHintPart1:
 					'''
-					Deep under the Forgotten City lies a land corrupted by the Flame of the Abyss, The Underworld.
-					It is said that this is where the Witch of Izalith mistakenly created this evil that seeks to consume all.
+					Deep under the Forgotten City lies a land of fire, the Underworld.
+					The city's last people went down there willingly, but the spirits will not tell me why.
 					'''
 				WallofFleshBiomeHintPart2:
 					'''
@@ -14133,8 +14279,8 @@ Mods: {
 				WallofFleshJungleLeverHint: There should be another way up into The Forgotten City that opens the final gate from The Underworld.
 				WallofFleshHellLeversHint:
 					'''
-					The Underworld is said to have been locked by the Knights of Gwyn after they drove back the Abyss.
-					To get through, you must find the keys scattered throughout The Underworld. They will open the pathway to deeper within.
+					The Pallbearers locked the Underworld after they buried the last people of the Forgotten City there. They did not want the grave disturbed.
+					To get through, you must find the keys scattered throughout the Underworld. They will open the way deeper.
 					'''
 				SolidWallsHiddenPathsHint:
 					'''
@@ -14145,7 +14291,7 @@ Mods: {
 				ProjectileHiddenPathsHintPart1:
 					'''
 					If you see a gate that isn't locked behind levers, switches, or key, do not fret! There might be another way!
-					The most ancient of hidden paths were constructed by the people of Izalith.
+					The most ancient of hidden paths were constructed by the people of the Forgotten City.
 					They lived underground and were known for their whimsical mastery of magic.
 					'''
 				ProjectileHiddenPathsHintPart2:
@@ -14167,54 +14313,62 @@ Mods: {
 					'''
 				HardmodeLorePart1:
 					'''
-					After you sliced through the wall that separated the mortal realm from the supernatural, 7 beings of great power awakened from their slumber.
-					They have linked themselves to the elements, feeding on the world to grow ever stronger.
+					That Wall was raised from a grave, {0}. It was made from the people who gave their lives to end the Cataclysm.
+					Its fall has woken beings of great power. Three of them are the Dawnborn, and I can feel them drawing strength from the world.
 					'''
 				HardmodeLorePart2:
 					'''
-					Their combined power burdens the First Flame, and if they remain awake this Era will soon be plunged into eternal darkness.
-					You must find The Awakened, defeat them in battle, and gather their elemental crests. The remains hold the key to heal this shattered realm.
+					I fear there will be nothing left if they go on. Defeat them, and take their crests.
+					We need seven crests to stand against the Mindflayer King.
 					'''
 				3WingsLorePart1:
 					'''
-					Do you wish to know more about The Awakened? I will start with the first of the Awakened, the Three Wings.
-					The Rage is the Legendary Phoenix, embodiment of Anger, Passion, and Fire. It possesses the Legendary Power of Rebirth. Even when slain, it will immediately begin the cycle of life renewed as an Egg.
-					The Sorrow is the embodiment of Sadness, Despair, and Water. Not much is known about this Wing, except it is adorned by a golden hairpin that it protects with its life.
+					The Dawnborn were the first living things in this world. All three hatched from one egg, on the first morning. No one has seen them since the Cataclysm.
+					The Rage is a phoenix of fire. When he is slain, he is reborn from an egg.
+					The Sorrow is an eagle of cold water. She wears a golden hairpin and guards it with her life. No one knows who it belonged to.
 					'''
 				3WingsLorePart2:
 					'''
-					The Hunter is the strongest of The Three Wings, embodiment of Pride and the Law of the Jungle. Its contempt pervades the world, limiting the ability of flight for all those it deems as prey.
-					If any of them take enough damage, their natural defenses will activate. This will enrage them and increase the damage of all their attacks!
-					Be cautious, all of them are formidable adversaries.
+					The Hunter is a great vulture, and the strongest of the three. While she is near, nothing she hunts can fly for long.
+					If you hurt any of them too quickly, they will become enraged, and all their attacks will grow stronger. Be careful, {0}.
+					'''
+				DawnbornTruth:
+					'''
+					I was wrong about the Dawnborn, {0}. They fought the war machines during the Cataclysm, and they were gathering their strength to fight them again.
+					They attacked you because you broke the Wall and woke the machines. I told you they were draining the world, and you killed them because of it.
+					We will have to finish this war without them.
 					'''
 				3MachinesLorePart1:
 					'''
-					Do you wish to know more about The Awakened? I will now tell you of three more Awakened, the three Calamities.
-					Made from the desecrated remains of an ancient Eldritch being, the Calamities invaded and nearly destroyed everything long ago.
-					Woe it be to anyone living during that apocalyptic time.
+					Do you wish to know more about the three war machines? They brought about the Cataclysm, the war that nearly destroyed this world.
+					They were built by the Makers, who ruled a great city on the surface, during a war their people were losing. At first the Makers kept them under strict control, but with each defeat they granted the machines more freedom to act on their own.
+					By the time the Makers wished for peace, they no longer had any means of stopping them.
 					'''
 				3MachinesLorePart2:
 					'''
-					The Destroyer is the first of the three, a planetary eater. It tunneled through the flesh of mother nature, consuming all but the corruption it left in its wake.
-					This is the origin of the underground tunnels of the world today: scars left by this mighty destroyer. Sealed away into the Shadow Labyrinth by the Dragons, The Destroyer was used in their trials for coming of age.
-					A trial of Fire, Water, Flight, and Might. Maybe this was the secret to the Legendary Might of the Dragons?
+					The people who survived the Makers fled underground and founded the Forgotten City. They became known as the Keepers.
+					The machines never stopped fighting in their name. The Keepers asked the Pallbearers to end their lives, so that the machines would have no one left to fight for.
+					On the day they were buried, all three machines stopped.
 					'''
 				3MachinesLorePart3:
 					'''
-					The Machine is the second of the three, a weapon of mass destruction. It rained fire and brimstone upon the land, slaughtering all who dared step foot on the surface.
-					Many civilizations fell to this terrifying being of great evil. In their desperate hour the people of the Moon tribe cried out, and the Moon answered their pleas.
-					The Machine was lured into their Temple of Worship and sealed away by a great rain from the heavens, flooding the temple and sealing the calamity away for good.
+					The Destroyer is the first of the three. It dug beneath its enemies and brought their cities down from below. Many of the tunnels under this world were left by it.
+					When it went still, the Orid Tribe built the Shadow Labyrinth around it. They were the greatest builders left alive.
 					'''
 				3MachinesLorePart4:
 					'''
-					The Triad is the last of the three, the eyes of death. They searched out and exterminated the Heroes of old, leaving all without hope. Nowhere was safe, not even the underground.
-					Even a mere glance could mean certain death. The Triad were the only of the three Calamities to be appeased, rather than defeated.
-					Humanity built them a shrine of glass, so they could observe freely from their crystaline throne. It is said that they continue to watch us all to this very day.
+					The Machine is the second of the three. It rained fire on the land, and killed anyone who set foot on the surface.
+					When it went still, the Moon Tribe dragged it into their own temple and called on the Moon. The rain that came flooded the temple, and they never lived there again.
+					'''
+				3MachinesLorePart5:
+					'''
+					The Triad is the last of the three. They hunted down the leaders of every army sent against the machines, and killed them one by one.
+					When they went still, the survivors built a temple of glass around them, so that the guards would see at once if they moved. The guards kept watch for generations, until no one remembered why.
 					'''
 				RageBiomeHint:
 					'''
 					Seek out the Hallowed Caverns. Using the Molten Pickaxe dropped by The Wall, break down the cobalt gates to the east.
-					The spirits tell me The First of The Awakened, The Rage, has made that lair its den.
+					The spirits tell me the Rage, first of the Dawnborn, has made his den there.
 					'''
 				RageEscapeHell:
 					'''
@@ -14229,7 +14383,7 @@ Mods: {
 					'''
 				SorrowBiomeHintPart1:
 					'''
-					Our journey takes us further East. The next of the Awakened, The Sorrow, took nest deep below the Frozen Ocean.
+					Our journey takes us further East. The next of the Dawnborn, the Sorrow, has made her nest deep below the Frozen Ocean.
 					Unfortunately our way forward is currently barricaded.
 					'''
 				SorrowBiomeHintPart2:
@@ -14244,7 +14398,7 @@ Mods: {
 					'''
 				RemixSorrowBiomeHintPart1:
 					'''
-					Our journey takes us further East. The next of the Awakened, The Sorrow, took nest deep below the Frozen Ocean.
+					Our journey takes us further East. The next of the Dawnborn, the Sorrow, has made her nest deep below the Frozen Ocean.
 					The gate after the ancestral spirit's lair is the way.
 					'''
 				RemixSorrowBiomeHintPart2:
@@ -14266,7 +14420,7 @@ Mods: {
 					'''
 				HunterElengadRuinReady:
 					'''
-					With the ability to walk across Lava unscathed, you are now ready to delve into the Elengad Ruins and hunt the final wing of The Awakened, The Hunter.
+					With the ability to walk across Lava unscathed, you are now ready to enter the Elengad Ruins and face the Hunter, the last of the Dawnborn.
 					It will be dangerous {0}, be safe.
 					'''
 				FireWalkHint:
@@ -14282,7 +14436,7 @@ Mods: {
 					'''
 				HunterClose:
 					'''
-					Keep going {0}, I can feel it, we are close! Be cautious however, The Hunter is the strongest of the three wings.
+					Keep going {0}, I can feel it, we are close! Be cautious however, the Hunter is the strongest of the Dawnborn.
 					I can feel the presence of another beast as well - it won't be alone.
 					'''
 				TempleOfSerris:
@@ -14314,9 +14468,8 @@ Mods: {
 					'''
 				DestroyerLabrynthGates:
 					'''
-					The Shadow Labyrinth is full of gates that require using a switch, lever, or wall-mounted plate to pass through.
-					The one who can navigate the Labyrinth is said to earn the right of awakening The Destroyer of Worlds.
-					Unfortunately, it is now one of the awakened. You must destroy before our time runs out.
+					The Orid Tribe built the Shadow Labyrinth around the Destroyer, so that no one could ever reach it. It is full of gates that need a switch, lever, or wall-mounted plate to open.
+					But the Destroyer is already awake. It woke when the Wall of Flesh fell, and it has been digging its way out ever since.
 					'''
 				DestroyerLabrynthSecretPaths:
 					'''
@@ -14369,7 +14522,7 @@ Mods: {
 					'''
 				PlanteraLorePart1:
 					'''
-					Do you wish to know more about The Awakened? I will now tell you about the Verdurous Monarch, the Infection that plagues the Jungle.
+					Do you wish to know more about the Verdurous Monarch, the infection that plagues the Jungle?
 					The Jungle is the heart of Mother Nature. When it was tunneled through by the Destroyer, the corruption it left behind could not consume the Jungle. However, its presence had other effects within.
 					'''
 				PlanteraLorePart2:
@@ -14389,12 +14542,17 @@ Mods: {
 					The sealing was said to be done in two parts. The lock was entrusted to the Moon Tribe, who resided in the present day Flooded Machine Temple.
 					The key was linked to the very infection that drove them mad: the Verdurous Monarch itself. If the source of the madness could be destroyed, the key to their freedom would reveal itself.
 					'''
+				PallbearersLore:
+					'''
+					In the Old World, every river, stone and mountain had its own spirit. When one grew old, the Pallbearers came to sit with it, and then to bury it.
+					No one has seen them in centuries.
+					'''
 				GolemEnter:
 					'''
 					The Golem temple is magically linked to the Jungle, Sun, and Moon. Enter the temple through the Jungle Pyramid and proceed with caution.
 					The madness and malice emenating from this temple is unlike anything we've ever seen before, {0}.
 					'''
-				TriadLocationHint: Our path draws us now to the Legendary Watchers of old, the Triad. They should reside within their shrine upon the Twin Peaks of Arazium.
+				TriadLocationHint: Our path leads us now to the Triad. Their glass temple stands upon the Twin Peaks of Arazium.
 				TriadCaution: Be careful {0}. None who have dared to face the Triad have survived their gaze. It would be wise to become as strong as possible before seeking them out.
 				AttraidiesEmpressOfLight:
 					'''
@@ -14404,7 +14562,7 @@ Mods: {
 					'''
 				AttraidesLocation:
 					'''
-					Well done {0}! You have defeated all the awakened and gathered their elemental crests. The first flame will continue to burn brightly for ages to come.
+					It is done, {0}. All seven have fallen, and you have their crests.
 					Do not seek Attraides out in the Western Desert. He seeks to awaken an Ancient Evil with the World Essence you have gathered - do not make the mistake of offering it to him for revenge.
 					'''
 				ToShaman:
@@ -14412,106 +14570,110 @@ Mods: {
 					{0}, an ancient evil invades this world. Killing Attraides has now unleashed the Abyss.
 					Go to the western edge of the world and find the Shaman elder. He should know how to reseal the abyss.
 					'''
-				WaterFiendKrakenHint:
+				KrakenHint:
 					'''
 					We must first dive into the Great Chasm and find the Lizhard Gate that blocks the path to the Old One's Tree.
-					According to the Shaman Elder, this is where the Water Fiend Kraken has made its dwelling.
-					It is the first of the beings we need to slay before we can fight Gwyn, Keeper of the Flame.
+					According to the Shaman Elder, this is where Kraken has made its dwelling.
+					It is the first of the beings we need to slay before we can fight Zahir, Lord of the First Dawn.
 					'''
-				RemixWaterFiendKrakenHint:
+				RemixKrakenHint:
 					'''
 					West of the Mycelium Forest near the Shadow Temple lies a path to the Dreamlike Caverns. 
-					According to the Shaman Elder, this is where the Water Fiend Kraken has made its dwelling.
-					It is the first of the beings we need to slay before we can fight Gwyn, Keeper of the Flame.
+					According to the Shaman Elder, this is where Kraken has made its dwelling.
+					It is the first of the beings we need to slay before we can fight Zahir, Lord of the First Dawn.
 					'''
 				FireFiendMarilithHint:
 					'''
 					East of the Elengad Ruins and Shadow temple lies a path to the Catacombs. 
-					There lies the Herald of Chaos, Fire Fiend Marilith. 
+					There you will find Layla. She is the goddess of the void, which existed before our universe did.
+					She created the Undying Sun with Zahir to begin a new universe that would never die out. If they finish it, ours will be destroyed.
 					It is the second of the beings we must slay.
 					'''
 				RemixFireFiendMarilithHint:
 					'''
 					The burning path starts from inside hell below the Forgotten City. The spirits tell me of a forgotten passage entombed in molten rock.
-					There lies the Herald of Chaos, Fire Fiend Marilith. 
+					There you will find Layla. She is the goddess of the void, which existed before our universe did.
+					She created the Undying Sun with Zahir to begin a new universe that would never die out. If they finish it, ours will be destroyed.
 					It is the second of the beings we must slay.
 					'''
-				EarthFiendLichHint1:
+				NahdirHint1:
 					'''
 					Our fate calls us to the Western Edge of the World, deep into Hell. I can sense two paths leading to our destination.
 					The first has us delving deep into the Western Ocean and diving through the magma that blocks our path.
 					Past the spider's cave and through the hidden veil of Humanity's past, it is there.
 					'''
-				EarthFiendLichHint2:
+				NahdirHint2:
 					'''
 					The second path starts from inside hell below the Forgotten City. The spirits tell me of a forgotten passage entombed in molten rock.
 					Take that passage and travel a long ways west from it, until you reach the hidden veil of humanity's past.
-					The Earth Fiend Lich will be near.
+					Nahdir will be near.
 					'''
-				RemixEarthFiendLichHint1:
+				RemixNahdirHint1:
 					'''
 					We must dive into the Great Chasm and find the Lihzahrd Gate that blocks the path to the Catacombs.
 					Despite the horror of this place, we have no choice but to venture there and face what is there.
-					The Earth Fiend Lich is here, deep in the Catacombs.
+					Nahdir is here, deep in the Catacombs.
 					'''
 				SeathTheScalelessHint:
 					'''
-					Do you remember where you last fought The Sorrow? Deep within the frozen ocean lies the Betrayer of the Dragons, Seath the Scaleless.
-					With the shackles of the world now shattered, Seath shall take flight in the Eastern Skies once more.
-					If you defeat Seath and plunder his wings, you will become untouchable underneath the sky.
+					Do you remember where you last fought The Sorrow? Deep within the frozen ocean lies Varaq, the Sleepless Scholar.
+					He stores souls in crystal and reads everything their owners ever knew. Once he took only the dead. Now he takes the living too.
+					With the shackles of the world now shattered, Varaq shall take flight in the Eastern Skies once more.
+					If you defeat Varaq and plunder his wings, you will become untouchable underneath the sky.
 					'''
 				WitchkingHint:
 					'''
-					The Spirits tell me of another, a being that instead of escaping the Abyss has made it his dwelling: The Witchking.
-					He is not linked to Gwyn, but he holds the key to an old enemy of ours. Bring a blade that has the power to shatter magical wards.
-					East of the hidden veil of Humanity's past within the Ashen Caves of the Abyss is where you'll find him. 
+					The spirits speak of a king who sought the Ashen Caves, where the veil between this world and the Abyss is thinnest.
+					He has been waiting for the Abyss to reopen, to claim what the Ancients once promised him.
+					Killing him won't close the Abyss, but he holds the key to the Wyvern Mage's glass prison. Bring a blade that can shatter magical wards.
 					'''
 				RemixWitchkingHint:
 					'''
-					The Spirits tell me of another, a being that instead of escaping the Abyss has made it his dwelling: The Witchking.
-					He is not linked to Gwyn, but he holds the key to an old enemy of ours. Bring a blade that has the power to shatter magical wards.
+					The Spirits tell me of another, a being that instead of escaping the Abyss has made it his dwelling: Mihran, the Willing Exile.
+					He holds the key to an old enemy of ours. Bring a blade that has the power to shatter magical wards.
 					East of the hidden veil of Humanity's past in Morgul Feleg, the depths of shadows that you'll find him. 
 					'''
 				WyvernMageShadowHint:
 					'''
-					{0}, I sensed a pulse of forbidden magic from that Sapphire you got from The Witchking. The Wyvern Mage is... Not dead. 
-					Go to his fortress again and see what you can find. He must be killed for good if we are to ever face Gwyn in combat.
+					{0}, I sensed a pulse of forbidden magic from the Sapphire you took from Mihran. The Wyvern Mage made a copy of himself, with a body shaped from the Abyss.
+					The Abyss can't close while it still exists. Go to his fortress again and see what you can find.
 					'''
 				WyvernMageNotKilledHint:
 					'''
 					The Wyvern Mage, prior ally of the Mindflayer King, occupies a mountain fortress shrouded in invisible death.
 					There is a magic linking this Sapphire to somewhere within his fortress. Our path leads us there.
 					'''
-				ArtoriasHint:
+				KhalidHint:
 					'''
-					The Knight of Izalith, now turned puppet of the abyss: Artorias, is the being we need to fight next.
-					Head over to the Forgotten City and seek out the Junction between it and the Jungle Pyramid.
-					There lies his resting place.
+					Khalid was one of the Pallbearers. He sealed the Abyss from the inside, knowing that he could never leave.
+					Now that it is open he has come back, and he believes that you are becoming what he gave up his life to stop.
+					The Lost Ruins of Khalid lie deep below the Forgotten City. He is waiting for you there.
 					'''
-				RemixArtoriasHint:
+				RemixKhalidHint:
 					'''
-					The Knight of Izalith, now turned puppet of the abyss: Artorias, is the being we need to fight next.
+					Khalid was one of the Pallbearers. He sealed the Abyss from the inside, knowing that he could never leave.
+					Now that it is open he has come back, and he believes that you are becoming what he gave up his life to stop.
 					He rests to the Forgotten City at the Junction between it and the Undergrowth.
 					But the Path through the ruins seems to be blocked, we need to find another way.
 					The spirits tell me that the Great Foundry is the only way in: the entrance is located under a bridge on the surface of the jungle.
 					'''
 				ChaosHint:
 					'''
-					That Amethyst that we got from Artorias; it is a seal that locks away the throne of the King of Hell, Chaos. 
-					Like the Calamities that came before it, this being's power and magic were too great for the world.
+					That Amethyst that we got from Khalid; it is a seal that locks away the throne of the King of Hell, Chaos. 
+					Like the war machines that came before it, this being's power and magic were too great for the world.
 					He was sealed by the power of the moon. If you wish to face it in combat, head East from the Jungle Pyramid.
 					'''
 				RemixChaosHint:
 					'''
-					That Amethyst that we got from Artorias; it is a seal that locks away the throne of the King of Hell, Chaos. 
-					Like the Calamities that came before it, this being's power and magic were too great for the world.
+					That Amethyst that we got from Khalid; it is a seal that locks away the throne of the King of Hell, Chaos. 
+					Like the war machines that came before it, this being's power and magic were too great for the world.
 					He was sealed by the luminous power of the Hallow. If you wish to face it in combat, return at the entrance of the Hallowed Caves, now invaded by shadows.
 					'''
 				BlightHint:
 					'''
 					Should you decide to journey East again {0}, seek the far reaches of the frozen ocean. 
 					There is a manifestation there, an infinitesimally small part of a higher being that seeks to widen the crack and fully enter our world..
-					It is a Blight on the world. If it one day makes it through I fe our realm will be shattered.
+					The spirits call it the Godswarm, and we must defeat it before we can face Zahir. If all of it makes it through one day, I fear our realm will be shattered.
 					'''
 				GrandOccultist:
 					'''
@@ -14538,9 +14700,9 @@ Mods: {
 					'''
 				GwynHint:
 					'''
-					You are ready to face Gwyn, keeper of the Flame and King of the Abyss. The beings that once supplied him with power are no more, vanquished by your hand.  
-					He is the last of the Abyss. His death will allow you to become the next keeper of the flame and close the portal of the Abyss.
-					Seek out his Tomb hidden somewhere within the Western Ocean. I believe in you, {0}.
+					You are ready to face Zahir, {0}. The other gods are dead, and you carry their souls.
+					He needs those souls to finish the Undying Sun. If he takes them from you, this world will end.
+					He is the last one holding the Abyss open. Seek out his Tomb, hidden somewhere within the Western Ocean. I believe in you.
 					'''
 				CannotHelp: You have done well, {0}, I have no more advice to offer you.
 				ExhaustedDialogue: I believe we've talked enough {0}, I can't think of anything more to say for now.
@@ -14570,6 +14732,9 @@ Mods: {
 				Quote6: Civilized man has grown a great sickness of the mind -- thinks he is superior to all creation. Thinks the world was made for him!
 				Quote7: Apache said it is better to have less thunder in the mouth and more lightning in the hand.
 				Quote8: Tuscarora once said they are not dead who live in the hearts they leave behind.
+				PallbearersFallen: You met the Pallbearers. They kept the old ways before my people had a name for them. Do not hate them, Red. They were not wrong to fear what comes next.
+				SilentTrees: My people bury our dead beneath the young trees, so that they may return to us as leaves. My grandfather told me that in the old days, you could hear them in the wind. I have listened all my life, Red. I have never heard them.
+				TreesSpeak: I walked among the trees this morning, Red, and the wind came up from the valley. I heard my grandfather.
 				PreAttraidies1: "[c/ffbf00:If you are able to defeat Attraidies, come and find me at my home beyond the Western Sea.] I will have something for you..."
 				PreAttraidies2: "[c/ffbf00:In some time I will leave Ashen Peak and return to my home beyond the Western Sea.] Come find me there..."
 				button2v1: Ask about The Abyss
@@ -14579,27 +14744,30 @@ Mods: {
 					Red, it is as I feared. By killing Attraidies, a portal from
 					the Abyss was opened, unleashing even more oppressive forces upon the world.
 					The ancestors tell me that the portal can be closed, but
-					you must first defeat the 3 Elemental Fiends: one of
-					[c/2f8ee0:Water], one of [c/fcff00:Earth], and one of [c/f53d0a:Fire].
+					you must first defeat three of the Ancients: the god of the [c/2f8ee0:Sea],
+					the god of the [c/fcff00:Earth], and [c/f53d0a:Layla], the goddess of the void.
 					You must also defeat 3 more lords of the Abyss:
-					[c/ffbf00:Artorias], [c/aa00ff:The Wyvern Mage Shadow], and [c/18ffe2:Seath the Scaleless].
-					The fall of each of these six lords will bring the world closer to dawn, but the curse will remain until Gwyn is defeated.
-					The [c/ffbf00:Covenant of Artorias] can protect you from the curse, but it cannot dispel the world's darkness.
+					[c/00ffd4:The Godswarm], [c/aa00ff:The Wyvern Mage Shadow], and [c/18ffe2:Varaq, the Sleepless Scholar].
+					The fall of each of these six lords will bring the world closer to dawn, but the curse will remain until Zahir is defeated.
+					The [c/ffbf00:Covenant of Khalid] can protect you from the curse, but it cannot dispel the world's darkness.
+					This is the door the Pallbearers died to keep shut. One of them is still behind it.
 					'''
 				AdvModeSHMQuote2:
 					'''
 					My heart despairs for you, Red. It will not be easy. But if you succeed, you will have the strength
-					to face the final lord, who has tended the flame of the Abyss since the world began.
-					To the ancestors, he was known as [c/ff6618:Gwyn, Lord of the First Dawn].
-					Gwyn's old tomb is buried somewhere beneath the Western sea, but he will surely kill you
+					to face the last of the gods. The ancestors called him [c/ff6618:Zahir, Lord of the First Dawn].
+					He made the sun, and then he made all life on Earth.
+					He gave the fire for the Undying Sun, and he will destroy this world to finish it.
+					Zahir's old tomb is buried somewhere beneath the Western sea, but he will surely kill you
 					if you have not yet gathered the strength obtained from the other lords of the Abyss.
 					'''
 				RemixAdvModeSHMQuote2:
 					'''
 					My heart despairs for you, Red. It will not be easy. But if you succeed, you will have the strength
-					to face the final lord, who has tended the flame of the Abyss since the world began.
-					To the ancestors, he was known as [c/ff6618:Gwyn, Lord of the First Dawn].
-					Gwyn's old tomb is buried somewhere in the Eternal Reef, but he will surely kill you
+					to face the last of the gods. The ancestors called him [c/ff6618:Zahir, Lord of the First Dawn].
+					He made the sun, and then he made all life on Earth.
+					He gave the fire for the Undying Sun, and he will destroy this world to finish it.
+					Zahir's old tomb is buried somewhere in the Eternal Reef, but he will surely kill you
 					if you have not yet gathered the strength obtained from the other lords of the Abyss.
 					'''
 				AdvModeSHMQuote3:
@@ -14616,11 +14784,9 @@ Mods: {
 					'''
 				AdvModeSHMQuote4:
 					'''
-					There is one thing you should know about a dark being that now stalks these lands,
-					known as the [c/383838:Witchking].
-					The Witchking is protected by dark spells, making him practically invincible, but I have heard that
-					[c/f53d0a:Fire Fiend Marilith] and certain [c/cffffa:Phantoms] that roam the skies are rumored to carry blades of fierce magic.
-					[c/fcff00:The Barrow Blade] may just be strong enough to shatter his protection...
+					There is something else you should know. [c/383838:Mihran] was a king once. There is no one left from his kingdom to tell you about him.
+					Dark spells protect him, but [c/f53d0a:Layla] and certain [c/cffffa:Phantoms] that roam the skies are said to carry blades of fierce magic.
+					[c/fcff00:The Cairn Blade] may be strong enough to break his protection...
 					'''
 				RemixAdvModeSHMQuoteCHAOS:
 					'''
@@ -14632,13 +14798,13 @@ Mods: {
 				SandboxSHMQuote1:
 					'''
 					To close the seal to the Abyss, you must defeat the 6 lords of The Abyss:
-					[c/2f8ee0:Water Fiend Kraken], [c/fcff00:Earth Fiend Lich], [c/f53d0a:Fire Fiend Marilith],
-					[c/ffbf00:Artorias], [c/aa00ff:The Wyvern Mage Shadow], and [c/18ffe2:Seath the Scaleless].
-					Combine 1 Kraken Flesh, 1 Lich Bone, 1 Fiery Scale, 1 Soul of the Ghost Wyvern,
-					1 Soul of Artorias, and 1 Bequeathed Lord Soul Shard at a Demon Altar to craft the [c/ffbf00:Lost Scroll of Gwyn].
-					Use the scroll to summon [c/ff6618:Gwyn, Lord of the First Dawn].
-					Each of these six lords you defeat will bring the world closer to dawn. Only Gwyn's death can end the curse.
-					The [c/ffbf00:Covenant of Artorias] can protect you from the curse, but it cannot dispel the world's darkness.
+					[c/2f8ee0:Kraken], [c/fcff00:Nahdir], [c/f53d0a:Layla],
+					[c/00ffd4:The Godswarm], [c/aa00ff:The Wyvern Mage Shadow], and [c/18ffe2:Varaq, the Sleepless Scholar].
+					Combine 1 Kraken Flesh, 1 Lich Bone, 1 Fragment of the Undying Sun, 1 Soul of the Ghost Wyvern,
+					1 Soul of the Godswarm, and 1 Sunlit Crystal Shard at a Demon Altar to craft the [c/ffbf00:Lost Scroll of Zahir].
+					Use the scroll to summon [c/ff6618:Zahir, Lord of the First Dawn].
+					Each of these six lords you defeat will bring the world closer to dawn. Only Zahir's death can end the curse.
+					The [c/ffbf00:Covenant of Khalid] can protect you from the curse, but it cannot dispel the world's darkness.
 					'''
 				SandboxSHMQuote2:
 					'''
@@ -14650,15 +14816,15 @@ Mods: {
 					'''
 				SandboxSHMQuote3:
 					'''
-					Defeating [c/ffbf00:Artorias], however, will not be possible without a little knowledge.
-					To find him, you must seek out the [c/383838:Witchking] and restore the dark ring he drops.
+					[c/ffbf00:Khalid] is not one of the six, but he is out there as well. Defeating him will not be possible without a little knowledge.
+					To find him, you must seek out [c/383838:Mihran, the Willing Exile] and restore the dark ring he drops.
 					He will sometimes appear at night, and more often deeper\nunderground, especially in dungeons.
-					The Covenant of Artorias offers protection from the curse while you search.
+					The Covenant of Khalid offers protection from the curse while you search.
 					'''
 				SandboxSHMQuote4:
 					'''
-					The [c/383838:Witchking] is protected by dark spells, but I have heard that
-					[c/cffffa:Fire Fiend Marilith] and certain [c/cffffa:Phantoms] that roam the skies are rumored to carry blades of fierce magic.
+					[c/383838:Mihran] is protected by dark spells, but I have heard that
+					[c/cffffa:Layla] and certain [c/cffffa:Phantoms] that roam the skies are rumored to carry blades of fierce magic.
 					Such a blade may just be strong enough to shatter his protection...
 					'''
 
@@ -14888,7 +15054,7 @@ Mods: {
 			AbyssFracture.DisplayName: Abyss Fracture
 			AbyssCataclysm.DisplayName: Abyss Cataclysm
 			AttraidiesShield.DisplayName: Attraidies Shield
-			LichKingDisciple.DisplayName: Lich King Disciple
+			NahdirDisciple.DisplayName: Nahdir's Disciple
 			LeonhardRemix.DisplayName: Leonhard
 			TrueDeath.DisplayName: Absolute Death
 			DarkCloudShadow.DisplayName: Dark Cloud Shadow
@@ -14917,6 +15083,7 @@ Mods: {
 
 			VesselWatcher.DisplayName: Strange Eye
 			Hydra.DisplayName: Hydra
+			HydraHeadHurtbox.DisplayName: Hydra Head
 
 			IceGigas: {
 				DisplayName: Ice Gigas
@@ -14925,7 +15092,7 @@ Mods: {
 
 			FrozenGigasStatue.DisplayName: Frozen Echo
 			SpellboundGhoul.DisplayName: Spellbound Ghoul
-			Massacre.DisplayName: Juggernaut
+			FeralBeast.DisplayName: Feral Beast
 			MinotaurMage.DisplayName: Minotaur Mage
 			Plaguesmith.DisplayName: Plaguesmith
 			Mantassin.DisplayName: Mantassin
@@ -15052,6 +15219,7 @@ Mods: {
 			HellkiteDrakeHitbox.DisplayName: Hellkite Drake
 			LichIchorVessel.DisplayName: Lich Ichor Vessel
 			DemonHeadHurtbox.DisplayName: Demon Head Hurtbox
+			UndyingSun.DisplayName: Undying Sun
 		}
 
 		Prefixes: {
@@ -15105,18 +15273,21 @@ Mods: {
 
 		Keybinds: {
 			"Dragoon Boots.DisplayName": Dragoon Boots
-			"Reflection Shift.DisplayName": Reflection Shift
 			"Dodge Roll.DisplayName": Dodge Roll
 			"Special Ability.DisplayName": Weapon Ability
-			"Wolf Ring.DisplayName": Wolf Ring
-			"Wings of Seath speed toggle.DisplayName": Wings of Seath Speed toggle
-			Shunpo.DisplayName: Shunpo
-			"Krakens Cast.DisplayName": Krakens Cast
-			"Witchking Scream.DisplayName": Witchking Scream
+			"Armor Ability.DisplayName": Armor / Ring Ability
+			"Wings of Seath speed toggle.DisplayName": Wings of Varaq Speed toggle
 			"Print Position.DisplayName": Print Position (Debug Mode Only)
 			"Open Storage.DisplayName": Open Storage
 			"2nd Slot.DisplayName": 2nd Slot
 			"Raise Shield.DisplayName": Raise Shield (Active Shields)
+			"Next Hotbar Item.DisplayName": Next Hotbar Item
+			"Previous Hotbar Item.DisplayName": Previous Hotbar Item
+			"Next 2nd Slot Item.DisplayName": Next 2nd Slot Item (Inventory Row 2)
+			"Next Quick Item.DisplayName": Next Quick Item (Inventory Row 3)
+			"Use Quick Item.DisplayName": Use Quick Item
+			"Action Wheel.DisplayName": Map (Tap) / Action Wheel (Hold)
+			"Open Settings.DisplayName": Open Settings (From Inventory)
 		}
 
 		InfoDisplays: {
@@ -15608,6 +15779,29 @@ Mods: {
 						'''
 				}
 
+				ControllerLayout: {
+					Label: Souls Controller Layout
+					Tooltip:
+						'''
+						Applies TSORC's Souls-style controller layout. Defaults to Off.
+						Turning it Off again brings back your previous controller buttons.
+						R1 / R2: Main hand left click / right click and interact
+						L1: 2nd Slot
+						L2: Grapple
+						D-pad Left / Right: Previous / next hotbar item
+						D-pad Up: Next inventory row 2 item into the 2nd Slot
+						D-pad Down: Next inventory row 3 item for X. Hold to go back to Estus
+						A: Jump
+						B: Dodge Roll
+						X: Use the picked item, starting with Estus / Quick Heal
+						Y: Quick Mana / Cerulean Tear
+						L3: Weapon ability, or armor ability if the weapon has none
+						R3: Lock on
+						Start: Inventory. Press again for Settings
+						Back: Tap for the map, hold for the action wheel
+						'''
+				}
+
 				RecommendedControls: {
 					Label: Recommended Controls
 					Tooltip:
@@ -15618,11 +15812,14 @@ Mods: {
 						Turning this on manually applies the full preset:
 						Quick Heal / Estus Flask: R
 						Quick Mana / Cerulean Tear: F
-						Inventory: Q
+						Inventory: Tab
 						Dodge Roll: Left Shift
 						Auto Select: Left Alt
 						Quick Mount: G
 						2nd Slot: Right Click
+						Weapon Ability: Q
+						Armor / Ring Ability: V
+						Minimap Style: N
 						'''
 				}
 			}
@@ -15647,6 +15844,16 @@ Mods: {
 		}
 
 		Achievements: {
+			EndingFirstDawn: {
+				FriendlyName: The First Dawn
+				Description: Finish the Undying Sun and defeat Zahir in the new world.
+			}
+
+			EndingLastPallbearer: {
+				FriendlyName: The Last Pallbearer
+				Description: Let the Undying Sun go out and lay every soul to rest.
+			}
+
 			ChallengerEternalCrystalAchievement: {
 				FriendlyName: Give Me Crystal!
 				Description: Find cosmic crystal lizard.
@@ -15760,7 +15967,7 @@ Mods: {
 
 			SlayerHunter: {
 				FriendlyName: Hunting Time
-				Description: Defeat the Hunter, the ferocious great vulture of the desert, the strongest of the Three Wings.
+				Description: Defeat the Hunter, the ferocious great vulture of the desert, the strongest of the Dawnborn.
 			}
 
 			ExploreWifeRescured: {
@@ -15770,12 +15977,12 @@ Mods: {
 
 			SlayerMachine: {
 				FriendlyName: Flooded Gears
-				Description: Defeat the Machine, the ancient keeper of the forgotten Machine Temple.
+				Description: Defeat the Machine, locked away in the temple of the Moon Tribe.
 			}
 
 			SlayerTriad: {
 				FriendlyName: Triple Attack
-				Description: Defeat the Triad, the eyes of death constantly observing the world from their giant shrine of glass.
+				Description: Defeat the Triad in the glass temple that was built to hold them.
 			}
 
 			SlayerAttraidies: {
@@ -15795,22 +16002,22 @@ Mods: {
 
 			SlayerKraken: {
 				FriendlyName: Water Master
-				Description: Defeat Water Fiend Kraken, the water god resting in fungal caverns.
+				Description: Defeat Kraken, the water god resting in fungal caverns.
 			}
 
 			SlayerLich: {
 				FriendlyName: Earth Master
-				Description: Defeat Earth Fiend Lich, the god of earth and necromancy, in his terrifying lair.
+				Description: Defeat Nahdir, the god of earth and necromancy, in his terrifying lair.
 			}
 
 			SlayerMarilith: {
-				FriendlyName: Fire Master
-				Description: Defeat Fire Fiend Marilith, the demonic fire goddess from the abyss.
+				FriendlyName: The Undying Sun
+				Description: Defeat Layla, Mother of the Undying Sun, goddess of the void.
 			}
 
 			SlayerWitchking: {
-				FriendlyName: Bane of Humanity
-				Description: Defeat the Witchking, a fallen king who has become a wraith wandering in the dark depths.
+				FriendlyName: The Willing Exile
+				Description: Defeat Mihran, who gave his kingdom to the gods.
 			}
 
 			SlayerOccultist: {
@@ -15818,19 +16025,19 @@ Mods: {
 				Description: Defeat the Grand Occultist of Oolacile, a powerful sorcerer from the distant, ruined land of Oolacile.
 			}
 
-			SlayerArtorias: {
-				FriendlyName: A Mighty Knight
-				Description: Defeat Artorias, the great knight of Izalith, waiting in the ruins of the city.
+			SlayerKhalid: {
+				FriendlyName: The Third Pallbearer
+				Description: Defeat Khalid, waiting in the Lost Ruins.
 			}
 
 			SlayerBlight: {
 				FriendlyName: ???
-				Description: Defeat Blight, a strange entity from the abyss on the surface of the Frozen Ocean.
+				Description: Defeat the Godswarm, a strange entity from the abyss on the surface of the Frozen Ocean.
 			}
 
 			SlayerSeath: {
-				FriendlyName: End of Immortality
-				Description: Defeath Seath the Scaleless, the great undead dragon in search of immortality.
+				FriendlyName: Shattered Crystal
+				Description: Defeat Varaq, the Sleepless Scholar, and break the Reliquary Crystals.
 			}
 
 			SlayerWyvernShadow: {
@@ -15849,8 +16056,8 @@ Mods: {
 			}
 
 			SlayerGwyn: {
-				FriendlyName: The First Flame
-				Description: Defeat Gwyn.
+				FriendlyName: Lord of the First Dawn
+				Description: Defeat Zahir, Lord of the First Dawn.
 			}
 		}
 

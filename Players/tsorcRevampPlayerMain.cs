@@ -30,7 +30,7 @@ using tsorcRevamp.Content.Items.Accessories.Other;
 using tsorcRevamp.Content.Items.Ammo;
 using tsorcRevamp.Content.Items.Armor;
 using tsorcRevamp.Content.Items.Armor.Melee;
-using tsorcRevamp.Content.Items.Armor.Melee.ArtoriasSet;
+using tsorcRevamp.Content.Items.Armor.Melee.KhalidSet;
 using tsorcRevamp.Content.Items.Armor.Ranged;
 using tsorcRevamp.Content.Items.Armor.Ranged.KrakenSet;
 using tsorcRevamp.Content.Items.Armor.Summon;
@@ -45,10 +45,12 @@ using tsorcRevamp.Content.Items.VanillaItems;
 using tsorcRevamp.Content.Items.VanillaItems.Summoner;
 using tsorcRevamp.Content.Items.Weapons.Magic;
 using tsorcRevamp.Content.Items.Weapons.Magic.Runeterra;
+using tsorcRevamp.Content.Items.Weapons.Magic.Runeterra.Ahri;
 using tsorcRevamp.Content.Items.Weapons.Magic.Wands;
 using tsorcRevamp.Content.Items.Weapons.Melee.Axes;
 using tsorcRevamp.Content.Items.Weapons.Melee.Broadswords;
 using tsorcRevamp.Content.Items.Weapons.Melee.Runeterra;
+using tsorcRevamp.Content.Items.Weapons.Melee.Runeterra.Yasuo;
 using tsorcRevamp.Content.Items.Weapons.Melee.Runeterra.Yasuo.Buffs;
 using tsorcRevamp.Content.Items.Weapons.Melee.Spears;
 using tsorcRevamp.Content.Items.Weapons.Melee.Spears.PilgrimSpontoon;
@@ -1161,14 +1163,14 @@ namespace tsorcRevamp
 
             return startingItems;
         }
-        private const int ArtoriasAbysswalkerPoiseDuration = 3 * 60;
-        private const int ArtoriasAbysswalkerPoiseCooldown = 5 * 60;
-        private const int ArtoriasAbysswalkerMeleeCounter = 1;
-        private const int ArtoriasAbysswalkerMagicCounter = 2;
+        private const int KhalidAbysswalkerPoiseDuration = 3 * 60;
+        private const int KhalidAbysswalkerPoiseCooldown = 5 * 60;
+        private const int KhalidAbysswalkerMeleeCounter = 1;
+        private const int KhalidAbysswalkerMagicCounter = 2;
 
-        public void TryGrantArtoriasAbysswalkerPoise()
+        public void TryGrantKhalidAbysswalkerPoise()
         {
-            if (!ArtoriasAbysswalker || !isDodging || Player.HasBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>()) || Player.HasBuff(ModContent.BuffType<ArtoriasAbysswalkerPoiseCooldown>()))
+            if (!KhalidAbysswalker || !isDodging || Player.HasBuff(ModContent.BuffType<KhalidAbysswalkerPoise>()) || Player.HasBuff(ModContent.BuffType<KhalidAbysswalkerPoiseCooldown>()))
             {
                 return;
             }
@@ -1194,8 +1196,8 @@ namespace tsorcRevamp
                 return;
             }
 
-            Player.AddBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>(), ArtoriasAbysswalkerPoiseDuration);
-            Player.AddBuff(ModContent.BuffType<ArtoriasAbysswalkerPoiseCooldown>(), ArtoriasAbysswalkerPoiseCooldown);
+            Player.AddBuff(ModContent.BuffType<KhalidAbysswalkerPoise>(), KhalidAbysswalkerPoiseDuration);
+            Player.AddBuff(ModContent.BuffType<KhalidAbysswalkerPoiseCooldown>(), KhalidAbysswalkerPoiseCooldown);
             SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.6f, Pitch = -0.35f }, Player.Center);
 
             for (int i = 0; i < 24; i++)
@@ -1205,30 +1207,30 @@ namespace tsorcRevamp
             }
         }
 
-        private bool CanSpendArtoriasAbysswalkerPoise(DamageClass damageType)
+        private bool CanSpendKhalidAbysswalkerPoise(DamageClass damageType)
         {
-            return ArtoriasAbysswalker && Player.HasBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>()) && (damageType == DamageClass.Melee || damageType == DamageClass.MeleeNoSpeed || damageType == DamageClass.Magic);
+            return KhalidAbysswalker && Player.HasBuff(ModContent.BuffType<KhalidAbysswalkerPoise>()) && (damageType == DamageClass.Melee || damageType == DamageClass.MeleeNoSpeed || damageType == DamageClass.Magic);
         }
 
-        private void SpendArtoriasAbysswalkerPoise(NPC target, NPC.HitInfo hit)
+        private void SpendKhalidAbysswalkerPoise(NPC target, NPC.HitInfo hit)
         {
-            if (ArtoriasAbysswalkerCounterType == 0 || !Player.HasBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>()))
+            if (KhalidAbysswalkerCounterType == 0 || !Player.HasBuff(ModContent.BuffType<KhalidAbysswalkerPoise>()))
             {
                 return;
             }
 
-            Player.ClearBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>());
+            Player.ClearBuff(ModContent.BuffType<KhalidAbysswalkerPoise>());
             Player.noKnockback = true;
             Player.immune = true;
             Player.SetImmuneTimeForAllTypes(18);
 
             tsorcRevampStaminaPlayer staminaPlayer = Player.GetModPlayer<tsorcRevampStaminaPlayer>();
-            float staminaRestored = staminaPlayer.staminaResourceMax2 * ArtoriasOfTheAbyssHelm.PoiseStaminaRestore / 100f;
+            float staminaRestored = staminaPlayer.staminaResourceMax2 * KhalidOfTheAbyssHelm.PoiseStaminaRestore / 100f;
             staminaPlayer.RestoreStamina(staminaRestored, Utilities.Balance.BalanceLog.StaminaFromAbysswalkerPoise);
 
             if (Main.myPlayer == Player.whoAmI)
             {
-                if (ArtoriasAbysswalkerCounterType == ArtoriasAbysswalkerMeleeCounter)
+                if (KhalidAbysswalkerCounterType == KhalidAbysswalkerMeleeCounter)
                 {
                     Vector2 velocity = Player.DirectionTo(target.Center);
                     if (velocity == Vector2.Zero)
@@ -1236,17 +1238,17 @@ namespace tsorcRevamp
                         velocity = new Vector2(Player.direction, 0);
                     }
                     velocity.Normalize();
-                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center - velocity * 24f, velocity * 14f, ModContent.ProjectileType<ArtoriasAbyssSlash>(), (int)Player.GetTotalDamage(DamageClass.Melee).ApplyTo(hit.SourceDamage * 0.55f), 4f, Player.whoAmI, velocity.ToRotation());
+                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center - velocity * 24f, velocity * 14f, ModContent.ProjectileType<KhalidAbyssSlash>(), (int)Player.GetTotalDamage(DamageClass.Melee).ApplyTo(hit.SourceDamage * 0.55f), 4f, Player.whoAmI, velocity.ToRotation());
                 }
-                else if (ArtoriasAbysswalkerCounterType == ArtoriasAbysswalkerMagicCounter)
+                else if (KhalidAbysswalkerCounterType == KhalidAbysswalkerMagicCounter)
                 {
-                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, Vector2.Zero, ModContent.ProjectileType<ArtoriasAbyssShockwave>(), (int)Player.GetTotalDamage(DamageClass.Magic).ApplyTo(hit.SourceDamage * 0.45f), 5f, Player.whoAmI);
-                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, new Vector2(-9f, 0f), ModContent.ProjectileType<ArtoriasAbyssSlash>(), (int)Player.GetTotalDamage(DamageClass.Magic).ApplyTo(hit.SourceDamage * 0.25f), 3f, Player.whoAmI, MathHelper.Pi, 1f);
-                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, new Vector2(9f, 0f), ModContent.ProjectileType<ArtoriasAbyssSlash>(), (int)Player.GetTotalDamage(DamageClass.Magic).ApplyTo(hit.SourceDamage * 0.25f), 3f, Player.whoAmI, 0f, 1f);
+                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, Vector2.Zero, ModContent.ProjectileType<KhalidAbyssShockwave>(), (int)Player.GetTotalDamage(DamageClass.Magic).ApplyTo(hit.SourceDamage * 0.45f), 5f, Player.whoAmI);
+                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, new Vector2(-9f, 0f), ModContent.ProjectileType<KhalidAbyssSlash>(), (int)Player.GetTotalDamage(DamageClass.Magic).ApplyTo(hit.SourceDamage * 0.25f), 3f, Player.whoAmI, MathHelper.Pi, 1f);
+                    Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, new Vector2(9f, 0f), ModContent.ProjectileType<KhalidAbyssSlash>(), (int)Player.GetTotalDamage(DamageClass.Magic).ApplyTo(hit.SourceDamage * 0.25f), 3f, Player.whoAmI, 0f, 1f);
                 }
             }
 
-            ArtoriasAbysswalkerCounterType = 0;
+            KhalidAbysswalkerCounterType = 0;
             SoundEngine.PlaySound(SoundID.Item117 with { Volume = 0.55f, Pitch = -0.25f }, target.Center);
         }
         public static float AmmoReservationRangedCritDamage = 10f;
@@ -1260,19 +1262,19 @@ namespace tsorcRevamp
                 modifiers.HideCombatText(); //CustomCombatText displays a customizable combat text instead
             }
             modifiers.CritDamage.Flat += JaggedFlatCritDmgBonus;
-            if (SmoughAttackSpeedReduction)
+            if (GravebearerAttackSpeedReduction)
             {
                 modifiers.SetCrit();
-                modifiers.CritDamage -= SmoughArmor.BadCritDmg / 100f;
+                modifiers.CritDamage -= GravebearerArmor.BadCritDmg / 100f;
             }
-            if (CanUseItemsWhileDodging && !ArtoriasAbysswalker && isDodging && (modifiers.DamageType == DamageClass.Melee || modifiers.DamageType == DamageClass.MeleeNoSpeed))
+            if (CanUseItemsWhileDodging && !KhalidAbysswalker && isDodging && (modifiers.DamageType == DamageClass.Melee || modifiers.DamageType == DamageClass.MeleeNoSpeed))
             {
-                modifiers.FinalDamage += ArtoriasHelmet.DmgMultWhileRolling;
+                modifiers.FinalDamage += KhalidHelmet.DmgMultWhileRolling;
             }
-            if (CanSpendArtoriasAbysswalkerPoise(modifiers.DamageType))
+            if (CanSpendKhalidAbysswalkerPoise(modifiers.DamageType))
             {
-                modifiers.FinalDamage += ArtoriasOfTheAbyssHelm.PoiseDamage / 100f;
-                ArtoriasAbysswalkerCounterType = modifiers.DamageType == DamageClass.Magic ? ArtoriasAbysswalkerMagicCounter : ArtoriasAbysswalkerMeleeCounter;
+                modifiers.FinalDamage += KhalidOfTheAbyssHelm.PoiseDamage / 100f;
+                KhalidAbysswalkerCounterType = modifiers.DamageType == DamageClass.Magic ? KhalidAbysswalkerMagicCounter : KhalidAbysswalkerMeleeCounter;
             }
             if (Player.GetModPlayer<tsorcRevampPlayer>().NoDamageSpread)
             {
@@ -1318,7 +1320,7 @@ namespace tsorcRevamp
             LastAttackedNPCIndex = target.whoAmI;
             timeSinceLastAttacked = 0;
 
-            if (SmoughAttackSpeedReduction)
+            if (GravebearerAttackSpeedReduction)
             {
                 if (modifiers.DamageType == DamageClass.SummonMeleeSpeed)
                 {
@@ -1349,16 +1351,16 @@ namespace tsorcRevamp
                 timeSinceLastAttacked = 0;
             }
 
-            if (SmoughAttackSpeedReduction && modifiers.DamageType == DamageClass.SummonMeleeSpeed)
+            if (GravebearerAttackSpeedReduction && modifiers.DamageType == DamageClass.SummonMeleeSpeed)
             {
                 if (!ProjectileID.Sets.IsAWhip[proj.type])
                 {
                     modifiers.SetCrit();
                 }
             }
-            if (CanUseItemsWhileDodging && !ArtoriasAbysswalker && isDodging && (proj.type == ProjectileID.NebulaBlaze2) && Player.HeldItem.type == ModContent.ItemType<YianBlade>())
+            if (CanUseItemsWhileDodging && !KhalidAbysswalker && isDodging && (proj.type == ProjectileID.NebulaBlaze2) && Player.HeldItem.type == ModContent.ItemType<YianBlade>())
             {
-                modifiers.FinalDamage -= ArtoriasHelmet.DmgMultWhileRolling;
+                modifiers.FinalDamage -= KhalidHelmet.DmgMultWhileRolling;
             }
             if (((proj.type == ProjectileID.MoonlordArrow) || (proj.type == ProjectileID.MoonlordArrowTrail)) && Player.HeldItem.type == ModContent.ItemType<CernosPrime>())
             {
@@ -1387,7 +1389,7 @@ namespace tsorcRevamp
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SpendArtoriasAbysswalkerPoise(target, hit);
+            SpendKhalidAbysswalkerPoise(target, hit);
             if (PhoenixSkull && Player.HasBuff(ModContent.BuffType<PhoenixRebirthBuff>()) && (int)(Content.Items.Accessories.Defensive.PhoenixSkull.LifeSteal * damageDone / 100f) > 0)
             {
                 Player.HealEffect((int)(Content.Items.Accessories.Defensive.PhoenixSkull.LifeSteal * damageDone / 100f));
@@ -1644,27 +1646,34 @@ namespace tsorcRevamp
             {
                 ToggleStorage();
             }
-            if (tsorcRevamp.reflectionShiftKey.JustPressed)
+
+            // V uses the Wolf Ring if one is worn (WolfRingPlayer), otherwise the armor set's double-tap power.
+            bool useArmorPower = tsorcRevamp.armorAbility.JustReleased && !Player.GetModPlayer<WolfRingPlayer>().Equipped;
+
+            // A controller has one button for both (L3): the weapon's ability, or the armor's if the weapon has none.
+            if (tsorcRevamp.specialAbility.JustReleased && PlayerInput.UsingGamepad)
             {
-                if (ReflectionShiftEnabled)
+                int heldType = Player.HeldItem.type;
+                bool weaponHasAbility = heldType == ModContent.ItemType<PlasmaWhirlwind>()
+                    || heldType == ModContent.ItemType<Nightbringer>()
+                    || heldType == ModContent.ItemType<OrbOfSpirituality>()
+                    || heldType == ModContent.ItemType<ToxicShot>()
+                    || heldType == ModContent.ItemType<AlienGun>()
+                    || heldType == ModContent.ItemType<OmegaSquadRifle>()
+                    || Player.GetModPlayer<RuneterraGauntletPlayer>().CanUseTurboboost();
+
+                if (!weaponHasAbility)
                 {
-                    if (Player.controlUp)
-                    {
-                        ReflectionShiftState.Y = -1;
-                    }
-                    if (Player.controlLeft)
-                    {
-                        ReflectionShiftState.X = -1;
-                    }
-                    if (Player.controlRight)
-                    {
-                        ReflectionShiftState.X = 1;
-                    }
-                    if (Player.controlDown)
-                    {
-                        ReflectionShiftState.Y = 1;
-                    }
+                    useArmorPower = true;
                 }
+            }
+
+            if (useArmorPower && !Player.dead)
+            {
+                // Same call vanilla makes for the double-tap, so its own sets (Vortex, Forbidden) work too.
+                // It ignores any direction but the one picked in settings: 0 = down, 1 = up.
+                int setBonusDirection = Main.ReversedUpDownArmorSetBonuses.ToInt();
+                Player.KeyDoubleTap(setBonusDirection);
             }
         }
 
@@ -1677,11 +1686,11 @@ namespace tsorcRevamp
         {
             SpawnHitBloodBurst(info);
 
-            if (Player.HasBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>()))
+            if (Player.HasBuff(ModContent.BuffType<KhalidAbysswalkerPoise>()))
             {
-                Player.ClearBuff(ModContent.BuffType<ArtoriasAbysswalkerPoise>());
-                Player.AddBuff(ModContent.BuffType<ArtoriasAbysswalkerPoiseCooldown>(), ArtoriasAbysswalkerPoiseCooldown);
-                ArtoriasAbysswalkerCounterType = 0;
+                Player.ClearBuff(ModContent.BuffType<KhalidAbysswalkerPoise>());
+                Player.AddBuff(ModContent.BuffType<KhalidAbysswalkerPoiseCooldown>(), KhalidAbysswalkerPoiseCooldown);
+                KhalidAbysswalkerCounterType = 0;
             }
             if (manaShield == 1)
             {

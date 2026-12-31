@@ -23,6 +23,8 @@ using tsorcRevamp.Content.Items.Potions;
 using tsorcRevamp.Content.Items.Potions.RadiantLifegem;
 using tsorcRevamp.Content.Projectiles.Enemy;
 using tsorcRevamp.NPCs.Bosses.SuperHardMode.Fiends;
+using tsorcRevamp.NPCs.Bosses.SuperHardMode.Kraken;
+using tsorcRevamp.NPCs.Bosses.SuperHardMode.Nahdir;
 using tsorcRevamp.NPCs.Runeterra;
 using tsorcRevamp.Utilities;
 
@@ -84,7 +86,7 @@ namespace tsorcRevamp
          * Adding custom stats:
          * To customize the stats of a spawned NPC, add this line below your event line
          * '[Event Name].SetCustomStats(Health, Defense, Damage);'
-         * An example of this is below ArtoriasEvent, giving the spawned Artorias dramatically weakened stats
+         * An example of this is below KhalidEvent, giving the spawned Khalid dramatically weakened stats
          * * Note: The damage stat here can not change the projectile damage for enemies, since the damage of each projectile is hardcoded independent of their true stats. 
          * That value MUST be changed via scripting instead, through the NPC's public damage fields in a custom action.
          * 
@@ -158,6 +160,7 @@ namespace tsorcRevamp
             EoC,
             EoW1,
             DefiledDemon,
+            // These identifiers are persisted in worlds and map event overrides for Nahdir.
             LichKing,
             LichKingRemix,
             TheHunter,
@@ -195,7 +198,7 @@ namespace tsorcRevamp
             BlightFight,
             DarkCloudPyramidFight,
             DarkCloudEventRemix,
-            ArtoriasFight,
+            KhalidFight,
             BlackKnightCity,
             //ExampleHarpySwarm,
             //ExampleNoNPCScriptEvent,
@@ -368,11 +371,11 @@ namespace tsorcRevamp
 
             ScriptedEvent Lunatic = new ScriptedEvent(new Vector2(171, 210), 40, NPCID.CultistBoss, 15, false, true, true, LangUtils.GetTextValue("Events.Lunatic"), Color.Cyan, false, RemixMapCondition);
             Lunatic.SetCustomDrops(new List<int>() { ItemID.CelestialSigil }, new List<int>() {1});
-            //LICH KING
-            ScriptedEvent LichKing = new ScriptedEvent(new Vector2(364, 1897), 40, ModContent.NPCType<EarthFiendLich>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.LichKing"), Color.Gold, false, OnlyAdventureMapCondition);
+            // Nahdir
+            ScriptedEvent nahdirEvent = new ScriptedEvent(new Vector2(364, 1897), 40, ModContent.NPCType<Nahdir>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Nahdir"), Color.Gold, false, OnlyAdventureMapCondition);
 
-            //LICH KING REMIX !!
-            ScriptedEvent LichKingRemix = new ScriptedEvent(new Vector2(3152, 1685), 40, ModContent.NPCType<EarthFiendLich>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.LichKing"), Color.Gold, false, RemixMapCondition);
+            // Nahdir on the Remix map
+            ScriptedEvent nahdirRemixEvent = new ScriptedEvent(new Vector2(3152, 1685), 40, ModContent.NPCType<Nahdir>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Nahdir"), Color.Gold, false, RemixMapCondition);
 
             //THE HUNTER
             ScriptedEvent TheHunter = new ScriptedEvent(new Vector2(296, 1560), 36, ModContent.NPCType<NPCs.Bosses.Birds.TheHunter>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Hunter"), Color.DarkGreen, false);
@@ -457,7 +460,7 @@ namespace tsorcRevamp
             ScriptedEvent PrimeEvent = new ScriptedEvent(new Vector2(5090, 1103), 75, ModContent.NPCType<NPCs.Bosses.PrimeV2.PrimeIntro>(), DustID.RedTorch, false, false, true, LangUtils.GetTextValue("Events.TheMachine"), Color.Gray, false, PrimeCustomCondition);
 
             //KRAKEN
-            ScriptedEvent KrakenEvent = new ScriptedEvent(new Vector2(1821, 1702), 30, ModContent.NPCType<WaterFiendKraken>(), DustID.MagicMirror, true, true, true, LangUtils.GetTextValue("Events.WaterFiendKraken"), Color.Blue, false, SuperHardModeCustomCondition);
+            ScriptedEvent KrakenEvent = new ScriptedEvent(new Vector2(1821, 1702), 30, ModContent.NPCType<Kraken>(), DustID.MagicMirror, true, true, true, LangUtils.GetTextValue("Events.Kraken"), Color.Blue, false, SuperHardModeCustomCondition);
 
             //GWYN's TOMB VISIONS
             ScriptedEvent GwynsTombEvent = new ScriptedEvent(new Vector2(670, 1164), 150, ModContent.NPCType<NPCs.Special.GwynBossVision>(), DustID.RedTorch, false, true, true, LangUtils.GetTextValue("Events.GwynTombVisions"), default, false, GwynsTombVisionCustomCondition);
@@ -497,9 +500,9 @@ namespace tsorcRevamp
             //DARK CLOUD REMIX !!
             ScriptedEvent DarkCloudEventRemix = new ScriptedEvent(new Vector2(6500, 1858), 50, ModContent.NPCType<NPCs.Bosses.SuperHardMode.DarkCloud>(), DustID.ShadowbeamStaff, true, true, true, LangUtils.GetTextValue("Events.DarkCloud"), Color.LightCyan, false, RemixMapConditionSHM);
 
-            //ARTORIAS
-            ScriptedEvent ArtoriasEvent = new ScriptedEvent(new Vector2(5344, 1692), 15, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Artorias"), Color.Gold, false, SuperHardModeCustomCondition);
-            //ArtoriasEvent.SetCustomDrops(new List<int>() { ItemID.RodofDiscord, ModContent.ItemType<Items.DestructionElement>() }, new List<int>() { 1, 4 });
+            //KHALID
+            ScriptedEvent KhalidEvent = new ScriptedEvent(new Vector2(5344, 1692), 15, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>(), DustID.GoldFlame, true, true, true, LangUtils.GetTextValue("Events.Khalid"), Color.Gold, false, SuperHardModeCustomCondition);
+            //KhalidEvent.SetCustomDrops(new List<int>() { ItemID.RodofDiscord, ModContent.ItemType<Items.DestructionElement>() }, new List<int>() { 1, 4 });
 
             //BLACK KNIGHT IN FORGOTTEN CITY
             ScriptedEvent BlackKnightCity = new ScriptedEvent(new Vector2(4508, 1745), 20, ModContent.NPCType<NPCs.Invaders.BlackKnight>(), DustID.ShadowbeamStaff, true, true, true, LangUtils.GetTextValue("Events.BlackKnight"), Color.Purple, false, default, BlackKnightCustomAction);
@@ -642,7 +645,7 @@ namespace tsorcRevamp
             List<Vector2> BridgeAmbush1EnemyLocations = new List<Vector2>() { new Vector2(4593, 858), new Vector2(4640, 858), new Vector2(4643f, 841), new Vector2(4588f, 858) };
             ScriptedEvent BridgeAmbush1 = new ScriptedEvent(new Vector2(4615, 852), 6, BridgeAmbush1EnemyTypeList, BridgeAmbush1EnemyLocations, DustID.Cloud, true, false, false, LangUtils.GetTextValue("Events.BridgeAmbush1"), Color.Red, false, PostEoWCustomCondition, null);
 
-            //LOTHRIC AMBUSH 1 - IN ROOM BELOW ARTORIAS BOSS FIGHT ROOM, APPROACHING JUNGLE PYRAMID FROM FORGOTTEN CITY
+            //LOTHRIC AMBUSH 1 - IN ROOM BELOW KHALID BOSS FIGHT ROOM, APPROACHING JUNGLE PYRAMID FROM FORGOTTEN CITY
             List<int> LothricAmbush1EnemyTypeList = new List<int>() { ModContent.NPCType<NPCs.Enemies.Lothric.LothricKnight>(), ModContent.NPCType<NPCs.Enemies.Lothric.LothricSpearKnight>() };
             List<Vector2> LothricAmbush1EnemyLocations = new List<Vector2>() { new Vector2(5148, 1757), new Vector2(5197, 1757) };
             ScriptedEvent LothricAmbush1 = new ScriptedEvent(new Vector2(5173, 1750), 6, LothricAmbush1EnemyTypeList, LothricAmbush1EnemyLocations, DustID.DungeonWater, true, false, false, LangUtils.GetTextValue("Events.LothricAmbush1"), Color.Red, false, PreMechCustomCondition, null);
@@ -828,8 +831,8 @@ namespace tsorcRevamp
                 {ScriptedEventType.EoC, EoCEvent},
                 {ScriptedEventType.EoW1, EoW1Event},
                 {ScriptedEventType.DefiledDemon, DefiledDemon},
-                {ScriptedEventType.LichKing, LichKing},
-                {ScriptedEventType.LichKingRemix, LichKingRemix},
+                {ScriptedEventType.LichKing, nahdirEvent},
+                {ScriptedEventType.LichKingRemix, nahdirRemixEvent},
                 {ScriptedEventType.TheHunter, TheHunter},
                 {ScriptedEventType.TheRage, TheRage},
                 {ScriptedEventType.AODE, AODE},
@@ -865,7 +868,7 @@ namespace tsorcRevamp
                 {ScriptedEventType.BlightFight, BlightEvent},
                 {ScriptedEventType.DarkCloudPyramidFight, DarkCloudEvent},
                 {ScriptedEventType.DarkCloudEventRemix, DarkCloudEventRemix},
-                {ScriptedEventType.ArtoriasFight, ArtoriasEvent},
+                {ScriptedEventType.KhalidFight, KhalidEvent},
                 {ScriptedEventType.BlackKnightCity, BlackKnightCity},
                 //{ScriptedEventType.ExampleHarpySwarm, ExampleHarpySwarm},
                 //{ScriptedEventType.ExampleNoNPCScriptEvent, ExampleNoNPCScriptEvent},
@@ -1898,9 +1901,13 @@ namespace tsorcRevamp
                     ScriptedEventType scriptedEventOut;
                     string eventTypeString = eventTypeStrings[i];
 
-                    // The Grand Occultist events were saved under their old enum names; map them to the renamed
+                    // Renamed events were saved under their old enum names; map them to the renamed
                     // members so existing worlds keep their "already triggered" flag.
-                    if (eventTypeString == "AbysmalOolacileSorcererFight")
+                    if (eventTypeString == "ArtoriasFight")
+                    {
+                        eventTypeString = nameof(ScriptedEventType.KhalidFight);
+                    }
+                    else if (eventTypeString == "AbysmalOolacileSorcererFight")
                     {
                         eventTypeString = nameof(ScriptedEventType.GrandOccultistFight);
                     }
@@ -3773,7 +3780,7 @@ namespace tsorcRevamp
         //Whether it has been killed
         public bool killed;
 
-        //Set when the placed NPC hands its fight to other NPCs (the Golem to Ornstein and Smough). While it returns true the
+        //Set when the placed NPC hands its fight to other NPCs (the Golem to Alaudeen and Tariq). While it returns true the
         //event keeps running without the original; a successor whose global NPC carries this event completes it in OnKill.
         public Func<bool> FightContinues;
 

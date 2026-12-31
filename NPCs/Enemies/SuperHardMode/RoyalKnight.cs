@@ -23,7 +23,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
     /// The Royal Knight (formerly Knight of Gwyn): a Super Hardmode elite puppet in the RoyalKnightSet armor with Angel Wings,
     /// a two-handed royal halberd and a thunder bow. Melee is Cursed Dragon's whole spear kit retuned for the halberd (thrusts,
     /// a reaping under-over, a leap, a windmill, an uppercut, a dive from the air) plus Blaidd's Moonfang Lance as the
-    /// Gilded Charge. Anti-air: Ascending Pike, Skyward Pike (Artorias's Skyward Lunge) and wing pursuit of an airborne target.
+    /// Gilded Charge. Anti-air: Ascending Pike, Skyward Pike (Khalid's Skyward Lunge) and wing pursuit of an airborne target.
     /// Ranged: Thunder Arrow, the hovering Storm Volley and, in phase two, the Grounding Shot that calls Gwyn's lightning.
     /// One phase change at 50%. Spawns naturally only in sandbox worlds (Systems/EnemySpawns.cs); Adventure Mode places it
     /// with events.
@@ -1216,7 +1216,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
         private bool _skyFromHover;
 
         /*
-         * Skyward Pike (Artorias's Skyward Lunge, retuned for the halberd and the wings).
+         * Skyward Pike (Khalid's Skyward Lunge, retuned for the halberd and the wings).
          * Hop:     ground only. Straight up, the rise solved to the target's height 10t ahead + 24px (Shadow Ninja's Front
          *          Flip solver), clamped 64..240px, gated on headroom. From the hover it skips straight to the aim.
          * Aim:     30t paused (gravity suspended), wings spread, body + halberd shake 1 -> 3px, motes converge on the point;
@@ -1640,7 +1640,7 @@ namespace tsorcRevamp.NPCs.Enemies.SuperHardMode
         }
 
         /// <summary>Swing-space rotation that draws the halberd along <paramref name="worldDirection"/> at the current facing
-        /// (Artorias's inverse of PuppetNPC.GetWeaponWorldDirection's mirrored path, no blade flip).</summary>
+        /// (Khalid's inverse of PuppetNPC.GetWeaponWorldDirection's mirrored path, no blade flip).</summary>
         private float BladeRotationToward(Vector2 worldDirection)
         {
             float worldAngle = worldDirection.ToRotation();

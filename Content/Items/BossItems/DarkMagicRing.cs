@@ -29,14 +29,14 @@ namespace tsorcRevamp.Content.Items.BossItems
 
         public override bool? UseItem(Player player)
         {
-            NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>());
+            NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>());
             return true;
         }
 
         public override bool CanUseItem(Player player)
         {
             bool canUse = true;
-            if (NPC.AnyNPCs(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Artorias>()))
+            if (NPC.AnyNPCs(ModContent.NPCType<NPCs.Bosses.SuperHardMode.Khalid>()))
             {
                 canUse = false;
             }

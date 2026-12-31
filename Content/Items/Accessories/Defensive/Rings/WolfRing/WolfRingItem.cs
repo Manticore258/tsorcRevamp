@@ -38,8 +38,8 @@ namespace tsorcRevamp.Content.Items.Accessories.Defensive.Rings.WolfRing
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            var WolfRingKey = tsorcRevamp.WolfRing.GetAssignedKeys();
-            string WolfRingString = WolfRingKey.Count > 0 ? WolfRingKey[0] : LangUtils.GetTextValue("Keybinds.Wolf Ring.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
+            var WolfRingKey = tsorcRevamp.armorAbility.GetAssignedKeys();
+            string WolfRingString = WolfRingKey.Count > 0 ? WolfRingKey[0] : LangUtils.GetTextValue("Keybinds.Armor Ability.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
             int ttindex = tooltips.FindIndex(t => t.Name == "Tooltip1");
             if (ttindex != -1)
             {

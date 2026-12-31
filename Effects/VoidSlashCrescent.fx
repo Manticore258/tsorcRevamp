@@ -1,6 +1,6 @@
 #include "PixelShaderCommon.fxh"
 
-// Abyss material for VanillaSwordArc's overlay pass (CinderOverlayStyle = Void, Artorias's melee sweeps).
+// Abyss material for VanillaSwordArc's overlay pass (CinderOverlayStyle = Void, Khalid's melee sweeps).
 // Premultiplied AlphaBlend. It is NitoReaperSweep's look (NitoReaperTrail.fx, left untouched for Nito and
 // the Echo Step phantom) re-expressed inside the crescent sprite: the sprite's alpha is the silhouette, so
 // the material can never drift off the tracked blade the way the old free-floating quad did.

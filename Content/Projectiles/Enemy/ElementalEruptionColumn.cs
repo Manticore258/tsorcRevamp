@@ -229,7 +229,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
             smokeTexture ??= ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/T_smoke_b7", AssetRequestMode.ImmediateLoad);
             noiseTexture ??= ModContent.Request<Texture2D>("tsorcRevamp/Textures/Noise/T_VFX_Noise41", AssetRequestMode.ImmediateLoad);
 
-            // Same draw contract as ArtoriasVFX.DrawEruption: the primary texture IS the quad, its source rect is the
+            // Same draw contract as KhalidVFX.DrawEruption: the primary texture IS the quad, its source rect is the
             // draw size (clamped to the texture), additive blend, 4px gameplay-pixel blocks.
             Texture2D smoke = smokeTexture.Value;
             Vector2 drawSize = Projectile.Size;

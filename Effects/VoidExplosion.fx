@@ -1,5 +1,5 @@
 // Reusable large void detonation. The caller supplies the palette, progress and pixel grid; no
-// Artorias-specific state is baked into this effect.
+// Khalid-specific state is baked into this effect.
 //
 // PrimarySampler is one selected frame of Gwyn's Descent of the Sun 5x5 explosion flipbook. It
 // supplies the entire rolling-cloud silhouette rather than a procedural circle; DetailSampler only

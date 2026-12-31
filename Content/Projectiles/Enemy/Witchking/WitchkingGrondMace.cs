@@ -15,7 +15,7 @@ using WitchkingBoss = tsorcRevamp.NPCs.Bosses.SuperHardMode.Witchking;
 namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
 {
     /// <summary>
-    /// Grond's Toll, the Witchking's phase-2 signature. The mace whirls overhead on its chain, speeding
+    /// The King's Toll, the Witchking's phase-2 signature. The mace whirls overhead on its chain, speeding
     /// up across three turns while Blight smoke thickens on the head (0–50); at tick 30 the strike point locks — the
     /// floor under the target, at most 36 tiles out — and a violet marker burns on it until the slam. Ticks 50–58 the
     /// head drops onto the mark (the only damaging window); on 58 two void shockwaves run along the floor both ways

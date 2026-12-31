@@ -47,8 +47,8 @@ namespace tsorcRevamp.Content.Items.Armor.Summon.WitchkingSet
         }
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            var WitchScreamKey = tsorcRevamp.WitchScream.GetAssignedKeys();
-            string WitchScreamString = WitchScreamKey.Count > 0 ? WitchScreamKey[0] : LangUtils.GetTextValue("Keybinds.Witchking Scream.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
+            var WitchScreamKey = tsorcRevamp.armorAbility.GetAssignedKeys();
+            string WitchScreamString = WitchScreamKey.Count > 0 ? WitchScreamKey[0] : LangUtils.GetTextValue("Keybinds.Armor Ability.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
             string ArmorSetBonusKeybind = LangUtils.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "CommonItemTooltip.UpKeybind" : "CommonItemTooltip.DownKeybind") ;
             int ttindex1 = tooltips.FindIndex(t => t.Name == "Tooltip2");
             if (ttindex1 != -1)

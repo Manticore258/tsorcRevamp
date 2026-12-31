@@ -75,13 +75,17 @@ namespace tsorcRevamp.Systems
         None,
         Npc,
         Player,
+        Point,
+        Narration,
     }
 
-    /// <summary>One speech bubble. Keys are relative to Mods.tsorcRevamp. Speaker None draws at the top of the screen.</summary>
+    /// <summary>One speech bubble. Keys are relative to Mods.tsorcRevamp. Speaker None draws at the top of the screen, Point
+    /// above a fixed world position, and Narration as plain text in the middle of the screen with no name or bubble.</summary>
     public struct CutsceneLine
     {
         public CutsceneSpeaker Speaker;
         public int SpeakerIndex;
+        public Vector2 Point;
         public string NameKey;
         public string TextKey;
 
@@ -98,6 +102,17 @@ namespace tsorcRevamp.Systems
         public static CutsceneLine FromNobody(string nameKey, string textKey)
         {
             return new CutsceneLine { Speaker = CutsceneSpeaker.None, SpeakerIndex = -1, NameKey = nameKey, TextKey = textKey };
+        }
+
+        /// <summary>For a character a scene draws itself, with no NPC behind it. The point is the top of its head.</summary>
+        public static CutsceneLine FromPoint(Vector2 headPoint, string nameKey, string textKey)
+        {
+            return new CutsceneLine { Speaker = CutsceneSpeaker.Point, SpeakerIndex = -1, Point = headPoint, NameKey = nameKey, TextKey = textKey };
+        }
+
+        public static CutsceneLine FromNarration(string textKey)
+        {
+            return new CutsceneLine { Speaker = CutsceneSpeaker.Narration, SpeakerIndex = -1, NameKey = "", TextKey = textKey };
         }
     }
 
@@ -138,6 +153,8 @@ namespace tsorcRevamp.Systems
         private const byte PacketDirectPlayer = 9;
         private const byte PacketSetSkipAllowed = 10;
         private const byte PacketStartCredits = 11;
+        private const byte PacketSetFade = 12;
+        private const byte PacketSetCue = 13;
 
         private const int BarEaseTicks = 20;
         private const float BarScreenFraction = 0.11f;
@@ -152,11 +169,23 @@ namespace tsorcRevamp.Systems
         private const int BubbleTailHeight = 12;
         private const int BubbleScreenMargin = 16;
 
+        private const int NarrationFadeTicks = 45;
+        private const float NarrationTextWidth = 560f;
+        private const float NarrationLineHeight = 30f;
+
         public static bool IsActive { get; private set; }
         public static string SceneId { get; private set; } = "";
         public static int Timer { get; private set; }
         public static int Duration { get; private set; }
         public static CutsceneFocus Focus { get; private set; }
+
+        /// <summary>A number the running script gives its current beat, and the ticks since it began. Synced, so a scene can
+        /// draw its own actors from these two alone on every machine.</summary>
+        public static int Cue { get; private set; }
+        public static int CueTimer { get; private set; }
+
+        /// <summary>The player the scene is about, or -1.</summary>
+        public static int LeadPlayer => leadPlayer;
 
         /// <summary>True when the local player is held by the running scene.</summary>
         public static bool FreezesPlayers => Freezes(Main.LocalPlayer);
@@ -199,6 +228,12 @@ namespace tsorcRevamp.Systems
         private static float zoomTo = 1f;
         private static int zoomTimer;
         private static int zoomTicks;
+
+        // Black over the world but under the bars, eased from fadeFrom to fadeTo (opacity 0-1) over fadeTicks.
+        private static float fadeFrom;
+        private static float fadeTo;
+        private static int fadeTimer;
+        private static int fadeTicks;
 
         // A focus change can glide from wherever this client's camera was, instead of cutting.
         private static Vector2 lastCameraPoint;
@@ -351,6 +386,7 @@ namespace tsorcRevamp.Systems
                 packet.Write(lineSequence);
                 packet.Write((byte)line.Speaker);
                 packet.Write((short)line.SpeakerIndex);
+                packet.WriteVector2(line.Point);
                 packet.Write(line.NameKey);
                 packet.Write(line.TextKey);
                 packet.Write(autoAdvanceTicks);
@@ -435,12 +471,33 @@ namespace tsorcRevamp.Systems
             }
         }
 
-        /// <summary>Server side: tells every client to queue its own private credits roll.</summary>
-        internal static void SendCreditsStart()
+        /// <summary>Server side: tells every client to queue its own private credits roll, or an ending's text.</summary>
+        internal static void SendCreditsStart(int delayTicks, CreditsRoll.EndingText ending)
         {
             if (Main.netMode == NetmodeID.Server)
             {
-                NewPacket(PacketStartCredits).Send();
+                ModPacket packet = NewPacket(PacketStartCredits);
+                packet.Write(delayTicks);
+                packet.Write((byte)ending);
+                packet.Send();
+            }
+        }
+
+        public static void SetCue(int cue)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient || !IsActive)
+            {
+                return;
+            }
+
+            Cue = cue;
+            CueTimer = 0;
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                ModPacket packet = NewPacket(PacketSetCue);
+                packet.Write((short)cue);
+                packet.Send();
             }
         }
 
@@ -457,6 +514,25 @@ namespace tsorcRevamp.Systems
             {
                 ModPacket packet = NewPacket(PacketSetZoom);
                 packet.Write(targetZoom);
+                packet.Write(easeTicks);
+                packet.Send();
+            }
+        }
+
+        /// <summary>Eases the world to black (1) or back to clear (0), for cuts between distant shots. Ends with the scene.</summary>
+        public static void SetFade(float targetOpacity, int easeTicks)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient || !IsActive)
+            {
+                return;
+            }
+
+            BeginFade(targetOpacity, easeTicks);
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                ModPacket packet = NewPacket(PacketSetFade);
+                packet.Write(targetOpacity);
                 packet.Write(easeTicks);
                 packet.Send();
             }
@@ -487,6 +563,7 @@ namespace tsorcRevamp.Systems
                     {
                         Speaker = (CutsceneSpeaker)reader.ReadByte(),
                         SpeakerIndex = reader.ReadInt16(),
+                        Point = reader.ReadVector2(),
                         NameKey = reader.ReadString(),
                         TextKey = reader.ReadString(),
                     };
@@ -522,7 +599,16 @@ namespace tsorcRevamp.Systems
                     break;
 
                 case PacketStartCredits:
-                    CreditsRoll.Queue(CreditsRoll.AfterBossDelayTicks);
+                {
+                    int delayTicks = reader.ReadInt32();
+                    CreditsRoll.EndingText ending = (CreditsRoll.EndingText)reader.ReadByte();
+                    CreditsRoll.Queue(delayTicks, ending);
+                    break;
+                }
+
+                case PacketSetCue:
+                    Cue = reader.ReadInt16();
+                    CueTimer = 0;
                     break;
 
                 case PacketSetZoom:
@@ -530,6 +616,14 @@ namespace tsorcRevamp.Systems
                     float targetZoom = reader.ReadSingle();
                     int easeTicks = reader.ReadInt32();
                     BeginZoom(targetZoom, easeTicks);
+                    break;
+                }
+
+                case PacketSetFade:
+                {
+                    float targetOpacity = reader.ReadSingle();
+                    int easeTicks = reader.ReadInt32();
+                    BeginFade(targetOpacity, easeTicks);
                     break;
                 }
 
@@ -667,11 +761,17 @@ namespace tsorcRevamp.Systems
             lineActive = false;
             LineFinished = false;
             SkipRequested = false;
+            Cue = 0;
+            CueTimer = 0;
             lineTimer = 0;
             zoomFrom = 1f;
             zoomTo = 1f;
             zoomTimer = 0;
             zoomTicks = 0;
+            fadeFrom = 0f;
+            fadeTo = 0f;
+            fadeTimer = 0;
+            fadeTicks = 0;
             focusEaseTimer = 0;
             focusEaseTicks = 0;
         }
@@ -701,6 +801,28 @@ namespace tsorcRevamp.Systems
             zoomTo = targetZoom;
             zoomTimer = 0;
             zoomTicks = easeTicks;
+        }
+
+        private static void BeginFade(float targetOpacity, int easeTicks)
+        {
+            fadeFrom = CurrentFade;
+            fadeTo = targetOpacity;
+            fadeTimer = 0;
+            fadeTicks = easeTicks;
+        }
+
+        private static float CurrentFade
+        {
+            get
+            {
+                if (fadeTicks <= 0)
+                {
+                    return fadeTo;
+                }
+
+                float progress = MathHelper.Clamp(fadeTimer / (float)fadeTicks, 0f, 1f);
+                return MathHelper.SmoothStep(fadeFrom, fadeTo, progress);
+            }
         }
 
         private static float CurrentZoom
@@ -972,7 +1094,9 @@ namespace tsorcRevamp.Systems
             }
 
             Timer++;
+            CueTimer++;
             zoomTimer++;
+            fadeTimer++;
             focusEaseTimer++;
 
             if (lineActive)
@@ -1041,6 +1165,19 @@ namespace tsorcRevamp.Systems
         {
             foreach (string sceneId in tag.GetList<string>("SeenCutscenes"))
             {
+                // Carry the intro flag forward so existing worlds skip the same cutscene after the rename.
+                if (sceneId == "WaterFiendKraken.Arrival")
+                {
+                    seenScenes.Add("Kraken.Arrival");
+                    continue;
+                }
+
+                if (sceneId == "OrnsmoughIntro")
+                {
+                    seenScenes.Add(NPCs.Bosses.Pallbearers.PallbearersDirector.IntroScene);
+                    continue;
+                }
+
                 seenScenes.Add(sceneId);
             }
         }
@@ -1063,6 +1200,13 @@ namespace tsorcRevamp.Systems
             if (CreditsRoll.IsShowing)
             {
                 CreditsRoll.ApplyInterfaceLayers(layers);
+
+                // Credits that start while a scene is still up darken over it, so its bars stay beneath them.
+                if (IsParticipant(Main.LocalPlayer))
+                {
+                    layers.Insert(0, new LegacyGameInterfaceLayer("tsorcRevamp: Cutscene Bars", DrawBars, InterfaceScaleType.None));
+                }
+
                 return;
             }
 
@@ -1099,7 +1243,7 @@ namespace tsorcRevamp.Systems
                     cursorLayerIndex = i;
                     layer.Active = leadNeedsCursor;
                 }
-                else if (!layer.Name.Contains("Interface Logic"))
+                else if (!layer.Name.Contains("Interface Logic") && layer.Name != PrimordialWorldSystem.FadeLayerName)
                 {
                     layer.Active = false;
                 }
@@ -1147,6 +1291,13 @@ namespace tsorcRevamp.Systems
             Rectangle topBar = new Rectangle(0, 0, Main.screenWidth, barHeight);
             Rectangle bottomBar = new Rectangle(0, Main.screenHeight - barHeight, Main.screenWidth, barHeight);
 
+            float fade = CurrentFade;
+            if (IsActive && fade > 0f)
+            {
+                Rectangle fadeArea = new Rectangle(0, 0, Main.screenWidth, Main.screenHeight);
+                Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, fadeArea, pixelSource, Color.Black * fade);
+            }
+
             Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, topBar, pixelSource, Color.Black);
             Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, bottomBar, pixelSource, Color.Black);
 
@@ -1187,6 +1338,10 @@ namespace tsorcRevamp.Systems
             else if (currentLine.Speaker == CutsceneSpeaker.Player && Main.player[currentLine.SpeakerIndex].active)
             {
                 worldPosition = Main.player[currentLine.SpeakerIndex].Top;
+            }
+            else if (currentLine.Speaker == CutsceneSpeaker.Point)
+            {
+                worldPosition = currentLine.Point;
             }
             else
             {
@@ -1247,6 +1402,54 @@ namespace tsorcRevamp.Systems
 
             if (!lineActive)
             {
+                return true;
+            }
+
+            // Narration fades in whole, and fades out again before its time is up. Next sits under it for the lead.
+            if (currentLine.Speaker == CutsceneSpeaker.Narration)
+            {
+                localTextComplete = true;
+
+                float narrationAlpha = MathHelper.Clamp(lineTimer / (float)NarrationFadeTicks, 0f, 1f);
+                if (lineAutoAdvanceTicks > 0)
+                {
+                    float fadeOut = (lineAutoAdvanceTicks - lineTimer) / (float)NarrationFadeTicks;
+                    narrationAlpha = MathHelper.Clamp(Math.Min(narrationAlpha, fadeOut), 0f, 1f);
+                }
+
+                string narration = LangUtils.GetTextValue(currentLine.TextKey);
+                string[] rows = UsefulFunctions.WrapString(narration, font, NarrationTextWidth).Trim().Split('\n');
+                float rowY = (uiHeight - rows.Length * NarrationLineHeight) * 0.5f;
+                foreach (string row in rows)
+                {
+                    string rowText = row.Trim();
+                    float rowX = (uiWidth - font.MeasureString(rowText).X) * 0.5f;
+                    Utils.DrawBorderStringFourWay(spriteBatch, font, rowText, rowX, rowY, Color.White * narrationAlpha, Color.Black * narrationAlpha, Vector2.Zero);
+                    rowY += NarrationLineHeight;
+                }
+
+                if (isLead)
+                {
+                    string advanceText = LangUtils.GetTextValue("Cutscenes.UI.Next");
+                    Vector2 advanceSize = font.MeasureString(advanceText);
+                    Vector2 advancePosition = new Vector2((uiWidth - advanceSize.X) * 0.5f, rowY + NarrationLineHeight);
+                    Rectangle advanceArea = new Rectangle((int)advancePosition.X - 6, (int)advancePosition.Y - 2, (int)advanceSize.X + 12, (int)advanceSize.Y + 4);
+                    Color advanceColor = Color.Gray;
+
+                    if (advanceArea.Contains(mousePoint))
+                    {
+                        advanceColor = Color.White;
+                        localPlayer.mouseInterface = true;
+                        if (Main.mouseLeft && Main.mouseLeftRelease)
+                        {
+                            Main.mouseLeftRelease = false;
+                            PressNext();
+                        }
+                    }
+
+                    Utils.DrawBorderStringFourWay(spriteBatch, font, advanceText, advancePosition.X, advancePosition.Y, advanceColor * narrationAlpha, Color.Black * narrationAlpha, Vector2.Zero);
+                }
+
                 return true;
             }
 

@@ -35,10 +35,10 @@ namespace tsorcRevamp.Content.Items.Accessories.Defensive.Shields
             // Greatshield "equip load": an always-on regen tax that applies whether or not you ever raise it.
             // Safe here (UpdateEquip runs before the stamina system's PostUpdateMiscEffects, same as armor);
             // do NOT move it to PostUpdateRunSpeeds, which is after the regen calc.
-            // Smough's Armor (equipped earlier in the same pass) cancels the Dragon Crest's tax.
-            bool smoughCancelsPenalty = item.type == ModContent.ItemType<DragonCrestShield>() && player.GetModPlayer<tsorcRevampPlayer>().SmoughShieldSkills;
+            // Tariq's Armor (equipped earlier in the same pass) cancels the Dragon Crest's tax.
+            bool gravebearerCancelsPenalty = item.type == ModContent.ItemType<DragonCrestShield>() && player.GetModPlayer<tsorcRevampPlayer>().GravebearerShieldSkills;
 
-            if (data.PassiveRegenPenalty > 0f && !smoughCancelsPenalty)
+            if (data.PassiveRegenPenalty > 0f && !gravebearerCancelsPenalty)
             {
                 player.GetModPlayer<tsorcRevampStaminaPlayer>().staminaResourceGainMult -= data.PassiveRegenPenalty;
             }

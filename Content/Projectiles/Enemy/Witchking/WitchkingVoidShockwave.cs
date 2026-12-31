@@ -7,7 +7,7 @@ using WitchkingBoss = tsorcRevamp.NPCs.Bosses.SuperHardMode.Witchking;
 namespace tsorcRevamp.Content.Projectiles.Enemy.Witchking
 {
     /// <summary>
-    /// Grond's Toll's floor wave: a low void shockwave that runs along the floor from the mace's impact,
+    /// The King's Toll's floor wave: a low void shockwave that runs along the floor from the mace's impact,
     /// 6 px/t for up to 30 tiles or until a wall/pit (the fire wall's ground-crawler snap). Only 32px tall: JUMPED, not
     /// rolled. Armed after a 4-tick delay so the impact dust leads the hitbox. Hits apply the void set.
     /// ai[0] = direction (+1 / -1), ai[1] = floor Y in world px. Dust-only visual.

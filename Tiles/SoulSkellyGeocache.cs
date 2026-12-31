@@ -157,7 +157,7 @@ namespace tsorcRevamp.Tiles
             //Ceiling of Red Knight event arena in Path of Ambition/Pain
             SoulSkellyList.Add(new SoulSkellyGeocache(new Rectangle(3897, 1195, 3, 3), ModContent.ItemType<PurgingStone>(), 1));
 
-            //Entrance of Artorias room, where 2 lothric event spawns
+            //Entrance of Khalid room, where 2 lothric event spawns
             SoulSkellyList.Add(new SoulSkellyGeocache(new Rectangle(5168, 1749, 3, 3), ModContent.ItemType<StrengthPotion>(), 3));
 
             //Jungle Ruins after getting hook

@@ -169,6 +169,25 @@ namespace tsorcRevamp
 
     }
 
+    /// <summary>Until The Last Pallbearer is chosen. After it the Undying Sun is gone, so Zahir has no Ember left to give.</summary>
+    public class UndyingSunBurningRule : IItemDropRuleCondition, IProvideItemConditionDescription
+    {
+        public bool CanDrop(DropAttemptInfo info)
+        {
+            return !tsorcRevampWorld.UndyingSunGone;
+        }
+
+        public bool CanShowItemDropInUI()
+        {
+            return !tsorcRevampWorld.UndyingSunGone;
+        }
+
+        public string GetConditionDescription()
+        {
+            return null;
+        }
+    }
+
     public class FirstBossKillRule : IItemDropRuleCondition, IProvideItemConditionDescription
     {
         readonly bool requireBoss;

@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameInput;
@@ -15,26 +14,32 @@ public class RuneterraGauntletPlayer : ModPlayer
 {
     public int RuneterraMinionHitSoundCooldown = 0;
     public bool Turboboost = false;
-    public int TurboboostControlsCooldown = 0; //so you don't accidentally active it while trying to adjust radius
     public int MinimumMinionCircleRadius = 150;
     public int MaximumMinionCircleRadius = 500;
     public float MinionCircleRadius = 150;
+    public const float MinionCircleResizeSpeed = 3f; // px per tick, about 2 seconds from smallest to largest
     public int CenterOfTheUniverseStardustCount = 0;
     
+    // True while a summon weapon is held, a gauntlet that can boost is carried, and its minions are out.
+    public bool CanUseTurboboost()
+    {
+        bool carryingGauntlet = Player.HasItem(ModContent.ItemType<InterstellarVesselGauntlet>()) || Player.HasItem(ModContent.ItemType<CenterOfTheUniverse>());
+        bool holdingSummonWeapon = Player.HeldItem.DamageType == DamageClass.SummonMeleeSpeed || Player.HeldItem.DamageType == DamageClass.Summon;
+        bool minionsOut = Player.HasBuff(ModContent.BuffType<InterstellarCommander>()) || Player.HasBuff(ModContent.BuffType<CenterOfTheUniverseBuff>());
+        return carryingGauntlet && holdingSummonWeapon && minionsOut;
+    }
+
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
         if (tsorcRevamp.specialAbility.JustReleased && !Player.dead)
         {
-                bool holdingControlsAndOrSummonWeapon = (Player.HasItem(ModContent.ItemType<InterstellarVesselGauntlet>()) || Player.HasItem(ModContent.ItemType<CenterOfTheUniverse>())) 
-                                                        && (Player.HeldItem.DamageType == DamageClass.SummonMeleeSpeed || Player.HeldItem.DamageType == DamageClass.Summon);
-                bool hasBuff = Player.HasBuff(ModContent.BuffType<InterstellarCommander>()) || Player.HasBuff(ModContent.BuffType<CenterOfTheUniverseBuff>());
+                bool canUseTurboboost = CanUseTurboboost();
                 bool hasBoost = Player.HasBuff(ModContent.BuffType<Turboboost>())
                                           || Player.HasBuff(ModContent.BuffType<TurboboostUniversal>());
                 bool hasCooldown = Player.HasBuff(ModContent.BuffType<TurboboostCooldown>())
                                    || Player.HasBuff(ModContent.BuffType<TurboboostUniversalCooldown>());
                 
-                if (holdingControlsAndOrSummonWeapon && hasBuff && !(Main.keyState.IsKeyDown(Keys.LeftAlt) || Main.keyState.IsKeyDown(Keys.RightAlt)) 
-                    && !hasBoost && !hasCooldown && TurboboostControlsCooldown < 0)
+                if (canUseTurboboost && !hasBoost && !hasCooldown)
                 {
                     bool hasCenterOfTheUniverse = Player.HasBuff(ModContent.BuffType<CenterOfTheUniverseBuff>());
                     
@@ -50,8 +55,7 @@ public class RuneterraGauntletPlayer : ModPlayer
                         SoundEngine.PlaySound(new SoundStyle(UsefulFunctions.RefactorableFilepath(typeof(CenterOfTheUniverseSound)) + "_BoostActivation") with { Volume = CenterOfTheUniverse.SoundVolume });
                     }
                 }
-                else if (holdingControlsAndOrSummonWeapon && hasBuff 
-                         && !(Main.keyState.IsKeyDown(Keys.LeftAlt) || Main.keyState.IsKeyDown(Keys.RightAlt)) && hasBoost)
+                else if (canUseTurboboost && hasBoost)
                 {
                     bool hasCenterOfTheUniverse = Player.HasBuff(ModContent.BuffType<CenterOfTheUniverseBuff>());
                     
@@ -72,29 +76,19 @@ public class RuneterraGauntletPlayer : ModPlayer
         }
 
 
-        if (tsorcRevamp.specialAbility.Current && !Player.dead && (Main.keyState.IsKeyDown(Keys.LeftAlt) || Main.keyState.IsKeyDown(Keys.RightAlt)) 
-                                               && (Player.HeldItem.type == ModContent.ItemType<ScorchingPoint>() 
-                                                   || Player.HeldItem.type == ModContent.ItemType<InterstellarVesselGauntlet>() 
-                                                   || Player.HeldItem.type == ModContent.ItemType<CenterOfTheUniverse>()))
+        // The circle's radius follows the cursor's distance while one of the three gauntlets is held, and stays put with
+        // any other weapon. Only the owner has a cursor; RuneterraCirclingProjectiles sends the result to everyone else.
+        int heldType = Player.HeldItem.type;
+        bool holdingGauntlet = heldType == ModContent.ItemType<ScorchingPoint>()
+            || heldType == ModContent.ItemType<InterstellarVesselGauntlet>()
+            || heldType == ModContent.ItemType<CenterOfTheUniverse>();
+        bool cursorInMenu = Main.playerInventory || Player.mouseInterface;
+        if (holdingGauntlet && !cursorInMenu && !Player.dead)
         {
-            if (Player.direction == 1)
-            {
-                MinionCircleRadius -= 1.5f;
-                if (MinionCircleRadius < MinimumMinionCircleRadius)
-                {
-                    MinionCircleRadius = MinimumMinionCircleRadius;
-                }
-            }
-            else
-            {
-                MinionCircleRadius += 1.5f;
-                if (MinionCircleRadius > MaximumMinionCircleRadius)
-                {
-                    MinionCircleRadius = MaximumMinionCircleRadius;
-                }
-            }
-            Dust.NewDustDirect(Player.Center, 10, 10, DustID.FlameBurst, 0.5f, 0.5f, 0, Color.Firebrick, 0.5f);
-            TurboboostControlsCooldown = 61; //so you don't accidentally activate Interstellar Boost when you jsut wanted to adjust the circle radius
+            float cursorDistance = Player.Center.Distance(Main.MouseWorld);
+            float targetRadius = MathHelper.Clamp(cursorDistance, MinimumMinionCircleRadius, MaximumMinionCircleRadius);
+            float radiusChange = MathHelper.Clamp(targetRadius - MinionCircleRadius, -MinionCircleResizeSpeed, MinionCircleResizeSpeed);
+            MinionCircleRadius += radiusChange;
         }
     }
 }

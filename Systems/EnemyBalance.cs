@@ -382,8 +382,8 @@ namespace tsorcRevamp.Systems
 
             Register(NPCID.Plantera, 67200, 70000);
             Register(NPCID.Golem, 90000, 100000);
-            RegisterMod("Ornstein", 78431, 78431); // authored directly: 100k removed per Master kill (x1.275); doubled 2026-11-30 to the Machine's tier
-            RegisterMod("Smough", 94118, 94118);   // authored directly: 120k removed per Master kill
+            RegisterMod("Alaudeen", 78431, 78431); // authored directly: 100k removed per Master kill (x1.275); doubled 2026-11-30 to the Machine's tier
+            RegisterMod("Tariq", 94118, 94118);   // authored directly: 120k removed per Master kill
             Register(NPCID.DukeFishron, 169000, 180000);
             Register(NPCID.HallowBoss, 198800, 200000);
 
@@ -420,15 +420,15 @@ namespace tsorcRevamp.Systems
 
             // ---- Super Hardmode (health shown is before SHM boss-count scaling, which still applies) ----
             RegisterMod("GreatRedKnight", 30000, 350000);
-            RegisterMod("EarthFiendLich", 350000, 460000);
+            RegisterMod("Nahdir", 350000, 460000);
             RegisterMod("Witchking", 170000, 200000);
             RegisterMod("FireFiendMarilith", 400000, 525000);
-            RegisterMod("WaterFiendKraken", 325000, 450000);
+            RegisterMod("Kraken", 325000, 450000);
             RegisterMod("SeathTheScalelessHead", 475000, 600000);
             RegisterMod("Blight", 300000, 450000);
             RegisterMod("AncientDemon", 300000, 300000); // a boss since 2026-12-02; base already set in AncientDemon.cs, so no multiplier
             RegisterMod("GrandOccultist", 210000, 400000); // the rebuilt Abysmal Oolacile Sorcerer
-            RegisterMod("Artorias", 250000, 500000);
+            RegisterMod("Khalid", 250000, 500000);
             RegisterMod("Chaos", 450000, 500000);
             RegisterMod("Gwyn", 750000, 1000000);
             RegisterMod("PrimeGwyn", 1500000, 1500000); // base already set in PrimeGwyn.cs, so no multiplier
@@ -548,7 +548,7 @@ namespace tsorcRevamp.Systems
             Enemy("DarkrootSentry", shm: 18000); // strong; authored 5400
             Enemy("Plaguesmith", shm: 50000); // elite; authored 8250
             // Enemy("AncientDemon", shm: 35000); // was an elite; now a boss, see the Super Hardmode boss list above
-            Enemy("Massacre", shm: 90000); // elite; authored 20000
+            Enemy("FeralBeast", shm: 90000); // elite; authored 20000
             Enemy("SerpentOfTheAbyssHead", shm: 50000); // elite; authored 24000
             Enemy("GreatBlackKnight", shm: 80000); // mini-boss; authored 50000; caster, contact damage 0
 

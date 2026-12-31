@@ -237,7 +237,7 @@ namespace tsorcRevamp.Content.Projectiles.Enemy
 
                 Vector2 portalCenter = Projectile.Bottom - new Vector2(0f, PortalSize.Y * 0.5f - 2f);
                 float phase = (Projectile.identity * 0.173f) % 1f;
-                ArtoriasVFX.DrawAbyssShardPortal(portalCenter, PortalSize, telegraph, portalOpacity, phase);
+                KhalidVFX.DrawAbyssShardPortal(portalCenter, PortalSize, telegraph, portalOpacity, phase);
             }
             return false;
         }
