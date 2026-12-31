@@ -832,10 +832,9 @@ Mods: {
 				// Loadout: Next Loadout
 				// SmartCursor: Smart Cursor
 				// MapStyle: Minimap Style
-				// WolfRing: Wolf Ring
+				// WolfRing: Wolf Ring / Armor Ability
 				// DragoonBoots: Dragoon Boots
 				// WingsOfSeath: Wings of Varaq Speed
-				// ReflectionShift: Reflection Shift
 			}
 
 			GamepadMenus: {
@@ -2334,7 +2333,7 @@ Mods: {
 					'''
 					你的惊天伟力甚至超越了时空的界限！
 					[c/ffbf00:在使用武器时也可以进行空间位移]
-					双击任意方向键或用绑定的快捷键来[c/9803fc:瞬移]
+					双击任意方向键来[c/9803fc:瞬移]
 					当瞬移时，你将短暂进入一个[c/9803fc: 完全无形的]状态
 					'''
 			}
@@ -5200,11 +5199,14 @@ Mods: {
 					Recommended Controls rebinds several keys at once to a layout built for this mod:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					The dodge roll and other mod-specific actions can be rebound via Settings: Controls.
 					''' */
 				// Heading4: The 2nd Slot
@@ -5767,11 +5769,14 @@ Mods: {
 					Enabling it saves your current controls, then applies:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					Disabling it restores the controls you previously saved
 					''' */
 				// Enabled: Recommended Controls enabled. Your previous controls have been saved.
@@ -8637,7 +8642,7 @@ Mods: {
 					{$Items.Nightbringer.Keybind1}特殊能力键{$Items.Nightbringer.Keybind2}
 					[c/ff4500:“和谐是一个用来迫使顺从的谎言”]
 					'''
-				Keybind1: 按 A+D键和
+				Keybind1: "光标处没有敌人时按 "
 				Keybind2: 键 在面前产生一道 [c/ff4500:防火墙]
 				Details:
 					'''
@@ -8725,7 +8730,7 @@ Mods: {
 					{$Items.OmegaSquadRifle.Keybind1}特殊能力键{$Items.OmegaSquadRifle.Keybind2}
 					[c/adff2f:“外面有一个蘑菇，上面有你的名字”]
 					'''
-				Keybind1: 按 A+D键和
+				Keybind1: "[c/ba55d3:侦察兵激励II] 生效或冷却期间按 "
 				Keybind2: 键 消耗魔力在光标所指位置生成一个 [c/adff2f:蘑菇弹]
 				Details:
 					'''
@@ -8831,12 +8836,11 @@ Mods: {
 					'''
 					召唤一条[c/b22222:灰烬领主]，它会向你的光标移动并向附近的敌人[c/b22222:喷火]
 					召唤围绕你旋转的[c/b22222:火球]，并伤害经过的敌人
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					[c/b22222:火球]受到 {0}% 标记伤害加成，[c/b22222:灰烬领主]只受到 {1}% 加成
 					[c/b22222:“献给符文之地的灰烬领主！”]
 					'''
-				Keybind1: "按 Alt 和 "
-				Keybind2: " 根据玩家所面对的方向来增加或缩小它们的[c/b22222:旋转半径]"
+				CircleSize: 手持此武器时，移动光标远离或靠近自己可增大或缩小它们的[c/b22222:旋转半径]
 				Details:
 					'''
 					[c/b22222:灰烬领主]本身消耗半个召唤栏，并根据召唤的[c/b22222:火球]数量进行缩放
@@ -8853,7 +8857,7 @@ Mods: {
 					'''
 					召唤一条[c/b22222:霸天龙神]，它会向你的光标移动并向附近的敌人[c/b22222:喷火]
 					召唤围绕你旋转的[c/b22222:飞船]，并伤害经过的敌人
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					[c/b22222:飞船]受到 {0}% 标记伤害加成，[c/b22222:霸天龙神]只受到 {1}% 加成
 					{$Items.InterstellarVesselGauntlet.Keybind1}Special Ability{$Items.InterstellarVesselGauntlet.Keybind2}
 					[c/7fffd4:“调整 ASOL-13 的轨迹！”]
@@ -8879,7 +8883,7 @@ Mods: {
 					'''
 					召唤一条[c/b22222:铸星龙王]，它会向你的光标移动并向附近的敌人[c/b22222:喷火]
 					召唤围绕你旋转的[c/b22222:星芒]，并伤害经过的敌人
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					[c/b22222:星芒]受到 {0}% 标记伤害加成，[c/b22222:铸星龙王]只受到 {1}% 加成
 					{$Items.CenterOfTheUniverse.Keybind1}Special Ability{$Items.CenterOfTheUniverse.Keybind2}
 					每次[c/b22222:引爆标记]会获得[c/00008b:星尘]
@@ -14726,7 +14730,7 @@ Mods: {
 					瑞德，这正是我所担心的。通过杀死阿卓迪斯，
 					一个来自深渊的传送门打开了，向世界释放了更多的黑暗能量。
 					祖先告诉我，传送门可以关闭，
-					you must first defeat three of the old gods: the god of the [c/2f8ee0:Sea],
+					you must first defeat three of the Ancients: the god of the [c/2f8ee0:Sea],
 					the god of the [c/fcff00:Earth], and [c/f53d0a:Layla], the goddess of the void.
 					你还必须击败另外三个深渊守护者：
 					[c/00ffd4:Godswarm], [c/aa00ff:飞龙法师堕魂—渊影], and [c/18ffe2:冰龙瓦拉克].
@@ -15250,14 +15254,10 @@ Mods: {
 
 		Keybinds: {
 			"Dragoon Boots.DisplayName": 龙骑士之靴
-			"Reflection Shift.DisplayName": 反射位移
 			"Dodge Roll.DisplayName": 翻滚
 			"Special Ability.DisplayName": 特殊能力键
-			"Wolf Ring.DisplayName": 苍狼戒指
+			"Armor Ability.DisplayName": 护甲/戒指能力键
 			"Wings of Seath speed toggle.DisplayName": 瓦拉克之翼加速度切换
-			Shunpo.DisplayName: 瞬步
-			"Krakens Cast.DisplayName": 海妖旋风
-			"Witchking Scream.DisplayName": 米赫兰尖啸
 			"Print Position.DisplayName": 显示玩家位置
 			// "Open Storage.DisplayName": Open Storage
 			// "2nd Slot.DisplayName": 2nd Slot
@@ -15776,7 +15776,7 @@ Mods: {
 						B: Dodge Roll
 						X: Use the picked item, starting with Estus / Quick Heal
 						Y: Quick Mana / Cerulean Tear
-						L3: Weapon and armor abilities
+						L3: Weapon ability, or armor ability if the weapon has none
 						R3: Lock on
 						Start: Inventory. Press again for Settings
 						Back: Tap for the map, hold for the action wheel
@@ -15793,11 +15793,14 @@ Mods: {
 						Turning this on manually applies the full preset:
 						Quick Heal / Estus Flask: R
 						Quick Mana / Cerulean Tear: F
-						Inventory: Q
+						Inventory: Tab
 						Dodge Roll: Left Shift
 						Auto Select: Left Alt
 						Quick Mount: G
 						2nd Slot: Right Click
+						Weapon Ability: Q
+						Armor / Ring Ability: V
+						Minimap Style: N
 						''' */
 				}
 			}

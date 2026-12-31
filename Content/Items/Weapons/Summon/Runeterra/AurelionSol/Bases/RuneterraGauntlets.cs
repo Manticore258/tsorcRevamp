@@ -128,12 +128,6 @@ namespace tsorcRevamp.Content.Items.Weapons.Summon.Runeterra.AurelionSol.Bases
         {
             var SpecialAbilityKey = tsorcRevamp.specialAbility.GetAssignedKeys();
             string SpecialAbilityString = SpecialAbilityKey.Count > 0 ? SpecialAbilityKey[0] : LangUtils.GetTextValue("Keybinds.Special Ability.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
-            int ttindex1 = tooltips.FindIndex(t => t.Name == "Tooltip2");
-            if (ttindex1 != -1)
-            {
-                tooltips.RemoveAt(ttindex1);
-                tooltips.Insert(ttindex1, new TooltipLine(Mod, "Keybind", LangUtils.GetTextValue("Items.ScorchingPoint.Keybind1") + SpecialAbilityString + LangUtils.GetTextValue("Items.ScorchingPoint.Keybind2")));
-            }
             int ttindex2 = tooltips.FindIndex(t => t.Name == "Tooltip4");
             if (ttindex2 != -1 && Tier == 2)
             {

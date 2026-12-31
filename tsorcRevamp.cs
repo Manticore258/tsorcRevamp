@@ -174,13 +174,9 @@ namespace tsorcRevamp
         };
 
         public static ModKeybind toggleDragoonBoots;
-        public static ModKeybind reflectionShiftKey;
         public static ModKeybind specialAbility;
-        public static ModKeybind WitchScream;
-        public static ModKeybind KrakensCast;
-        public static ModKeybind WolfRing;
+        public static ModKeybind armorAbility;
         public static ModKeybind WingsOfSeath;
-        public static ModKeybind Shunpo;
         public static ModKeybind PrintPosition;
         public static ModKeybind StorageKey;
         public static ModKeybind SecondSlotKey;
@@ -376,15 +372,11 @@ namespace tsorcRevamp
             TextureAssets.Gore[GoreID.DeerclopsLeg] = ModContent.Request<Texture2D>("tsorcRevamp/Gores/AncestorSpirit_Gore_7");
 
             toggleDragoonBoots = KeybindLoader.RegisterKeybind(this, "Dragoon Boots", Microsoft.Xna.Framework.Input.Keys.Z);
-            reflectionShiftKey = KeybindLoader.RegisterKeybind(this, "Reflection Shift", Microsoft.Xna.Framework.Input.Keys.O);
             DodgerollKey = KeybindLoader.RegisterKeybind(this, "Dodge Roll", Microsoft.Xna.Framework.Input.Keys.LeftShift);
             specialAbility = KeybindLoader.RegisterKeybind(this, "Special Ability", Microsoft.Xna.Framework.Input.Keys.Q);
-            WolfRing = KeybindLoader.RegisterKeybind(this, "Wolf Ring", Microsoft.Xna.Framework.Input.Keys.Y);
+            // Uses the Wolf Ring if one is worn, otherwise the armor set's double-tap power.
+            armorAbility = KeybindLoader.RegisterKeybind(this, "Armor Ability", Microsoft.Xna.Framework.Input.Keys.V);
             WingsOfSeath = KeybindLoader.RegisterKeybind(this, "Wings of Seath speed toggle", Microsoft.Xna.Framework.Input.Keys.U);
-            //armor set bonus keybinds
-            WitchScream = KeybindLoader.RegisterKeybind(this, "Witchking Scream", Microsoft.Xna.Framework.Input.Keys.V);
-            KrakensCast = KeybindLoader.RegisterKeybind(this, "Krakens Cast", Microsoft.Xna.Framework.Input.Keys.V);
-            Shunpo = KeybindLoader.RegisterKeybind(this, "Shunpo", Microsoft.Xna.Framework.Input.Keys.V);
             //SwordflipKey = KeybindLoader.RegisterKeybind(this, "Sword Flip", Microsoft.Xna.Framework.Input.Keys.P);
             PrintPosition = KeybindLoader.RegisterKeybind(this, "Print Position", Microsoft.Xna.Framework.Input.Keys.P);
             StorageKey = KeybindLoader.RegisterKeybind(this, "Open Storage", Microsoft.Xna.Framework.Input.Keys.T);
@@ -2262,13 +2254,9 @@ namespace tsorcRevamp
             tsorcItemDropRuleConditions.DownedSkeletronRule = null;
             tsorcItemDropRuleConditions.DownedSkeletronOrNitoRule = null;
             toggleDragoonBoots = null;
-            reflectionShiftKey = null;
             specialAbility = null;
-            WitchScream = null;
-            KrakensCast = null;
-            WolfRing = null;
+            armorAbility = null;
             WingsOfSeath = null;
-            Shunpo = null;
             PrintPosition = null;
             KillAllowed = null;
             PlaceAllowed = null;
@@ -2582,7 +2570,8 @@ namespace tsorcRevamp
                             minionPacket.Write(modPlayer.MinionCircleRadius);
                             minionPacket.Write(modPlayer.Turboboost);
                             //minionPacket.WriteVector2(modPlayer.CursorPosition);
-                            minionPacket.Send();
+                            // Not back to the owner: an old value would undo the change they made since.
+                            minionPacket.Send(-1, player);
                         }
                         break;
                     }
@@ -4352,7 +4341,10 @@ namespace tsorcRevamp
             "QuickMount",
             "tsorcRevamp/Dodge Roll",
             "SmartSelect",
-            "tsorcRevamp/2nd Slot"
+            "tsorcRevamp/2nd Slot",
+            "tsorcRevamp/Special Ability",
+            "tsorcRevamp/Armor Ability",
+            "MapStyle"
         };
 
         private sealed class RecommendedControlsSnapshot
@@ -4534,11 +4526,16 @@ namespace tsorcRevamp
 
                 changed |= SetRecommendedBinding(keyboard, "QuickHeal", "R", onlyIfDefaultOrOldDefault, "H", "F", "R");
                 changed |= SetRecommendedBinding(keyboard, "QuickMana", "F", onlyIfDefaultOrOldDefault, "J", "R", "F");
-                changed |= SetRecommendedBinding(keyboard, "Inventory", "Q", onlyIfDefaultOrOldDefault, "Escape", "Q");
+                changed |= SetRecommendedBinding(keyboard, "Inventory", "Tab", onlyIfDefaultOrOldDefault, "Escape", "Q", "Tab");
                 changed |= SetRecommendedBinding(keyboard, "QuickMount", "G", onlyIfDefaultOrOldDefault, "R", "G");
                 changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/Dodge Roll", "LeftShift", onlyIfDefaultOrOldDefault, "LeftAlt", "LeftShift");
                 changed |= SetRecommendedBinding(keyboard, "SmartSelect", "LeftAlt", onlyIfDefaultOrOldDefault, "LeftShift", "LeftAlt");
                 changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/2nd Slot", "Mouse2", onlyIfDefaultOrOldDefault, "Mouse2");
+                changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/Special Ability", "Q", onlyIfDefaultOrOldDefault, "Q");
+                changed |= SetRecommendedBinding(keyboard, "tsorcRevamp/Armor Ability", "V", onlyIfDefaultOrOldDefault, "V");
+
+                // Vanilla cycles the minimap style on Tab, so it moves to N to keep Tab free for Inventory.
+                changed |= SetRecommendedBinding(keyboard, "MapStyle", "N", onlyIfDefaultOrOldDefault, "Tab", "N");
             }
 
             if (changed && !onlyIfDefaultOrOldDefault)
@@ -4628,11 +4625,14 @@ namespace tsorcRevamp
 
             return BindingMatches(keyboard, "QuickHeal", "R")
                 && BindingMatches(keyboard, "QuickMana", "F")
-                && BindingMatches(keyboard, "Inventory", "Q")
+                && BindingMatches(keyboard, "Inventory", "Tab")
                 && BindingMatches(keyboard, "QuickMount", "G")
                 && BindingMatches(keyboard, "tsorcRevamp/Dodge Roll", "LeftShift")
                 && BindingMatches(keyboard, "SmartSelect", "LeftAlt")
-                && BindingMatches(keyboard, "tsorcRevamp/2nd Slot", "Mouse2");
+                && BindingMatches(keyboard, "tsorcRevamp/2nd Slot", "Mouse2")
+                && BindingMatches(keyboard, "tsorcRevamp/Special Ability", "Q")
+                && BindingMatches(keyboard, "tsorcRevamp/Armor Ability", "V")
+                && BindingMatches(keyboard, "MapStyle", "N");
         }
 
         private static bool SetRecommendedBinding(KeyConfiguration keyboard, string trigger, string recommendedKey, bool onlyIfDefaultOrOldDefault, params string[] defaultOrRecommendedKeys)

@@ -103,7 +103,14 @@ namespace tsorcRevamp.Content.Items.Weapons.Melee.Runeterra.Yasuo.Bases
                     bool inReach = other.Hitbox.Intersects(cursorHitbox) && other.Distance(player.Center) <= 400;
                     bool offCooldown = !other.HasBuff(DashCooldownBuffID);
 
-                    if (!canBeHit || !inReach || !offCooldown)
+                    if (!canBeHit || !inReach)
+                    {
+                        continue;
+                    }
+
+                    modPlayer.EnemyUnderCursor = true;
+
+                    if (!offCooldown)
                     {
                         continue;
                     }

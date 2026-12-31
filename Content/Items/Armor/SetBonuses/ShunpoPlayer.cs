@@ -3,7 +3,6 @@ using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -20,14 +19,6 @@ public class ShunpoPlayer : ModPlayer
     public override void ResetEffects()
     {
         HasShunpo = false;
-    }
-
-    public override void ProcessTriggers(TriggersSet triggersSet)
-    {
-        if (tsorcRevamp.Shunpo.JustReleased && HasShunpo)
-        {
-            DoShunpo();
-        }
     }
 
     public override void ArmorSetBonusActivated()
@@ -86,8 +77,8 @@ public class ShunpoPlayer : ModPlayer
     
     public void ShunpoTooltip(List<TooltipLine> tooltips)
     {
-        var ShunpoKeybind = tsorcRevamp.Shunpo.GetAssignedKeys();
-        string ShunpoString = ShunpoKeybind.Count > 0 ? ShunpoKeybind[0] : LangUtils.GetTextValue("Keybinds.Shunpo.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
+        var ShunpoKeybind = tsorcRevamp.armorAbility.GetAssignedKeys();
+        string ShunpoString = ShunpoKeybind.Count > 0 ? ShunpoKeybind[0] : LangUtils.GetTextValue("Keybinds.Armor Ability.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
         string ArmorSetBonusKeybind = LangUtils.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "CommonItemTooltip.UpKeybind" : "CommonItemTooltip.DownKeybind") ;
         int ttindex1 = tooltips.FindIndex(t => t.Name == "Tooltip3");
         if (ttindex1 != -1)
@@ -100,8 +91,8 @@ public class ShunpoPlayer : ModPlayer
 
     public string ShunpoSetBonusTip(int cooldown)
     {
-        var shunpoKeybind = tsorcRevamp.Shunpo.GetAssignedKeys();
-        string shunpoString = shunpoKeybind.Count > 0 ? shunpoKeybind[0] : LangUtils.GetTextValue("Keybinds.Shunpo.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
+        var shunpoKeybind = tsorcRevamp.armorAbility.GetAssignedKeys();
+        string shunpoString = shunpoKeybind.Count > 0 ? shunpoKeybind[0] : LangUtils.GetTextValue("Keybinds.Armor Ability.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
         string armorSetBonusKeybind = LangUtils.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "CommonItemTooltip.UpKeybind" : "CommonItemTooltip.DownKeybind");
         string fullKeyBindText = armorSetBonusKeybind
                                  + Language.GetTextValue("Mods.tsorcRevamp.CommonItemTooltip.ShunpoKeybind1") +

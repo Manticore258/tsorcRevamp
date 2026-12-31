@@ -832,10 +832,9 @@ Mods: {
 				// Loadout: Next Loadout
 				// SmartCursor: Smart Cursor
 				// MapStyle: Minimap Style
-				// WolfRing: Wolf Ring
+				// WolfRing: Wolf Ring / Armor Ability
 				// DragoonBoots: Dragoon Boots
 				// WingsOfSeath: Wings of Varaq Speed
-				// ReflectionShift: Reflection Shift
 			}
 
 			GamepadMenus: {
@@ -2298,7 +2297,7 @@ Mods: {
 					'''
 					Ваш полный потенциал превосходит даже пространство и время
 					[c/ffbf00:даёт возможность уклоняться даже во время использования оружия.]
-					Дважды нажмите в любом направлении или нажмите горячую клавишу чтобы совершить [c/9803fc:рывок]
+					Дважды нажмите в любом направлении, чтобы совершить [c/9803fc:рывок]
 					Во время рывка вы на короткое время становитесь [c/9803fc:совершенно неосязаемы]
 					'''
 			}
@@ -5157,11 +5156,14 @@ Mods: {
 					Recommended Controls rebinds several keys at once to a layout built for this mod:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					The dodge roll and other mod-specific actions can be rebound via Settings: Controls.
 					''' */
 				// Heading4: The 2nd Slot
@@ -5725,11 +5727,14 @@ Mods: {
 					Enabling it saves your current controls, then applies:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					Disabling it restores the controls you previously saved
 					''' */
 				// Enabled: Recommended Controls enabled. Your previous controls have been saved.
@@ -8601,7 +8606,7 @@ Mods: {
 					{$Items.Nightbringer.Keybind1}Особая способность{$Items.Nightbringer.Keybind2}
 					[c/ff4500:'Гармония - это ложь, сказанная, чтобы заставить повиноваться']
 					'''
-				Keybind1: "Нажмите левый/правый Alt + "
+				Keybind1: "Если под курсором нет врага, нажмите "
 				Keybind2: " Чтобы создать стационарный [c/ff4500:Файрволл]"
 				Details:
 					'''
@@ -8689,7 +8694,7 @@ Mods: {
 					{$Items.OmegaSquadRifle.Keybind1}Специальная способность{$Items.OmegaSquadRifle.Keybind2}
 					[c/adff2f:'Там есть гриб с твоим именем']
 					'''
-				Keybind1: "Нажмите левый/правый Alt + "
+				Keybind1: "Пока активированное [c/ba55d3:ускорение разведчиков] действует или перезаряжается, нажмите "
 				Keybind2: " чтобы сбросить [c/adff2f:ядерный гриб] используя ману"
 				Details:
 					'''
@@ -8795,12 +8800,11 @@ Mods: {
 					'''
 					Призывает [c/b22222:пепельного дракона], который будет преследовать ваш курсор и [c/b22222:изрыгать огонь] на ближайших врагов
 					Призывает [c/b22222:огненные шары], которые вращаются вокруг вас и наносят урон врагам на своем пути
-					{$Items.ScorchingPoint.Keybind1}Специальная способность{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					[c/b22222:Огненные шары] получают {0}% урона метки, но [c/b22222:пепельный дракон] только {1}% урона метки
 					[c/b22222:'Клянусь Пепельным Владыкой Рунтерры!']
 					'''
-				Keybind1: "Нажмите левый/правый Alt + "
-				Keybind2: " чтобы увеличить или уменьшить [c/b22222:их радиус], в зависимости от того, куда смотрит игрок"
+				CircleSize: Держа это оружие, отводите или приближайте курсор, чтобы увеличить или уменьшить [c/b22222:их радиус]
 				Details:
 					'''
 					Сам [c/b22222:пепельный дракон] использует половину слота для миньонов и усиливается от количества попаданий призванных [c/b22222:огненных шаров]
@@ -8817,7 +8821,7 @@ Mods: {
 					'''
 					Призывает [c/b22222:межзвёздное судно], которое будет преследовать ваш курсор и [c/b22222:изрыгать огонь] на ближайших врагов
 					Призывает [c/b22222:космические корабли], которые вращаются вокруг вас и наносят урон врагам на своем пути
-					{$Items.ScorchingPoint.Keybind1}Специальная способность{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					[c/b22222:Космические корабли] получают {0}% урона метки, но [c/b22222:межзвёздный корбаль] только {1}% урона метки
 					{$Items.InterstellarVesselGauntlet.Keybind1}Специальная способность{$Items.InterstellarVesselGauntlet.Keybind2}
 					[c/7fffd4:'Корректируем траекторию полёта ASOL-13!']
@@ -8843,7 +8847,7 @@ Mods: {
 					'''
 					Призывает [c/b22222:кузнеца звёзд], который будет преследовать ваш курсор и [c/b22222:изрыгать огонь] на ближайших врагов
 					Призывает [c/b22222:звёзды], которые вращаются вокруг вас и наносят урон врагам на своем пути
-					{$Items.ScorchingPoint.Keybind1}Специальная способность{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					[c/b22222:Звёзды] получают {0}% урона метки, но [c/b22222:кузнец звёзд] только {1}% урона метки
 					{$Items.CenterOfTheUniverse.Keybind1}Специальная способность{$Items.CenterOfTheUniverse.Keybind2}
 					Даёт [c/00008b:звёздную пыль] каждый раз, когда вы взрываете [c/b22222:меченого врага]
@@ -14689,7 +14693,7 @@ Mods: {
 					Рэд, как я и опасался. Убив Аттрайдиса, мы открыли портал из
 					бездны, выпустив на волю ещё больше угнетающих сил.
 					Предки сказали мне, что портал можно закрыть,
-					you must first defeat three of the old gods: the god of the [c/2f8ee0:Sea],
+					you must first defeat three of the Ancients: the god of the [c/2f8ee0:Sea],
 					the god of the [c/fcff00:Earth], and [c/f53d0a:Layla], the goddess of the void.
 					Ты также должен победить трёх повелителей Бездны:
 					[c/00ffd4:Godswarm], [c/aa00ff:Тень мага виверн], и [c/18ffe2:Варак].
@@ -15214,14 +15218,10 @@ Mods: {
 
 		Keybinds: {
 			"Dragoon Boots.DisplayName": Ботинки Драгуна
-			"Reflection Shift.DisplayName": Смещающееся отражение
 			"Dodge Roll.DisplayName": Перекат
 			"Special Ability.DisplayName": Специальная способность
-			"Wolf Ring.DisplayName": Кольцо волка
+			"Armor Ability.DisplayName": Способность брони / кольца
 			"Wings of Seath speed toggle.DisplayName": Переключение скорости крыльев Варака
-			Shunpo.DisplayName: Поступь
-			"Krakens Cast.DisplayName": Применение кракена
-			"Witchking Scream.DisplayName": Вопль Михрана
 			"Print Position.DisplayName": Положение печати (только в режиме отладки)
 			// "Open Storage.DisplayName": Open Storage
 			// "2nd Slot.DisplayName": 2nd Slot
@@ -15740,7 +15740,7 @@ Mods: {
 						B: Dodge Roll
 						X: Use the picked item, starting with Estus / Quick Heal
 						Y: Quick Mana / Cerulean Tear
-						L3: Weapon and armor abilities
+						L3: Weapon ability, or armor ability if the weapon has none
 						R3: Lock on
 						Start: Inventory. Press again for Settings
 						Back: Tap for the map, hold for the action wheel
@@ -15757,11 +15757,14 @@ Mods: {
 						Turning this on manually applies the full preset:
 						Quick Heal / Estus Flask: R
 						Quick Mana / Cerulean Tear: F
-						Inventory: Q
+						Inventory: Tab
 						Dodge Roll: Left Shift
 						Auto Select: Left Alt
 						Quick Mount: G
 						2nd Slot: Right Click
+						Weapon Ability: Q
+						Armor / Ring Ability: V
+						Minimap Style: N
 						''' */
 				}
 			}

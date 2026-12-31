@@ -833,10 +833,9 @@ Mods: {
 				Loadout: Next Loadout
 				SmartCursor: Smart Cursor
 				MapStyle: Minimap Style
-				WolfRing: Wolf Ring
+				WolfRing: Wolf Ring / Armor Ability
 				DragoonBoots: Dragoon Boots
 				WingsOfSeath: Wings of Varaq Speed
-				ReflectionShift: Reflection Shift
 			}
 
 			GamepadMenus: {
@@ -2337,7 +2336,7 @@ Mods: {
 					'''
 					Your full potential trancends even space and time
 					[c/ffbf00:Gain the ability to dodge even mid-weapon use]
-					Double tap any direction or press the hotkey to [c/9803fc:shift]
+					Double tap any direction to [c/9803fc:shift]
 					While shifting you are [c/9803fc:completely intangable] for a brief moment
 					'''
 			}
@@ -5194,11 +5193,14 @@ Mods: {
 					Recommended Controls rebinds several keys at once to a layout built for this mod:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					The dodge roll and other mod-specific actions can be rebound via Settings: Controls.
 					'''
 				Heading4: The 2nd Slot
@@ -5757,11 +5759,14 @@ Mods: {
 					Enabling it saves your current controls, then applies:
 					Quick Heal / Estus Flask: R
 					Quick Mana / Cerulean Tear: F
-					Inventory: Q
+					Inventory: Tab
 					Dodge Roll: Left Shift
 					Auto Select: Left Alt
 					Quick Mount: G
 					2nd Slot: Right Click
+					Weapon Ability: Q
+					Armor / Ring Ability: V
+					Minimap Style: N
 					Disabling it restores the controls you previously saved
 					'''
 				Enabled: Recommended Controls enabled. Your previous controls have been saved.
@@ -8639,7 +8644,7 @@ Mods: {
 					{$Items.Nightbringer.Keybind1}Special Ability{$Items.Nightbringer.Keybind2}
 					[c/ff4500:'Harmony is a lie told to force Obedience']
 					'''
-				Keybind1: "Press Left/Right Alt + "
+				Keybind1: "With no enemy under your cursor, press "
 				Keybind2: " to create a stationary [c/ff4500:Firewall]"
 				Details:
 					'''
@@ -8729,7 +8734,7 @@ Mods: {
 					{$Items.OmegaSquadRifle.Keybind1}Special Ability{$Items.OmegaSquadRifle.Keybind2}
 					[c/adff2f:'There's a mushroom out there with your name on it']
 					'''
-				Keybind1: "Press Left/Right Alt + "
+				Keybind1: "While activated [c/ba55d3:Scouts Boost] is running or on cooldown, press "
 				Keybind2: " to drop a [c/adff2f:Nuclear Mushroom]"
 				Details:
 					'''
@@ -8815,9 +8820,9 @@ Mods: {
 				Keybind2: " to [c/ff00ff:dash towards the cursor], casting an [c/87cefa:empowered homing flame] along the way"
 				Details:
 					'''
-					Using [c/ff00ff:Special Ability] grants you a buff({$CommonItemTooltip.SecondDuration@9}),
+					Using [c/ff00ff:Weapon Ability] grants you a buff({$CommonItemTooltip.SecondDuration@9}),
 					which will allow you to [c/ff00ff:dash up to 3 times]({$CommonItemTooltip.Cooldown@10})
-					[c/87cefa:Homing flames] [c/ff00ff:spawned by dashing have infinite pierce, Special Ability costs {11} mana to cast]
+					[c/87cefa:Homing flames] [c/ff00ff:spawned by dashing have infinite pierce, Weapon Ability costs {11} mana to cast]
 					[c/ff7f50:Charm] deals {4}x damage({$CommonItemTooltip.Cooldown@5}) and {6}% max health damage on-hit, up to {7}
 					[c/ff7f50:Sunder] increases magic damage taken by {8}%({$CommonItemTooltip.SecondDuration@12})
 					[c/87cefa:Homing flames] will prioritize [c/ff7f50:sundered] targets
@@ -8836,12 +8841,11 @@ Mods: {
 					'''
 					Summons an [c/b22222:ashen dragon] which will chase after your cursor and [c/b22222:breathe fire] at nearby enemies
 					Summons [c/b22222:fireballs] which rotate around you and damage enemies in their way
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					The [c/b22222:fireballs] scale with {0}% Tag Damage, but the [c/b22222:ashen dragon] only with {1}% Tag Damage
 					[c/b22222:'By the Ashen Lord of Runeterra!']
 					'''
-				Keybind1: "Press Left/Right Alt + "
-				Keybind2: " to increase or shrink [c/b22222:their radius], depending on where the player is facing"
+				CircleSize: Hold this weapon and move your cursor closer or farther to shrink or grow [c/b22222:their circle]
 				Details:
 					'''
 					The [c/b22222:ashen dragon] itself uses half a minion slot and scales with the amount of [c/b22222:fireballs] summoned
@@ -8858,7 +8862,7 @@ Mods: {
 					'''
 					Summons an [c/b22222:interstellar vessel] which will chase after your cursor and [c/b22222:breathe fire] at nearby enemies
 					Summons [c/b22222:spaceships] which rotate around you and damage enemies in their way
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					The [c/b22222:spaceships] scale with {0}% Tag Damage, but the [c/b22222:vessel] only with {1}% Tag Damage
 					{$Items.InterstellarVesselGauntlet.Keybind1}Special Ability{$Items.InterstellarVesselGauntlet.Keybind2}
 					[c/7fffd4:'Adjusting trajectory for ASOL-13!']
@@ -8884,7 +8888,7 @@ Mods: {
 					'''
 					Summons the [c/b22222:Star Forger] which will chase after your cursor and [c/b22222:breathe fire] at nearby enemies
 					Summons [c/b22222:stars] which rotate around you and damage enemies in their way
-					{$Items.ScorchingPoint.Keybind1}Special Ability{$Items.ScorchingPoint.Keybind2}
+					{$Items.ScorchingPoint.CircleSize}
 					The [c/b22222:stars] scale with {0}% Tag Damage, but the [c/b22222:Star Forger] only with {1}% Tag Damage
 					{$Items.CenterOfTheUniverse.Keybind1}Special Ability{$Items.CenterOfTheUniverse.Keybind2}
 					Gain [c/493dff:Stardust] every time you detonate a [c/b22222:mark]
@@ -14740,7 +14744,7 @@ Mods: {
 					Red, it is as I feared. By killing Attraidies, a portal from
 					the Abyss was opened, unleashing even more oppressive forces upon the world.
 					The ancestors tell me that the portal can be closed, but
-					you must first defeat three of the old gods: the god of the [c/2f8ee0:Sea],
+					you must first defeat three of the Ancients: the god of the [c/2f8ee0:Sea],
 					the god of the [c/fcff00:Earth], and [c/f53d0a:Layla], the goddess of the void.
 					You must also defeat 3 more lords of the Abyss:
 					[c/00ffd4:The Godswarm], [c/aa00ff:The Wyvern Mage Shadow], and [c/18ffe2:Varaq, the Sleepless Scholar].
@@ -15269,14 +15273,10 @@ Mods: {
 
 		Keybinds: {
 			"Dragoon Boots.DisplayName": Dragoon Boots
-			"Reflection Shift.DisplayName": Reflection Shift
 			"Dodge Roll.DisplayName": Dodge Roll
 			"Special Ability.DisplayName": Weapon Ability
-			"Wolf Ring.DisplayName": Wolf Ring
+			"Armor Ability.DisplayName": Armor / Ring Ability
 			"Wings of Seath speed toggle.DisplayName": Wings of Varaq Speed toggle
-			Shunpo.DisplayName: Shunpo
-			"Krakens Cast.DisplayName": Krakens Cast
-			"Witchking Scream.DisplayName": Mihran's Scream
 			"Print Position.DisplayName": Print Position (Debug Mode Only)
 			"Open Storage.DisplayName": Open Storage
 			"2nd Slot.DisplayName": 2nd Slot
@@ -15795,7 +15795,7 @@ Mods: {
 						B: Dodge Roll
 						X: Use the picked item, starting with Estus / Quick Heal
 						Y: Quick Mana / Cerulean Tear
-						L3: Weapon and armor abilities
+						L3: Weapon ability, or armor ability if the weapon has none
 						R3: Lock on
 						Start: Inventory. Press again for Settings
 						Back: Tap for the map, hold for the action wheel
@@ -15812,11 +15812,14 @@ Mods: {
 						Turning this on manually applies the full preset:
 						Quick Heal / Estus Flask: R
 						Quick Mana / Cerulean Tear: F
-						Inventory: Q
+						Inventory: Tab
 						Dodge Roll: Left Shift
 						Auto Select: Left Alt
 						Quick Mount: G
 						2nd Slot: Right Click
+						Weapon Ability: Q
+						Armor / Ring Ability: V
+						Minimap Style: N
 						'''
 				}
 			}

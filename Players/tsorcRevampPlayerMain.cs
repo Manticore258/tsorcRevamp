@@ -45,10 +45,12 @@ using tsorcRevamp.Content.Items.VanillaItems;
 using tsorcRevamp.Content.Items.VanillaItems.Summoner;
 using tsorcRevamp.Content.Items.Weapons.Magic;
 using tsorcRevamp.Content.Items.Weapons.Magic.Runeterra;
+using tsorcRevamp.Content.Items.Weapons.Magic.Runeterra.Ahri;
 using tsorcRevamp.Content.Items.Weapons.Magic.Wands;
 using tsorcRevamp.Content.Items.Weapons.Melee.Axes;
 using tsorcRevamp.Content.Items.Weapons.Melee.Broadswords;
 using tsorcRevamp.Content.Items.Weapons.Melee.Runeterra;
+using tsorcRevamp.Content.Items.Weapons.Melee.Runeterra.Yasuo;
 using tsorcRevamp.Content.Items.Weapons.Melee.Runeterra.Yasuo.Buffs;
 using tsorcRevamp.Content.Items.Weapons.Melee.Spears;
 using tsorcRevamp.Content.Items.Weapons.Melee.Spears.PilgrimSpontoon;
@@ -1644,27 +1646,34 @@ namespace tsorcRevamp
             {
                 ToggleStorage();
             }
-            if (tsorcRevamp.reflectionShiftKey.JustPressed)
+
+            // V uses the Wolf Ring if one is worn (WolfRingPlayer), otherwise the armor set's double-tap power.
+            bool useArmorPower = tsorcRevamp.armorAbility.JustReleased && !Player.GetModPlayer<WolfRingPlayer>().Equipped;
+
+            // A controller has one button for both (L3): the weapon's ability, or the armor's if the weapon has none.
+            if (tsorcRevamp.specialAbility.JustReleased && PlayerInput.UsingGamepad)
             {
-                if (ReflectionShiftEnabled)
+                int heldType = Player.HeldItem.type;
+                bool weaponHasAbility = heldType == ModContent.ItemType<PlasmaWhirlwind>()
+                    || heldType == ModContent.ItemType<Nightbringer>()
+                    || heldType == ModContent.ItemType<OrbOfSpirituality>()
+                    || heldType == ModContent.ItemType<ToxicShot>()
+                    || heldType == ModContent.ItemType<AlienGun>()
+                    || heldType == ModContent.ItemType<OmegaSquadRifle>()
+                    || Player.GetModPlayer<RuneterraGauntletPlayer>().CanUseTurboboost();
+
+                if (!weaponHasAbility)
                 {
-                    if (Player.controlUp)
-                    {
-                        ReflectionShiftState.Y = -1;
-                    }
-                    if (Player.controlLeft)
-                    {
-                        ReflectionShiftState.X = -1;
-                    }
-                    if (Player.controlRight)
-                    {
-                        ReflectionShiftState.X = 1;
-                    }
-                    if (Player.controlDown)
-                    {
-                        ReflectionShiftState.Y = 1;
-                    }
+                    useArmorPower = true;
                 }
+            }
+
+            if (useArmorPower && !Player.dead)
+            {
+                // Same call vanilla makes for the double-tap, so its own sets (Vortex, Forbidden) work too.
+                // It ignores any direction but the one picked in settings: 0 = down, 1 = up.
+                int setBonusDirection = Main.ReversedUpDownArmorSetBonuses.ToInt();
+                Player.KeyDoubleTap(setBonusDirection);
             }
         }
 

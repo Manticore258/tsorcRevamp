@@ -36,7 +36,7 @@ public class WolfRingPlayer : ModPlayer
 
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
-        if (tsorcRevamp.WolfRing.JustReleased)
+        if (tsorcRevamp.armorAbility.JustReleased)
         {
             if (Equipped && !Player.HasBuff(ModContent.BuffType<RejuvenationCooldown>()))
             {

@@ -47,8 +47,8 @@ namespace tsorcRevamp.Content.Items.Armor.Ranged.KrakenSet
         }
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            var KrakensCastKey = tsorcRevamp.KrakensCast.GetAssignedKeys();
-            string KrakensCastString = KrakensCastKey.Count > 0 ? KrakensCastKey[0] : LangUtils.GetTextValue("Keybinds.Krakens Cast.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
+            var KrakensCastKey = tsorcRevamp.armorAbility.GetAssignedKeys();
+            string KrakensCastString = KrakensCastKey.Count > 0 ? KrakensCastKey[0] : LangUtils.GetTextValue("Keybinds.Armor Ability.DisplayName") + LangUtils.GetTextValue("CommonItemTooltip.NotBound");
             string ArmorSetBonusKeybind = LangUtils.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "CommonItemTooltip.UpKeybind" : "CommonItemTooltip.DownKeybind") ;
             int ttindex1 = tooltips.FindIndex(t => t.Name == "Tooltip2");
             if (ttindex1 != -1)

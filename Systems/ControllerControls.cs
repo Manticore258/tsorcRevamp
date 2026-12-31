@@ -60,9 +60,6 @@ namespace tsorcRevamp.Systems
             ("QuickMana", "Y"),
             ("LockOn", "RightStick"),
             ("tsorcRevamp/Special Ability", "LeftStick"),
-            ("tsorcRevamp/Witchking Scream", "LeftStick"),
-            ("tsorcRevamp/Krakens Cast", "LeftStick"),
-            ("tsorcRevamp/Shunpo", "LeftStick"),
             ("Inventory", "Start"),
             (ActionWheelTrigger, "Back")
         };
@@ -106,10 +103,9 @@ namespace tsorcRevamp.Systems
                 ("Loadout", "Loadout1", ItemID.Mannequin),
                 ("SmartCursor", "SmartCursor", ItemID.LaserRuler),
                 ("MapStyle", "MapStyle", ItemID.TrifoldMap),
-                ("WolfRing", "tsorcRevamp/Wolf Ring", ModContent.ItemType<WolfRingItem>()),
+                ("WolfRing", "tsorcRevamp/Armor Ability", ModContent.ItemType<WolfRingItem>()),
                 ("DragoonBoots", "tsorcRevamp/Dragoon Boots", ModContent.ItemType<DragoonBoots>()),
-                ("WingsOfSeath", "tsorcRevamp/Wings of Seath speed toggle", ModContent.ItemType<WingsOfSeath>()),
-                ("ReflectionShift", "tsorcRevamp/Reflection Shift", ModContent.ItemType<ReflectionShift>())
+                ("WingsOfSeath", "tsorcRevamp/Wings of Seath speed toggle", ModContent.ItemType<WingsOfSeath>())
             };
         }
 
