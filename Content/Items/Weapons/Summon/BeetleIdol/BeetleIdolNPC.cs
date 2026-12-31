@@ -18,7 +18,19 @@ public class BeetleIdolNPC : GlobalNPC
     {
         if (flag && !NPCID.Sets.ImmuneToRegularBuffs[npc.type])
         {
-            float dotBase = LastHitter.GetTotalDamage(DamageClass.Summon).ApplyTo(baseDmg);
+            Player hitter = LastHitter;
+            if ((hitter == null || !hitter.active) && npc.lastInteraction >= 0 && npc.lastInteraction < Main.maxPlayers)
+            {
+                Player candidate = Main.player[npc.lastInteraction];
+                if (candidate != null && candidate.active)
+                {
+                    hitter = candidate;
+                }
+            }
+
+            float dotBase = hitter != null && hitter.active
+                ? hitter.GetTotalDamage(DamageClass.Summon).ApplyTo(baseDmg)
+                : baseDmg;
             return tsorcRevampGlobalNPC.DoDamageOverTime(npc, dotBase, lessPotency, isFire);
         }
         return 0;

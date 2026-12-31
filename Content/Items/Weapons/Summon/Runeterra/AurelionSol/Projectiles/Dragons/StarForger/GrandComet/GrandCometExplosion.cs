@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using tsorcRevamp.Content.Items.Weapons.Summon.Runeterra.AurelionSol.Bases;
 using tsorcRevamp.Content.Items.Weapons.Summon.Runeterra.AurelionSol.Buffs;
 using tsorcRevamp.Content.Projectiles.VFX;
 
@@ -150,6 +151,7 @@ namespace tsorcRevamp.Content.Items.Weapons.Summon.Runeterra.AurelionSol.Project
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            target.GetGlobalNPC<RuneterraGauntletNPC>().LastHitter = Main.player[Projectile.owner];
             target.AddBuff(ModContent.BuffType<AwestruckDebuff>(), CenterOfTheUniverse.AwestruckDebuffDuration * 60);
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

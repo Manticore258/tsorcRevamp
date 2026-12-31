@@ -11,7 +11,6 @@ using Terraria.ModLoader;
 using tsorcRevamp.Buffs.Armor;
 using tsorcRevamp.Content.Items.Materials.Souls;
 using tsorcRevamp.Content.Items.Materials.Souls.DarkSoul;
-using tsorcRevamp.Content.Items.Weapons.Ranged.Runeterra.Buffs;
 using tsorcRevamp.Content.Projectiles;
 using tsorcRevamp.NPCs.Bosses.Ornsmough;
 
@@ -654,7 +653,7 @@ namespace tsorcRevamp.Content.Items.Armor.Enemy
                 return;
             }
 
-            target.AddBuff(ModContent.BuffType<ElectrifiedDebuff>(), OrnsteinBody.LightningDashElectrifiedSeconds * 60);
+            target.AddBuff(ModContent.BuffType<Buffs.ElectrocutedBuff2>(), OrnsteinBody.LightningDashElectrifiedSeconds * 60);
             Main.player[Projectile.owner].GetModPlayer<OrnsteinSpellbladePlayer>().AddStatic();
         }
 

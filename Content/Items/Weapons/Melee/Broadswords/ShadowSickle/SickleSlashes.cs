@@ -19,6 +19,10 @@ namespace tsorcRevamp.Content.Items.Weapons.Melee.Broadswords.ShadowSickle
         public override void Update(NPC npc, ref int buffIndex)
         {
             var player = npc.GetGlobalNPC<ShadowSickleNPC>().LastHitter;
+            if (player == null || !player.active)
+            {
+                return;
+            }
             if ((player.statMana > (int)(player.manaCost * 10f)) && !npc.dontTakeDamage)
             {
                 if (Main.GameUpdateCount % 30 == 0)
